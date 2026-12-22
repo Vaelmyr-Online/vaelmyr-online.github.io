@@ -7,22 +7,19 @@
    3. Ajoute la nouvelle note de version EN HAUT de la liste « notes ».
    ===================================================================== */
 window.VAELMYR_DONNEES = {
-  version: "0.5.0",
+  version: "0.6.0",
   canal: "Alpha",
-  date: "2026-12-17",
+  date: "2026-12-22",
 
   telechargements: {
     windows: {
-      fichier: "Vaelmyr-Online-Setup-0.5.0.exe",
-      url: "",
-      taille: "210 Mo",
-      sha256: "5f1613940f142a8020b61e375a8cba4ccf26f20d8a8d96d0483a04453df9b117"
+      fichier: "Vaelmyr-Online-Installation.exe",
+      url: "https://github.com/Vaelmyr-Online/vaelmyr-online.github.io/releases/download/jeu-0.6.0/Vaelmyr-Online-Installation.exe",
+      taille: "1 Mo, puis environ 590 Mo pour le jeu",
+      sha256: "45faed5ffb2ea1fb0195f9e197d38065990dbc8bc2e475c71ae3b4210c60ff3e"
     },
     windowsPortable: {
-      fichier: "Vaelmyr-Online-0.5.0-Windows-portable.zip",
-      url: "",
-      taille: "233 Mo",
-      sha256: "8a785cc7cf3dbf2bc0bd81e9fba85b4e0412ce8ef9a1bd3f81d1bd800286d994"
+      url: ""
     },
     android: {
       // APK Release signée (com.vaelos.vaelmyr), Android 7 ou plus, 64 bits (arm64)
@@ -41,8 +38,7 @@ window.VAELMYR_DONNEES = {
   // et mets le vrai numéro de version.
   notes: [
     {
-      version: "prochaine",
-      aVenir: true,
+      version: "0.6.0",
       date: "2026-12-22",
       titre: "Le grand hiver",
       image: "assets/img/jeu/equipe.webp",

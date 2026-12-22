@@ -5,14 +5,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://tmdqatevntvcuxzfsney.supabase.co wss://tmdqatevntvcuxzfsney.supabase.co; manifest-src 'self'; worker-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Télécharger Vaelmyr Online : Windows, Android et iPhone</title>
-<meta name="description" content="Télécharge Vaelmyr Online gratuitement : installateur Windows, APK Android, et bientôt la bêta iPhone via TestFlight.">
+<meta name="description" content="Télécharge Vaelmyr Online sur Windows : le launcher installe le jeu et le garde à jour. Android et iPhone arrivent plus tard.">
 <meta name="theme-color" content="#10131f">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Vaelmyr Online">
 <meta property="og:title" content="Télécharger Vaelmyr Online : Windows, Android et iPhone">
-<meta property="og:description" content="Télécharge Vaelmyr Online gratuitement : installateur Windows, APK Android, et bientôt la bêta iPhone via TestFlight.">
+<meta property="og:description" content="Télécharge Vaelmyr Online sur Windows : le launcher installe le jeu et le garde à jour. Android et iPhone arrivent plus tard.">
 <meta property="og:image" content="https://vaelmyr-online.github.io/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -20,9 +20,9 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261222c">
-<script src="assets/js/donnees.js?v=20261222c" defer></script>
-<script src="assets/js/commun.js?v=20261222c" defer></script>
+<link rel="stylesheet" href="assets/css/site.css?v=20261222d">
+<script src="assets/js/donnees.js?v=20261222d" defer></script>
+<script src="assets/js/commun.js?v=20261222d" defer></script>
 <script src="assets/js/telecharger.js" defer></script>
 </head>
 <body data-page="telecharger">
@@ -45,7 +45,7 @@
 <main id="contenu">
 <section class="container page-titre">
   <h1>Télécharger Vaelmyr Online</h1>
-  <p>Vaelmyr Online est en version alpha. Le téléchargement ouvre bientôt sur cette page.</p>
+  <p>Vaelmyr Online est en version alpha. Le jeu est ouvert sur Windows ; Android et iPhone arrivent plus tard.</p>
 </section>
 
 <section class="container">
@@ -53,13 +53,12 @@
       <article class="carte plateforme" id="plateforme-windows" data-plateforme="windows">
         <div class="plateforme-entete"><div class="plateforme-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 15V6A1.5 1.5 0 0 1 4 4.5zM8 20.5h8M12 16.5v4"/></svg></div><div><h3>Windows</h3><p class="sous">Windows 10 et 11, 64 bits</p></div></div>
         <ul>
-          <li>Installateur classique : raccourcis, menu Démarrer et désinstallation propre.</li>
-          <li>Pour mettre à jour, lance le nouvel installateur : tes personnages sont conservés.</li>
-          <li>Une version portable (.zip, sans installation) est aussi proposée.</li>
+          <li>Un petit launcher à installer : il télécharge le jeu tout seul.</li>
+          <li>Les mises à jour se font automatiquement à l'ouverture du launcher, et tes personnages sont conservés.</li>
+          <li>Si Discord est ouvert, tes amis voient que tu joues à Vaelmyr Online.</li>
         </ul>
         <div class="actions">
-          <a class="btn btn-or" data-telechargement="windows" href="#" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11.5M7 10l5 5 5-5M4.5 19.5h15"/></svg><span>Installateur Windows (.exe)</span></a>
-          <a class="btn btn-contour" data-telechargement="windowsPortable" href="#" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11.5M7 10l5 5 5-5M4.5 19.5h15"/></svg><span>Version portable (.zip)</span></a>
+          <a class="btn btn-or" data-telechargement="windows" href="#" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11.5M7 10l5 5 5-5M4.5 19.5h15"/></svg><span>Télécharger pour Windows</span></a>
         </div>
         <div class="meta infos-fichier" data-infos="windows"></div>
       </article>
@@ -94,10 +93,10 @@
     <article class="carte">
       <h2>Installer sur Windows</h2>
       <ol class="etapes">
-        <li>Télécharge <strong>l'installateur</strong> et ouvre-le.</li>
+        <li>Télécharge <strong>le launcher</strong> et ouvre-le.</li>
         <li>Si Windows affiche « Windows a protégé votre ordinateur », clique sur <strong>Informations complémentaires</strong>, puis sur <strong>Exécuter quand même</strong>. Ce message apparaît pour les jeux indépendants dont l'installateur n'est pas encore signé.</li>
-        <li>Choisis le dossier d'installation. Par défaut, Vaelmyr Online s'installe pour ton compte Windows, sans droits administrateur.</li>
-        <li>Lance Vaelmyr Online depuis le menu Démarrer ou le raccourci du bureau.</li>
+        <li>Choisis le dossier d'installation. Vaelmyr Online s'installe pour ton compte Windows, sans droits administrateur.</li>
+        <li>Attends la fin du téléchargement, puis clique sur <strong>Jouer</strong>. Ensuite, ouvre toujours le jeu avec le raccourci Vaelmyr Online.</li>
       </ol>
     </article>
     <article class="carte">
@@ -158,7 +157,7 @@
 <section class="section">
   <div class="container texte-long">
     <h2>Télécharge en toute sécurité</h2>
-    <p>Quand le jeu sera disponible, ne le télécharge que depuis ce site. Chaque fichier aura une empreinte SHA-256 affichée sous son bouton : elle te permettra de vérifier qu'il n'a pas été modifié.</p>
+    <p>Ne télécharge le jeu que depuis ce site. L'empreinte SHA-256 du launcher est affichée sous son bouton : elle te permet de vérifier qu'il n'a pas été modifié.</p>
   </div>
 </section>
 </main>
