@@ -14,6 +14,9 @@
   const paramsHash = new URLSearchParams(hashInitial.indexOf("=") >= 0 ? hashInitial : "");
   const paramsRecherche = new URLSearchParams(location.search);
   let recuperation = paramsHash.get("type") === "recovery";
+  // Lien reçu par e-mail pas encore vérifié : jetons gardés pour réessayer si le réseau coupe
+  let lienRecu = paramsHash.get("access_token") && paramsHash.get("refresh_token")
+    ? { access_token: paramsHash.get("access_token"), refresh_token: paramsHash.get("refresh_token") } : null;
   const codeErreurLien = paramsHash.get("error_code") || paramsRecherche.get("error_code") ||
     (paramsHash.get("error") || paramsRecherche.get("error") ? "lien_invalide" : "");
 
@@ -256,6 +259,8 @@
 
   function surSession(evenement, session) {
     if (evenement === "PASSWORD_RECOVERY") recuperation = true;
+    if (session) lienRecu = null;
+    if (!session && lienRecu) { reessayerLien(); return; }
     if (!session) {
       utilisateur = null; profil = null; persos = []; banque = null; persoChoisi = null;
       recuperation = false;
@@ -276,6 +281,24 @@
     utilisateur = session.user;
     majEmailActuel();
     if (!memeCompte) chargerMembre();
+  }
+
+  /** Le lien reçu par e-mail n'a pas pu être vérifié du premier coup : second essai, puis message clair. */
+  async function reessayerLien() {
+    const jetons = lienRecu;
+    lienRecu = null;
+    let erreur = null;
+    try {
+      const r = await db.auth.setSession(jetons);
+      erreur = r.error;
+    } catch (e) { erreur = e; }
+    history.replaceState(null, "", location.pathname); // les jetons ne restent pas dans l'adresse
+    if (!erreur) return; // la session ouverte repasse par surSession
+    recuperation = false;
+    V.majBoutonCompte(null);
+    montrer("visiteur");
+    formulaireVisiteur("oubli");
+    V.message(msgVisiteur, "Ton lien n'a pas pu être vérifié. Vérifie ta connexion, puis demande un nouveau lien ici.", "erreur");
   }
 
   // Lien d'e-mail expiré ou invalide

@@ -517,3 +517,5 @@ dialog.boite h2 { font-size: 1.35rem; }
 .pagination { padding-bottom: 3.5rem; }
 body[data-page="compte"] h1 { font-size: clamp(1.7rem, 3vw, 2.2rem); }
 .etapes-cartes h2, body[data-page="telecharger"] .carte h2 { font-size: 1.35rem; }
+.aide-lente { opacity: 0; animation: apparait 0.4s 6s forwards; }
+@keyframes apparait { to { opacity: 1; } }

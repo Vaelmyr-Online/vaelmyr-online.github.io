@@ -186,13 +186,27 @@
   };
 
   // ------------------------------------------------------------------ Supabase
+  // Réseau mobile capricieux : une requête sans réponse est abandonnée au lieu de bloquer la page
+  const DELAI_REQUETE = 12000;
+  function fetchLimite(url, options) {
+    const o = options || {};
+    const arret = new AbortController();
+    const minuteur = setTimeout(() => arret.abort(), DELAI_REQUETE);
+    if (o.signal) {
+      if (o.signal.aborted) arret.abort();
+      else o.signal.addEventListener("abort", () => arret.abort(), { once: true });
+    }
+    return fetch(url, Object.assign({}, o, { signal: arret.signal })).finally(() => clearTimeout(minuteur));
+  }
+
   let client = null;
   V.db = function () {
     if (client) return client;
     const c = window.VAELMYR_CONFIG;
     if (!window.supabase || !c) throw new Error("supabase_absent");
     client = window.supabase.createClient(c.supabaseUrl, c.supabaseCle, {
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+      global: { fetch: fetchLimite }
     });
     return client;
   };
