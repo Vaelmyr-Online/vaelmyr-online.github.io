@@ -79,7 +79,7 @@
   function portrait(cle) {
     const ok = Object.prototype.hasOwnProperty.call(V.HEROS, cle);
     return V.el("div", { class: "perso-portrait" },
-      ok ? V.el("img", { src: "assets/img/classes/" + cle + ".webp", alt: "", width: 300, height: 600, loading: "lazy" }) : null);
+      ok ? V.el("img", { src: "assets/img/heros/" + cle + "-tete.webp", alt: "", width: 160, height: 160, loading: "lazy" }) : null);
   }
 
   function enJeu(c) { return c.online_until && new Date(c.online_until).getTime() > Date.now(); }

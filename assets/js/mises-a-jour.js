@@ -10,10 +10,11 @@
     const id = "v" + String(n.version).replace(/[^0-9a-z]/gi, "-");
     const article = V.el("article", { class: "carte note" + (i === 0 ? " carte-mise-en-avant" : ""), id: id },
       V.el("div", { class: "note-entete" },
-        V.el("h2", { texte: "Version " + n.version + " · " + n.titre }),
+        V.el("h2", { texte: n.aVenir ? n.titre : "Version " + n.version + " · " + n.titre }),
         V.el("time", { class: "meta", datetime: n.date, texte: V.date(n.date) }),
-        i === 0 ? V.el("span", { class: "pastille pastille-teal", texte: "Dernière version" }) : null),
-      V.el("p", { class: "meta", texte: n.resume }));
+        n.aVenir ? V.el("span", { class: "pastille pastille-teal", texte: "Prochaine version" }) : null),
+      n.image ? V.el("img", { class: "vue", src: n.image, alt: "", width: 1920, height: 1080 }) : null,
+      V.el("p", { class: "note-resume", texte: n.resume }));
     (n.sections || []).forEach((s) => {
       article.append(
         V.el("h3", { texte: s.titre }),

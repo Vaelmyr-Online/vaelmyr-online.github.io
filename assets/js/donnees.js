@@ -37,12 +37,47 @@ window.VAELMYR_DONNEES = {
     }
   },
 
+  // « aVenir: true » : nouveautés prêtes dans le jeu mais pas encore publiées. À la sortie, enlève cette ligne
+  // et mets le vrai numéro de version.
   notes: [
+    {
+      version: "prochaine",
+      aVenir: true,
+      date: "2026-12-22",
+      titre: "Le grand hiver",
+      image: "assets/img/jeu/equipe.webp",
+      resume: "Six héros refaits, 54 armes avec leurs propres compétences, des donjons tirés au hasard, douze rangs et une île à bâtir.",
+      sections: [
+        { titre: "Héros et armes", points: [
+          "Les six héros ont de nouveaux modèles et de nouveaux mouvements.",
+          "Toutes les armes et tous les boucliers sont remplacés : 54 armes dans six éléments, chacune avec son passif, son attaque et ses compétences.",
+          "La fabrication monte maintenant du T1 au T12.",
+          "Le Rang de Pouvoir (RP) mesure la force de ton équipement, de tes gemmes et de ton niveau."
+        ]},
+        { titre: "Donjons", points: [
+          "La Tour de l'Ombre passe à six donjons, avec les Racines de Gorrm et le Bastion de Voltarax.",
+          "Chaque donjon est tiré au hasard et compte un à trois boss.",
+          "Les attaques spéciales se dessinent au sol avant de frapper.",
+          "Les coffres ont quatre raretés et restent scellés tant que leurs gardes sont debout."
+        ]},
+        { titre: "Monde", points: [
+          "La ville est entièrement refaite, sous la neige.",
+          "Le monde compte 220 zones, avec des rivières reliées entre elles, des animaux, des camps et des ruines.",
+          "L'île personnelle passe à 24 emplacements, avec des maisons du T1 au T12 où tu peux entrer.",
+          "Un nouveau cheval remplace toutes les anciennes montures, en quatre rangs.",
+          "La pêche se joue vraiment : lancer, ferrer, puis ramener le poisson."
+        ]},
+        { titre: "Saison et confort", points: [
+          "Le Passe de Noël ouvre avec 100 paliers de récompenses d'apparence, jusqu'au 22 mars 2027.",
+          "Les gemmes deviennent des objets du sac.",
+          "L'interface, les cartes et tous les sons sont refaits."
+        ]}
+      ]
+    },
     {
       version: "0.5.0",
       date: "2026-12-17",
       titre: "L'Arsenal",
-      image: "assets/img/galerie/n_fightforge-petit.webp",
       resume: "Armes et armures de classe du T1 au T6, services VIP, score de puissance et une ville plus grande.",
       sections: [
         { titre: "Nouveautés", points: [
@@ -64,7 +99,6 @@ window.VAELMYR_DONNEES = {
       version: "0.4.0",
       date: "2026-12-17",
       titre: "Forge et banque commune",
-      image: "assets/img/galerie/n_gems-petit.webp",
       resume: "Une banque partagée par tous tes personnages, les minerais et les lingots, un artisan par métier.",
       sections: [
         { titre: "Nouveautés", points: [
@@ -84,7 +118,6 @@ window.VAELMYR_DONNEES = {
       version: "0.3.0",
       date: "2026-12-17",
       titre: "Un monde vivant",
-      image: "assets/img/galerie/zone_t3-petit.webp",
       resume: "Monstres et camps dans chaque région, gemmes revues, premier test du multijoueur et un jeu plus fluide.",
       sections: [
         { titre: "Nouveautés", points: [
@@ -103,7 +136,6 @@ window.VAELMYR_DONNEES = {
       version: "0.2.0",
       date: "2026-12-16",
       titre: "La Tour de l'Ombre",
-      image: "assets/img/galerie/etage2_cimes-petit.webp",
       resume: "Quatre donjons élémentaires et leurs seigneurs, gemmes, montures et ton île personnelle.",
       sections: [
         { titre: "Nouveautés", points: [
@@ -120,7 +152,6 @@ window.VAELMYR_DONNEES = {
       version: "0.1.0",
       date: "2026-12-15",
       titre: "Premiers pas",
-      image: "assets/img/galerie/v_town-petit.webp",
       resume: "La première version jouable : la ville enneigée, six héros, la récolte et l'artisanat.",
       sections: [
         { titre: "Nouveautés", points: [

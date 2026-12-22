@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://tmdqatevntvcuxzfsney.supabase.co wss://tmdqatevntvcuxzfsney.supabase.co; manifest-src 'self'; worker-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les six héros et leurs armes · Vaelmyr Online</title>
+<meta name="description" content="Gardien, Prêtre, Archer, Mage, Berserker et Assassin : leurs 54 armes et toutes leurs compétences.">
+<meta name="theme-color" content="#10131f">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Vaelmyr Online">
+<meta property="og:title" content="Les six héros et leurs armes · Vaelmyr Online">
+<meta property="og:description" content="Gardien, Prêtre, Archer, Mage, Berserker et Assassin : leurs 54 armes et toutes leurs compétences.">
+<meta property="og:image" content="https://vaelos-pixel.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/donnees.js" defer></script>
+<script src="assets/js/commun.js" defer></script>
+<script src="assets/js/armes.js" defer></script>
+<script src="assets/js/heros.js" defer></script>
+</head>
+<body data-page="heros">
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="container">
+    <a class="marque" href="index.html" aria-label="Vaelmyr Online, accueil"><img src="assets/img/logo-vaelmyr-online-96.webp" alt="" width="44" height="44"><span>VAELMYR <small>ONLINE</small></span></a>
+    <button class="menu-bouton" type="button" aria-controls="nav" aria-expanded="false"><span class="visuellement-cache">Menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="heros.html" data-page="heros">Héros</a>
+      <a href="monde.html" data-page="monde">Monde</a>
+      <a href="mises-a-jour.html" data-page="mises-a-jour">Mises à jour</a>
+      <a href="hotel-des-ventes.html" data-page="hdv">Hôtel des ventes</a>
+      <a href="telecharger.html" data-page="telecharger">Télécharger</a>
+      <a class="btn btn-contour btn-petit" id="bouton-compte" href="compte.html" data-page="compte">Mon compte</a>
+    </nav>
+  </div>
+</header>
+<main id="contenu">
+<section class="container page-titre">
+  <h1>Les héros et leurs armes</h1>
+  <p>Clique sur une arme pour lire ses compétences. Les pourcentages se comptent en dégâts d'arme : ils restent les mêmes du T1 au T12.</p>
+  <nav class="sommaire" aria-label="Héros"><a href="#gardien">Gardien</a><a href="#pretre">Prêtre</a><a href="#archer">Archer</a><a href="#mage">Mage</a><a href="#berserker">Berserker</a><a href="#assassin">Assassin</a></nav>
+</section>
+<section class="fiche" id="gardien">
+  <div class="container fiche-grille">
+    <div class="fiche-portrait"><img src="assets/img/heros/gardien.webp" alt="Gardien" width="600" height="800" loading="lazy"></div>
+    <div>
+      <h2>Gardien</h2>
+      <p class="role">Tank, protège le groupe</p>
+      <p class="texte">Chevalier en armure de plaques. Bouclier levé, il encaisse les coups pour que ses alliés tiennent debout.</p>
+      <dl class="stats"><div><dt>Attaque</dt><dd aria-label="2 sur 5"><i class="plein"></i><i class="plein"></i><i></i><i></i><i></i></dd></div><div><dt>Défense</dt><dd aria-label="5 sur 5"><i class="plein"></i><i class="plein"></i><i class="plein"></i><i class="plein"></i><i class="plein"></i></dd></div><div><dt>Soutien</dt><dd aria-label="2 sur 5"><i class="plein"></i><i class="plein"></i><i></i><i></i><i></i></dd></div><div><dt>Mobilité</dt><dd aria-label="1 sur 5"><i class="plein"></i><i></i><i></i><i></i><i></i></dd></div></dl>
+      <h3>Épées et marteaux, avec un bouclier</h3>
+      <div class="armes" role="group" aria-label="Armes : Gardien">
+          <button type="button" data-arme="epee_tellurique" aria-pressed="false" aria-label="Épée Tellurique" title="Épée Tellurique"><img src="assets/icons/items/epee_tellurique.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="epee_feu" aria-pressed="false" aria-label="Épée de Feu" title="Épée de Feu"><img src="assets/icons/items/epee_feu.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="epee_givre" aria-pressed="false" aria-label="Épée de Givre" title="Épée de Givre"><img src="assets/icons/items/epee_givre.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="epee_foudre" aria-pressed="false" aria-label="Épée de Foudre" title="Épée de Foudre"><img src="assets/icons/items/epee_foudre.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="epee_vent" aria-pressed="false" aria-label="Épée du Vent" title="Épée du Vent"><img src="assets/icons/items/epee_vent.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="epee_astral" aria-pressed="false" aria-label="Épée Astrale" title="Épée Astrale"><img src="assets/icons/items/epee_astral.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="marteau_feu" aria-pressed="false" aria-label="Marteau de Feu" title="Marteau de Feu"><img src="assets/icons/items/marteau_feu.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="marteau_givre" aria-pressed="false" aria-label="Marteau de Givre" title="Marteau de Givre"><img src="assets/icons/items/marteau_givre.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="marteau_foudre" aria-pressed="false" aria-label="Marteau de Foudre" title="Marteau de Foudre"><img src="assets/icons/items/marteau_foudre.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="marteau_vent" aria-pressed="false" aria-label="Marteau du Vent" title="Marteau du Vent"><img src="assets/icons/items/marteau_vent.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="marteau_tellurique" aria-pressed="false" aria-label="Marteau Tellurique" title="Marteau Tellurique"><img src="assets/icons/items/marteau_tellurique.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="marteau_astral" aria-pressed="false" aria-label="Marteau Astral" title="Marteau Astral"><img src="assets/icons/items/marteau_astral.webp" alt="" width="192" height="192" loading="lazy"></button>
+      </div>
+      <div class="arme-detail" data-detail="gardien" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+<section class="fiche" id="pretre">
+  <div class="container fiche-grille">
+    <div class="fiche-portrait"><img src="assets/img/heros/pretre.webp" alt="Prêtre" width="600" height="800" loading="lazy"></div>
+    <div>
+      <h2>Prêtre</h2>
+      <p class="role">Soigneur</p>
+      <p class="texte">Porteur de la flamme sacrée. Il soigne ses compagnons et repousse les ténèbres avec son bâton béni.</p>
+      <dl class="stats"><div><dt>Attaque</dt><dd aria-label="1 sur 5"><i class="plein"></i><i></i><i></i><i></i><i></i></dd></div><div><dt>Défense</dt><dd aria-label="2 sur 5"><i class="plein"></i><i class="plein"></i><i></i><i></i><i></i></dd></div><div><dt>Soutien</dt><dd aria-label="5 sur 5"><i class="plein"></i><i class="plein"></i><i class="plein"></i><i class="plein"></i><i class="plein"></i></dd></div><div><dt>Mobilité</dt><dd aria-label="2 sur 5"><i class="plein"></i><i class="plein"></i><i></i><i></i><i></i></dd></div></dl>
+      <h3>Bâtons de lumière, avec un tome</h3>
+      <div class="armes" role="group" aria-label="Armes : Prêtre">
+          <button type="button" data-arme="sceptre_feu" aria-pressed="false" aria-label="Bâton de Feu du Prêtre" title="Bâton de Feu du Prêtre"><img src="assets/icons/items/sceptre_feu.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="sceptre_givre" aria-pressed="false" aria-label="Bâton de Givre du Prêtre" title="Bâton de Givre du Prêtre"><img src="assets/icons/items/sceptre_givre.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="sceptre_foudre" aria-pressed="false" aria-label="Bâton de Foudre du Prêtre" title="Bâton de Foudre du Prêtre"><img src="assets/icons/items/sceptre_foudre.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="sceptre_vent" aria-pressed="false" aria-label="Bâton du Vent du Prêtre" title="Bâton du Vent du Prêtre"><img src="assets/icons/items/sceptre_vent.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="sceptre_tellurique" aria-pressed="false" aria-label="Bâton Tellurique du Prêtre" title="Bâton Tellurique du Prêtre"><img src="assets/icons/items/sceptre_tellurique.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="sceptre_astral" aria-pressed="false" aria-label="Bâton Astral du Prêtre" title="Bâton Astral du Prêtre"><img src="assets/icons/items/sceptre_astral.webp" alt="" width="192" height="192" loading="lazy"></button>
+      </div>
+      <div class="arme-detail" data-detail="pretre" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+<section class="fiche" id="archer">
+  <div class="container fiche-grille">
+    <div class="fiche-portrait"><img src="assets/img/heros/archer.webp" alt="Archer" width="600" height="800" loading="lazy"></div>
+    <div>
+      <h2>Archer</h2>
+      <p class="role">Dégâts à distance</p>
+      <p class="texte">Chasseur des forêts de Vaelmyr. Rapide et précis, il frappe de loin avant que l&#x27;ennemi n&#x27;approche.</p>
+      <dl class="stats"><div><dt>Attaque</dt><dd aria-label="4 sur 5"><i class="plein"></i><i class="plein"></i><i class="plein"></i><i class="plein"></i><i></i></dd></div><div><dt>Défense</dt><dd aria-label="2 sur 5"><i class="plein"></i><i class="plein"></i><i></i><i></i><i></i></dd></div><div><dt>Soutien</dt><dd aria-label="1 sur 5"><i class="plein"></i><i></i><i></i><i></i><i></i></dd></div><div><dt>Mobilité</dt><dd aria-label="4 sur 5"><i class="plein"></i><i class="plein"></i><i class="plein"></i><i class="plein"></i><i></i></dd></div></dl>
+      <h3>Arcs, avec un carquois</h3>
+      <div class="armes" role="group" aria-label="Armes : Archer">
+          <button type="button" data-arme="arc_tellurique" aria-pressed="false" aria-label="Arc Tellurique" title="Arc Tellurique"><img src="assets/icons/items/arc_tellurique.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="arc_feu" aria-pressed="false" aria-label="Arc de Feu" title="Arc de Feu"><img src="assets/icons/items/arc_feu.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="arc_givre" aria-pressed="false" aria-label="Arc de Givre" title="Arc de Givre"><img src="assets/icons/items/arc_givre.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="arc_foudre" aria-pressed="false" aria-label="Arc de Foudre" title="Arc de Foudre"><img src="assets/icons/items/arc_foudre.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="arc_vent" aria-pressed="false" aria-label="Arc du Vent" title="Arc du Vent"><img src="assets/icons/items/arc_vent.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="arc_astral" aria-pressed="false" aria-label="Arc Astral" title="Arc Astral"><img src="assets/icons/items/arc_astral.webp" alt="" width="192" height="192" loading="lazy"></button>
+      </div>
+      <div class="arme-detail" data-detail="archer" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+<section class="fiche" id="mage">
+  <div class="container fiche-grille">
+    <div class="fiche-portrait"><img src="assets/img/heros/mage.webp" alt="Mage" width="600" height="800" loading="lazy"></div>
+    <div>
+      <h2>Mage</h2>
+      <p class="role">Magie de zone</p>
+      <p class="texte">Érudit des arcanes. Son cristal canalise des sorts qui balaient des groupes entiers d&#x27;ennemis.</p>
+      <dl class="stats"><div><dt>Attaque</dt><dd aria-label="5 sur 5"><i class="plein"></i><i class="plein"></i><i class="plein"></i><i class="plein"></i><i class="plein"></i></dd></div><div><dt>Défense</dt><dd aria-label="1 sur 5"><i class="plein"></i><i></i><i></i><i></i><i></i></dd></div><div><dt>Soutien</dt><dd aria-label="2 sur 5"><i class="plein"></i><i class="plein"></i><i></i><i></i><i></i></dd></div><div><dt>Mobilité</dt><dd aria-label="2 sur 5"><i class="plein"></i><i class="plein"></i><i></i><i></i><i></i></dd></div></dl>
+      <h3>Bâtons à cristal, avec un orbe</h3>
+      <div class="armes" role="group" aria-label="Armes : Mage">
+          <button type="button" data-arme="baton_givre" aria-pressed="false" aria-label="Bâton de Givre" title="Bâton de Givre"><img src="assets/icons/items/baton_givre.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="baton_feu" aria-pressed="false" aria-label="Bâton de Feu" title="Bâton de Feu"><img src="assets/icons/items/baton_feu.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="baton_foudre" aria-pressed="false" aria-label="Bâton de Foudre" title="Bâton de Foudre"><img src="assets/icons/items/baton_foudre.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="baton_vent" aria-pressed="false" aria-label="Bâton du Vent" title="Bâton du Vent"><img src="assets/icons/items/baton_vent.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="baton_tellurique" aria-pressed="false" aria-label="Bâton Tellurique" title="Bâton Tellurique"><img src="assets/icons/items/baton_tellurique.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="baton_astral" aria-pressed="false" aria-label="Bâton Astral" title="Bâton Astral"><img src="assets/icons/items/baton_astral.webp" alt="" width="192" height="192" loading="lazy"></button>
+      </div>
+      <div class="arme-detail" data-detail="mage" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+<section class="fiche" id="berserker">
+  <div class="container fiche-grille">
+    <div class="fiche-portrait"><img src="assets/img/heros/berserker.webp" alt="Berserker" width="600" height="800" loading="lazy"></div>
+    <div>
+      <h2>Berserker</h2>
+      <p class="role">Corps à corps dévastateur</p>
+      <p class="texte">Guerrier du Nord à la hache géante. Plus il est blessé, plus sa rage le rend redoutable.</p>
+      <dl class="stats"><div><dt>Attaque</dt><dd aria-label="5 sur 5"><i class="plein"></i><i class="plein"></i><i class="plein"></i><i class="plein"></i><i class="plein"></i></dd></div><div><dt>Défense</dt><dd aria-label="3 sur 5"><i class="plein"></i><i class="plein"></i><i class="plein"></i><i></i><i></i></dd></div><div><dt>Soutien</dt><dd aria-label="1 sur 5"><i class="plein"></i><i></i><i></i><i></i><i></i></dd></div><div><dt>Mobilité</dt><dd aria-label="3 sur 5"><i class="plein"></i><i class="plein"></i><i class="plein"></i><i></i><i></i></dd></div></dl>
+      <h3>Grandes haches et doubles haches</h3>
+      <div class="armes" role="group" aria-label="Armes : Berserker">
+          <button type="button" data-arme="hache_vent" aria-pressed="false" aria-label="Hache du Vent" title="Hache du Vent"><img src="assets/icons/items/hache_vent.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="hache_feu" aria-pressed="false" aria-label="Hache de Feu" title="Hache de Feu"><img src="assets/icons/items/hache_feu.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="hache_givre" aria-pressed="false" aria-label="Hache de Givre" title="Hache de Givre"><img src="assets/icons/items/hache_givre.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="hache_foudre" aria-pressed="false" aria-label="Hache de Foudre" title="Hache de Foudre"><img src="assets/icons/items/hache_foudre.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="hache_tellurique" aria-pressed="false" aria-label="Hache Tellurique" title="Hache Tellurique"><img src="assets/icons/items/hache_tellurique.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="hache_astral" aria-pressed="false" aria-label="Hache Astrale" title="Hache Astrale"><img src="assets/icons/items/hache_astral.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="haches_feu" aria-pressed="false" aria-label="Double Hache de Feu" title="Double Hache de Feu"><img src="assets/icons/items/haches_feu.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="haches_givre" aria-pressed="false" aria-label="Double Hache de Givre" title="Double Hache de Givre"><img src="assets/icons/items/haches_givre.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="haches_foudre" aria-pressed="false" aria-label="Double Hache de Foudre" title="Double Hache de Foudre"><img src="assets/icons/items/haches_foudre.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="haches_vent" aria-pressed="false" aria-label="Double Hache du Vent" title="Double Hache du Vent"><img src="assets/icons/items/haches_vent.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="haches_tellurique" aria-pressed="false" aria-label="Double Hache Tellurique" title="Double Hache Tellurique"><img src="assets/icons/items/haches_tellurique.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="haches_astral" aria-pressed="false" aria-label="Double Hache Astrale" title="Double Hache Astrale"><img src="assets/icons/items/haches_astral.webp" alt="" width="192" height="192" loading="lazy"></button>
+      </div>
+      <div class="arme-detail" data-detail="berserker" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+<section class="fiche" id="assassin">
+  <div class="container fiche-grille">
+    <div class="fiche-portrait"><img src="assets/img/heros/assassin.webp" alt="Assassin" width="600" height="800" loading="lazy"></div>
+    <div>
+      <h2>Assassin</h2>
+      <p class="role">Frappe rapide et furtive</p>
+      <p class="texte">Lame de l&#x27;ombre. Il se glisse derrière ses cibles et frappe avec ses deux dagues.</p>
+      <dl class="stats"><div><dt>Attaque</dt><dd aria-label="4 sur 5"><i class="plein"></i><i class="plein"></i><i class="plein"></i><i class="plein"></i><i></i></dd></div><div><dt>Défense</dt><dd aria-label="1 sur 5"><i class="plein"></i><i></i><i></i><i></i><i></i></dd></div><div><dt>Soutien</dt><dd aria-label="1 sur 5"><i class="plein"></i><i></i><i></i><i></i><i></i></dd></div><div><dt>Mobilité</dt><dd aria-label="5 sur 5"><i class="plein"></i><i class="plein"></i><i class="plein"></i><i class="plein"></i><i class="plein"></i></dd></div></dl>
+      <h3>Dague seule ou paire de dagues</h3>
+      <div class="armes" role="group" aria-label="Armes : Assassin">
+          <button type="button" data-arme="dagues_astral" aria-pressed="false" aria-label="Dagues Astrales" title="Dagues Astrales"><img src="assets/icons/items/dagues_astral.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="dagues_feu" aria-pressed="false" aria-label="Dagues de Feu" title="Dagues de Feu"><img src="assets/icons/items/dagues_feu.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="dagues_givre" aria-pressed="false" aria-label="Dagues de Givre" title="Dagues de Givre"><img src="assets/icons/items/dagues_givre.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="dagues_foudre" aria-pressed="false" aria-label="Dagues de Foudre" title="Dagues de Foudre"><img src="assets/icons/items/dagues_foudre.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="dagues_vent" aria-pressed="false" aria-label="Dagues du Vent" title="Dagues du Vent"><img src="assets/icons/items/dagues_vent.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="dagues_tellurique" aria-pressed="false" aria-label="Dagues Telluriques" title="Dagues Telluriques"><img src="assets/icons/items/dagues_tellurique.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="dague_feu" aria-pressed="false" aria-label="Dague de Feu" title="Dague de Feu"><img src="assets/icons/items/dague_feu.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="dague_givre" aria-pressed="false" aria-label="Dague de Givre" title="Dague de Givre"><img src="assets/icons/items/dague_givre.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="dague_foudre" aria-pressed="false" aria-label="Dague de Foudre" title="Dague de Foudre"><img src="assets/icons/items/dague_foudre.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="dague_vent" aria-pressed="false" aria-label="Dague du Vent" title="Dague du Vent"><img src="assets/icons/items/dague_vent.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="dague_tellurique" aria-pressed="false" aria-label="Dague Tellurique" title="Dague Tellurique"><img src="assets/icons/items/dague_tellurique.webp" alt="" width="192" height="192" loading="lazy"></button>
+          <button type="button" data-arme="dague_astral" aria-pressed="false" aria-label="Dague Astrale" title="Dague Astrale"><img src="assets/icons/items/dague_astral.webp" alt="" width="192" height="192" loading="lazy"></button>
+      </div>
+      <div class="arme-detail" data-detail="assassin" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="pied">
+  <div class="container">
+    <div>
+      <a class="marque" href="index.html"><img src="assets/img/logo-vaelmyr-online-96.webp" alt="" width="36" height="36"><span>VAELMYR <small>ONLINE</small></span></a>
+      <p>Un MMORPG d'aventure, de récolte et d'artisanat, en développement actif.</p>
+    </div>
+    <div>
+      <h2>Le jeu</h2>
+      <ul>
+        <li><a href="heros.html">Héros et armes</a></li>
+        <li><a href="monde.html">Monde et donjons</a></li>
+        <li><a href="mises-a-jour.html">Mises à jour</a></li>
+        <li><a href="telecharger.html">Télécharger</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Ton compte et le site</h2>
+      <ul>
+        <li><a href="compte.html">Mon compte</a></li>
+        <li><a href="hotel-des-ventes.html">Hôtel des ventes</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+        <li><a href="mentions-legales.html#confidentialite">Confidentialité</a></li>
+        <li><a href="mentions-legales.html#cluf">Licence du jeu</a></li>
+      </ul>
+    </div>
+    <div class="bas">
+      <span>© <span data-annee>2026</span> VAELOS. Tous droits réservés.</span>
+      <span>Vaelmyr Online est un jeu original, en version alpha.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

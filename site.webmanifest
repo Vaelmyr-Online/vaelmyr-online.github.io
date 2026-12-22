@@ -1,13 +1,13 @@
 {
   "name": "Vaelmyr Online",
   "short_name": "Vaelmyr",
-  "description": "MMORPG d'aventure, de récolte et d'artisanat : téléchargement, compte et hôtel des ventes.",
+  "description": "MMORPG d'aventure, de récolte et d'artisanat : six héros, 54 armes, des donjons tirés au hasard et une île à bâtir.",
   "lang": "fr",
   "start_url": "index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0d131b",
-  "theme_color": "#0d131b",
+  "background_color": "#10131f",
+  "theme_color": "#10131f",
   "icons": [
     {
       "src": "assets/img/icone-192.png",

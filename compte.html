@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mon compte Vaelmyr Online</title>
 <meta name="description" content="Crée ton compte Vaelmyr Online pour suivre tes personnages, ton inventaire, ta banque et tes ventes depuis le site.">
-<meta name="theme-color" content="#0d131b">
+<meta name="theme-color" content="#10131f">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
@@ -24,6 +24,7 @@
 <script src="assets/js/supabase.min.js" defer></script>
 <script src="assets/js/config.js" defer></script>
 <script src="assets/js/donnees.js" defer></script>
+<script src="assets/js/objets.js" defer></script>
 <script src="assets/js/commun.js" defer></script>
 <script src="assets/js/compte.js" defer></script>
 </head>
@@ -34,10 +35,11 @@
     <a class="marque" href="index.html" aria-label="Vaelmyr Online, accueil"><img src="assets/img/logo-vaelmyr-online-96.webp" alt="" width="44" height="44"><span>VAELMYR <small>ONLINE</small></span></a>
     <button class="menu-bouton" type="button" aria-controls="nav" aria-expanded="false"><span class="visuellement-cache">Menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <nav class="nav" id="nav" aria-label="Navigation principale">
-      <a href="index.html" data-page="accueil">Accueil</a>
-      <a href="telecharger.html" data-page="telecharger">Télécharger</a>
+      <a href="heros.html" data-page="heros">Héros</a>
+      <a href="monde.html" data-page="monde">Monde</a>
       <a href="mises-a-jour.html" data-page="mises-a-jour">Mises à jour</a>
       <a href="hotel-des-ventes.html" data-page="hdv">Hôtel des ventes</a>
+      <a href="telecharger.html" data-page="telecharger">Télécharger</a>
       <a class="btn btn-contour btn-petit" id="bouton-compte" href="compte.html" data-page="compte">Mon compte</a>
     </nav>
   </div>
@@ -50,7 +52,6 @@
 <section class="container section" id="vue-visiteur" hidden>
   <div class="connexion-boite">
     <div class="section-titre">
-      <div class="ornement"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l4 8.5-4 8.5-4-8.5z"/></svg></div>
       <h1>Mon compte Vaelmyr Online</h1>
       <p>Suis tes personnages, ton inventaire et tes ventes depuis le site.</p>
     </div>
@@ -223,20 +224,22 @@
   <div class="container">
     <div>
       <a class="marque" href="index.html"><img src="assets/img/logo-vaelmyr-online-96.webp" alt="" width="36" height="36"><span>VAELMYR <small>ONLINE</small></span></a>
-      <p>Un MMORPG d'aventure, de récolte et d'artisanat, en développement actif. Version <span data-version>Alpha 0.5.0</span>.</p>
+      <p>Un MMORPG d'aventure, de récolte et d'artisanat, en développement actif.</p>
     </div>
     <div>
-      <h2>Jouer</h2>
+      <h2>Le jeu</h2>
       <ul>
-        <li><a href="telecharger.html">Télécharger</a></li>
+        <li><a href="heros.html">Héros et armes</a></li>
+        <li><a href="monde.html">Monde et donjons</a></li>
         <li><a href="mises-a-jour.html">Mises à jour</a></li>
-        <li><a href="hotel-des-ventes.html">Hôtel des ventes</a></li>
-        <li><a href="compte.html">Mon compte</a></li>
+        <li><a href="telecharger.html">Télécharger</a></li>
       </ul>
     </div>
     <div>
-      <h2>Informations</h2>
+      <h2>Ton compte et le site</h2>
       <ul>
+        <li><a href="compte.html">Mon compte</a></li>
+        <li><a href="hotel-des-ventes.html">Hôtel des ventes</a></li>
         <li><a href="mentions-legales.html">Mentions légales</a></li>
         <li><a href="mentions-legales.html#confidentialite">Confidentialité</a></li>
         <li><a href="mentions-legales.html#cluf">Licence du jeu</a></li>

@@ -11,15 +11,15 @@
     const zone = V.$("#nouvelles");
     const d = window.VAELMYR_DONNEES;
     if (!zone || !d || !Array.isArray(d.notes)) return;
-    d.notes.slice(0, 3).forEach((n) => {
-      zone.append(V.el("article", { class: "carte carte-image nouvelle" },
-        n.image ? V.el("img", { src: n.image, alt: "", width: 480, height: 270, loading: "lazy" }) : null,
-        V.el("div", { class: "carte-corps nouvelle" },
-          V.el("span", { class: "version", texte: "Version " + n.version }),
-          V.el("h3", { texte: n.titre }),
-          V.el("time", { datetime: n.date, texte: V.date(n.date) }),
-          V.el("p", { texte: n.resume }),
-          V.el("a", { href: "mises-a-jour.html#" + ancre(n.version), texte: "Lire les notes de version" }))));
+    const derniere = d.notes[0];
+    if (derniere) {
+      V.$("#nouvelle-titre").textContent = derniere.titre;
+      V.$("#nouvelle-resume").textContent = derniere.resume;
+    }
+    d.notes.slice(1, 5).forEach((n) => {
+      zone.append(V.el("li", null,
+        V.el("a", { href: "mises-a-jour.html#" + ancre(n.version), texte: n.titre }),
+        V.el("span", { texte: "Version " + n.version + ", " + V.date(n.date) })));
     });
   }
 

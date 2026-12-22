@@ -232,9 +232,15 @@
   };
   function indexer(items) {
     const m = new Map();
-    items.forEach((i) => m.set(i.id, i));
+    items.forEach((i) => m.set(i.id, V.habiller(i)));
     return m;
   }
+
+  // Nom et icône actuels d'un objet que le serveur connaît sous son ancien nom (voir objets.js)
+  V.habiller = function (item, id) {
+    const o = item && (window.VAELMYR_OBJETS || {})[id || item.id];
+    return o ? Object.assign({}, item, { name: o[0], icon: o[1] }) : item;
+  };
 
   V.CATEGORIES = {
     class_weapon: "Armes de classe", gear: "Équipement", tool: "Outils", resource: "Ressources",
@@ -254,7 +260,7 @@
   };
   /** Case d'objet : icône, quantité, couleur du tier, nom au survol. */
   V.vignette = function (item, id, qte) {
-    const tier = item && item.tier ? Math.min(6, Math.max(1, item.tier)) : 0;
+    const tier = item && item.tier ? Math.min(12, Math.max(1, item.tier)) : 0;
     const nom = item ? item.name : id;
     const img = V.el("img", { src: V.urlIcone(item, id), alt: "", loading: "lazy", width: 96, height: 96 });
     img.addEventListener("error", () => { img.src = ICONE_INCONNUE; }, { once: true });

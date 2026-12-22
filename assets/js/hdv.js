@@ -102,7 +102,16 @@
       .gt("expires_at", new Date().toISOString());
     if (filtres.categorie) q = q.eq("items.category", filtres.categorie);
     if (filtres.tier) q = q.eq("items.tier", Number(filtres.tier));
-    if (filtres.q) q = q.ilike("items.name", "%" + filtres.q + "%");
+    if (filtres.q) {
+      // Le nom affiché peut être plus récent que celui du serveur : on cherche dans les noms affichés
+      const plat = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      let ids = null;
+      try { ids = Array.from((await V.catalogue()).values()).filter((i) => plat(i.name).includes(plat(filtres.q))).map((i) => i.id); }
+      catch (e) { ids = null; }
+      if (jeton !== jetonAnnonces) return;
+      if (!ids) q = q.ilike("items.name", "%" + filtres.q + "%");
+      else q = q.in("item_id", ids.length ? ids : ["-"]);
+    }
     const TRIS = { prix: ["unit_price", true], "prix-desc": ["unit_price", false], fin: ["expires_at", true], recent: ["created_at", false] };
     const tri = TRIS[filtres.tri] || TRIS.prix;
     const debut = filtres.page * PAR_PAGE;
@@ -126,7 +135,7 @@
   }
 
   function ligneAnnonce(a) {
-    const item = Object.assign({ id: a.item_id }, a.items || {});
+    const item = V.habiller(Object.assign({ id: a.item_id }, a.items || {}));
     return V.el("tr", null,
       V.el("td", null, V.el("div", { class: "annonce-objet" },
         V.vignette(item, a.item_id, 0),
