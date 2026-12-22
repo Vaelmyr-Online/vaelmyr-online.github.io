@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://tmdqatevntvcuxzfsney.supabase.co wss://tmdqatevntvcuxzfsney.supabase.co; manifest-src 'self'; worker-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaelmyr Online : MMORPG d&#x27;aventure, de récolte et d&#x27;artisanat</title>
+<meta name="description" content="Vaelmyr Online est un MMORPG original : six héros, récolte et artisanat du T1 au T6, la Tour de l&#x27;Ombre, montures, île et hôtel des ventes. Télécharge le jeu gratuitement.">
+<meta name="theme-color" content="#0d131b">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Vaelmyr Online">
+<meta property="og:title" content="Vaelmyr Online : MMORPG d&#x27;aventure, de récolte et d&#x27;artisanat">
+<meta property="og:description" content="Vaelmyr Online est un MMORPG original : six héros, récolte et artisanat du T1 au T6, la Tour de l&#x27;Ombre, montures, île et hôtel des ventes. Télécharge le jeu gratuitement.">
+<meta property="og:image" content="https://vaelos-pixel.github.io/vaelmyr-online/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/donnees.js" defer></script>
+<script src="assets/js/commun.js" defer></script>
+<script src="assets/js/accueil.js" defer></script>
+</head>
+<body data-page="accueil">
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="container">
+    <a class="marque" href="index.html" aria-label="Vaelmyr Online, accueil"><img src="assets/img/logo-vaelmyr-online-96.webp" alt="" width="44" height="44"><span>VAELMYR <small>ONLINE</small></span></a>
+    <button class="menu-bouton" type="button" aria-controls="nav" aria-expanded="false"><span class="visuellement-cache">Menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="index.html" data-page="accueil">Accueil</a>
+      <a href="telecharger.html" data-page="telecharger">Télécharger</a>
+      <a href="mises-a-jour.html" data-page="mises-a-jour">Mises à jour</a>
+      <a href="hotel-des-ventes.html" data-page="hdv">Hôtel des ventes</a>
+      <a class="btn btn-contour btn-petit" id="bouton-compte" href="compte.html" data-page="compte">Mon compte</a>
+    </nav>
+  </div>
+</header>
+<main id="contenu">
+<section class="heros">
+  <div class="heros-image">
+    <picture>
+      <source media="(max-width: 700px)" srcset="assets/img/accueil-960.webp">
+      <img src="assets/img/accueil.webp" alt="Les quatre portails élémentaires de la Tour de l'Ombre" width="1600" height="900" fetchpriority="high">
+    </picture>
+  </div>
+  <div class="container heros-contenu">
+    <span class="surtitre"><span data-version>Alpha 0.5.0</span> disponible</span>
+    <h1 class="heros-logo"><img src="assets/img/logo-vaelmyr-online.webp" alt="Vaelmyr Online" width="900" height="720"></h1>
+    <p class="accroche">Récolte, forge, explore. Un monde en ligne aux couleurs de l'hiver, où chaque arme que tu portes, tu l'as fabriquée ou gagnée.</p>
+    <div class="actions">
+      <a class="btn btn-or btn-grand" href="telecharger.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11.5M7 10l5 5 5-5M4.5 19.5h15"/></svg>Télécharger le jeu</a>
+      <a class="btn btn-contour btn-grand" href="mises-a-jour.html">Voir les nouveautés</a>
+    </div>
+    <div class="plateformes-mini" aria-label="Plateformes">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 15V6A1.5 1.5 0 0 1 4 4.5zM8 20.5h8M12 16.5v4"/></svg>Windows</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 2.5h7a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2zM10.5 18.5h3"/></svg>Android</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 2.5h7a2.5 2.5 0 0 1 2.5 2.5v14a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 6 19V5a2.5 2.5 0 0 1 2.5-2.5zM10 5h4"/></svg>iPhone (bientôt)</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-titre">
+      <div class="ornement"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l4 8.5-4 8.5-4-8.5z"/></svg></div>
+      <h2>Un monde à bâtir de tes mains</h2>
+      <p>Pas de marchand magique : l'équipement de Vaelmyr vient des ressources que les joueurs récoltent, transforment et s'échangent.</p>
+    </div>
+    <div class="grille grille-4">
+      <article class="carte carte-image">
+        <img src="assets/img/galerie/n_fightforge-petit.webp" alt="" width="480" height="270" loading="lazy">
+        <div class="carte-corps"><h3>Six héros, six façons de jouer</h3><p>Gardien, prêtre, archer, mage, berserker ou assassin : chaque héros a ses armes, ses sorts et sa place dans le groupe.</p></div>
+      </article>
+      <article class="carte carte-image">
+        <img src="assets/img/galerie/zone_t3-petit.webp" alt="" width="480" height="270" loading="lazy">
+        <div class="carte-corps"><h3>Récolte et artisanat du T1 au T6</h3><p>Bois, pierre, minerai, fibres, cuirs et poissons : récolte dans six régions de plus en plus dangereuses, puis forge ton équipement chez les artisans.</p></div>
+      </article>
+      <article class="carte carte-image">
+        <img src="assets/img/galerie/etage2_cimes-petit.webp" alt="" width="480" height="270" loading="lazy">
+        <div class="carte-corps"><h3>La Tour de l&#x27;Ombre</h3><p>Quatre donjons élémentaires et leurs seigneurs, à affronter du tier 1 au tier 12 pour des coffres et des gemmes rares.</p></div>
+      </article>
+      <article class="carte carte-image">
+        <img src="assets/img/galerie/v_auction-petit.webp" alt="" width="480" height="270" loading="lazy">
+        <div class="carte-corps"><h3>Commerce, montures et île</h3><p>Vends tes trouvailles à l&#x27;hôtel des ventes, pars au galop sur ta monture et fais pousser ta ferme sur ton île.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="heros">
+  <div class="container">
+    <div class="section-titre">
+      <div class="ornement"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l4 8.5-4 8.5-4-8.5z"/></svg></div>
+      <h2>Choisis ton héros</h2>
+      <p>Six classes, chacune avec ses armes de classe à fabriquer du T1 au T6 et sa famille d'armure.</p>
+    </div>
+    <div class="classes">
+      <article class="carte classe">
+        <img src="assets/img/classes/gardien.webp" alt="Le héros gardien de Vaelmyr" width="300" height="600" loading="lazy">
+        <div class="carte-corps"><span class="role">Tank</span><h3>Gardien</h3><p>Protège le groupe derrière son bouclier et encaisse les coups.</p></div>
+      </article>
+      <article class="carte classe">
+        <img src="assets/img/classes/pretre.webp" alt="Le héros prêtre de Vaelmyr" width="300" height="600" loading="lazy">
+        <div class="carte-corps"><span class="role">Soigneur</span><h3>Prêtre</h3><p>Soigne ses alliés et les garde debout dans les pires combats.</p></div>
+      </article>
+      <article class="carte classe">
+        <img src="assets/img/classes/archer.webp" alt="Le héros archer de Vaelmyr" width="300" height="600" loading="lazy">
+        <div class="carte-corps"><span class="role">Dégâts à distance</span><h3>Archer</h3><p>Frappe de loin, avec précision, avant que l&#x27;ennemi n&#x27;approche.</p></div>
+      </article>
+      <article class="carte classe">
+        <img src="assets/img/classes/mage.webp" alt="Le héros mage de Vaelmyr" width="300" height="600" loading="lazy">
+        <div class="carte-corps"><span class="role">Magie de zone</span><h3>Mage</h3><p>Déchaîne les éléments sur des groupes entiers d&#x27;ennemis.</p></div>
+      </article>
+      <article class="carte classe">
+        <img src="assets/img/classes/berserker.webp" alt="Le héros berserker de Vaelmyr" width="300" height="600" loading="lazy">
+        <div class="carte-corps"><span class="role">Corps à corps</span><h3>Berserker</h3><p>Un corps à corps dévastateur, à la hache et au marteau.</p></div>
+      </article>
+      <article class="carte classe">
+        <img src="assets/img/classes/assassin.webp" alt="Le héros assassin de Vaelmyr" width="300" height="600" loading="lazy">
+        <div class="carte-corps"><span class="role">Frappe rapide</span><h3>Assassin</h3><p>Frappe vite, frappe fort, et disparaît dans l&#x27;ombre.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-titre">
+      <div class="ornement"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l4 8.5-4 8.5-4-8.5z"/></svg></div>
+      <h2>En images</h2>
+      <p>Captures prises en jeu pendant l'alpha.</p>
+    </div>
+    <div class="galerie" id="galerie">
+      <button type="button" data-grand="assets/img/galerie/v_town.webp" data-legende="La ville enneigée, cœur de Vaelmyr" aria-label="Agrandir : La ville enneigée, cœur de Vaelmyr">
+        <img src="assets/img/galerie/v_town-petit.webp" alt="La ville enneigée, cœur de Vaelmyr" width="480" height="270" loading="lazy"><span>La ville enneigée, cœur de Vaelmyr</span>
+      </button>
+      <button type="button" data-grand="assets/img/galerie/n_fightforge.webp" data-legende="Combat dans la Forge d&#x27;Ignar" aria-label="Agrandir : Combat dans la Forge d&#x27;Ignar">
+        <img src="assets/img/galerie/n_fightforge-petit.webp" alt="Combat dans la Forge d&#x27;Ignar" width="480" height="270" loading="lazy"><span>Combat dans la Forge d&#x27;Ignar</span>
+      </button>
+      <button type="button" data-grand="assets/img/galerie/seigneur_velyth.webp" data-legende="Le seigneur du Puits de Vélyth" aria-label="Agrandir : Le seigneur du Puits de Vélyth">
+        <img src="assets/img/galerie/seigneur_velyth-petit.webp" alt="Le seigneur du Puits de Vélyth" width="480" height="270" loading="lazy"><span>Le seigneur du Puits de Vélyth</span>
+      </button>
+      <button type="button" data-grand="assets/img/galerie/zone_t3.webp" data-legende="Les zones sauvages, du T1 au T6" aria-label="Agrandir : Les zones sauvages, du T1 au T6">
+        <img src="assets/img/galerie/zone_t3-petit.webp" alt="Les zones sauvages, du T1 au T6" width="480" height="270" loading="lazy"><span>Les zones sauvages, du T1 au T6</span>
+      </button>
+      <button type="button" data-grand="assets/img/galerie/v_ride.webp" data-legende="Monture au galop" aria-label="Agrandir : Monture au galop">
+        <img src="assets/img/galerie/v_ride-petit.webp" alt="Monture au galop" width="480" height="270" loading="lazy"><span>Monture au galop</span>
+      </button>
+      <button type="button" data-grand="assets/img/galerie/sort_meteore.webp" data-legende="Météore du mage" aria-label="Agrandir : Météore du mage">
+        <img src="assets/img/galerie/sort_meteore-petit.webp" alt="Météore du mage" width="480" height="270" loading="lazy"><span>Météore du mage</span>
+      </button>
+      <button type="button" data-grand="assets/img/galerie/ile_ferme.webp" data-legende="Ton île et sa ferme" aria-label="Agrandir : Ton île et sa ferme">
+        <img src="assets/img/galerie/ile_ferme-petit.webp" alt="Ton île et sa ferme" width="480" height="270" loading="lazy"><span>Ton île et sa ferme</span>
+      </button>
+      <button type="button" data-grand="assets/img/galerie/v_auction.webp" data-legende="L&#x27;hôtel des ventes" aria-label="Agrandir : L&#x27;hôtel des ventes">
+        <img src="assets/img/galerie/v_auction-petit.webp" alt="L&#x27;hôtel des ventes" width="480" height="270" loading="lazy"><span>L&#x27;hôtel des ventes</span>
+      </button>
+      <button type="button" data-grand="assets/img/galerie/selection_creation.webp" data-legende="Création du personnage" aria-label="Agrandir : Création du personnage">
+        <img src="assets/img/galerie/selection_creation-petit.webp" alt="Création du personnage" width="480" height="270" loading="lazy"><span>Création du personnage</span>
+      </button>
+      <button type="button" data-grand="assets/img/galerie/n_gems.webp" data-legende="Atelier des gemmes" aria-label="Agrandir : Atelier des gemmes">
+        <img src="assets/img/galerie/n_gems-petit.webp" alt="Atelier des gemmes" width="480" height="270" loading="lazy"><span>Atelier des gemmes</span>
+      </button>
+      <button type="button" data-grand="assets/img/galerie/etage2_cimes.webp" data-legende="Les Cimes de Zéphyrion" aria-label="Agrandir : Les Cimes de Zéphyrion">
+        <img src="assets/img/galerie/etage2_cimes-petit.webp" alt="Les Cimes de Zéphyrion" width="480" height="270" loading="lazy"><span>Les Cimes de Zéphyrion</span>
+      </button>
+      <button type="button" data-grand="assets/img/galerie/hall_portails_ouverts.webp" data-legende="Les portails de la Tour de l&#x27;Ombre" aria-label="Agrandir : Les portails de la Tour de l&#x27;Ombre">
+        <img src="assets/img/galerie/hall_portails_ouverts-petit.webp" alt="Les portails de la Tour de l&#x27;Ombre" width="480" height="270" loading="lazy"><span>Les portails de la Tour de l&#x27;Ombre</span>
+      </button>
+    </div>
+  </div>
+  <dialog class="visionneuse" id="visionneuse" aria-label="Capture agrandie">
+    <figure>
+      <img alt="" width="1280" height="720">
+      <figcaption><span id="visionneuse-legende"></span><button class="btn btn-discret btn-petit" type="button" id="visionneuse-fermer">Fermer</button></figcaption>
+    </figure>
+  </dialog>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-titre">
+      <div class="ornement"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l4 8.5-4 8.5-4-8.5z"/></svg></div>
+      <h2>Dernières nouvelles</h2>
+      <p>Vaelmyr Online avance vite : voici les dernières mises à jour.</p>
+    </div>
+    <div class="grille grille-3" id="nouvelles"></div>
+    <noscript><p class="message message-info">Active JavaScript pour voir les nouvelles, ou ouvre la page <a href="mises-a-jour.html">Mises à jour</a>.</p></noscript>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="appel">
+      <h2>Ton aventure commence ici</h2>
+      <p>Télécharge Vaelmyr Online gratuitement, puis crée ton compte pour suivre tes personnages et l'hôtel des ventes depuis le site.</p>
+      <div class="actions">
+        <a class="btn btn-or btn-grand" href="telecharger.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11.5M7 10l5 5 5-5M4.5 19.5h15"/></svg>Télécharger</a>
+        <a class="btn btn-contour btn-grand" href="compte.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c.8-3.6 4-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/></svg>Créer mon compte</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="pied">
+  <div class="container">
+    <div>
+      <a class="marque" href="index.html"><img src="assets/img/logo-vaelmyr-online-96.webp" alt="" width="36" height="36"><span>VAELMYR <small>ONLINE</small></span></a>
+      <p>Un MMORPG d'aventure, de récolte et d'artisanat, en développement actif. Version <span data-version>Alpha 0.5.0</span>.</p>
+    </div>
+    <div>
+      <h2>Jouer</h2>
+      <ul>
+        <li><a href="telecharger.html">Télécharger</a></li>
+        <li><a href="mises-a-jour.html">Mises à jour</a></li>
+        <li><a href="hotel-des-ventes.html">Hôtel des ventes</a></li>
+        <li><a href="compte.html">Mon compte</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Informations</h2>
+      <ul>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+        <li><a href="mentions-legales.html#confidentialite">Confidentialité</a></li>
+        <li><a href="mentions-legales.html#cluf">Licence du jeu</a></li>
+      </ul>
+    </div>
+    <div class="bas">
+      <span>© <span data-annee>2026</span> VAELOS. Tous droits réservés.</span>
+      <span>Vaelmyr Online est un jeu original, en version alpha.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

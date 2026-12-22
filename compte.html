@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://tmdqatevntvcuxzfsney.supabase.co wss://tmdqatevntvcuxzfsney.supabase.co; manifest-src 'self'; worker-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon compte Vaelmyr Online</title>
+<meta name="description" content="Crée ton compte Vaelmyr Online pour suivre tes personnages, ton inventaire, ta banque et tes ventes depuis le site.">
+<meta name="theme-color" content="#0d131b">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Vaelmyr Online">
+<meta property="og:title" content="Mon compte Vaelmyr Online">
+<meta property="og:description" content="Crée ton compte Vaelmyr Online pour suivre tes personnages, ton inventaire, ta banque et tes ventes depuis le site.">
+<meta property="og:image" content="https://vaelos-pixel.github.io/vaelmyr-online/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/supabase.min.js" defer></script>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/donnees.js" defer></script>
+<script src="assets/js/commun.js" defer></script>
+<script src="assets/js/compte.js" defer></script>
+</head>
+<body data-page="compte">
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="container">
+    <a class="marque" href="index.html" aria-label="Vaelmyr Online, accueil"><img src="assets/img/logo-vaelmyr-online-96.webp" alt="" width="44" height="44"><span>VAELMYR <small>ONLINE</small></span></a>
+    <button class="menu-bouton" type="button" aria-controls="nav" aria-expanded="false"><span class="visuellement-cache">Menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="index.html" data-page="accueil">Accueil</a>
+      <a href="telecharger.html" data-page="telecharger">Télécharger</a>
+      <a href="mises-a-jour.html" data-page="mises-a-jour">Mises à jour</a>
+      <a href="hotel-des-ventes.html" data-page="hdv">Hôtel des ventes</a>
+      <a class="btn btn-contour btn-petit" id="bouton-compte" href="compte.html" data-page="compte">Mon compte</a>
+    </nav>
+  </div>
+</header>
+<main id="contenu">
+<section class="container section" id="vue-chargement" aria-busy="true">
+  <p class="meta"><span class="chargement"></span> Chargement de ton compte…</p>
+</section>
+
+<section class="container section" id="vue-visiteur" hidden>
+  <div class="connexion-boite">
+    <div class="section-titre">
+      <div class="ornement"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l4 8.5-4 8.5-4-8.5z"/></svg></div>
+      <h1>Mon compte Vaelmyr Online</h1>
+      <p>Suis tes personnages, ton inventaire et tes ventes depuis le site.</p>
+    </div>
+    <div class="carte">
+      <div class="onglets" role="tablist" aria-label="Connexion ou inscription">
+        <button type="button" role="tab" id="onglet-connexion" aria-selected="true" aria-controls="form-connexion">Connexion</button>
+        <button type="button" role="tab" id="onglet-inscription" aria-selected="false" aria-controls="form-inscription">Créer un compte</button>
+      </div>
+
+      <form class="formulaire" id="form-connexion" role="tabpanel" aria-labelledby="onglet-connexion" novalidate>
+        <div class="champ"><label for="cx-email">Adresse e-mail</label><input id="cx-email" type="email" autocomplete="email" required maxlength="254"></div>
+        <div class="champ"><label for="cx-mdp">Mot de passe</label><input id="cx-mdp" type="password" autocomplete="current-password" required maxlength="128"></div>
+        <button class="btn btn-or" type="submit">Se connecter</button>
+        <p class="meta"><a href="#" id="lien-oubli">Mot de passe oublié ?</a></p>
+      </form>
+
+      <form class="formulaire" id="form-inscription" role="tabpanel" aria-labelledby="onglet-inscription" hidden novalidate>
+        <div class="champ">
+          <label for="ins-pseudo">Pseudo</label>
+          <input id="ins-pseudo" type="text" autocomplete="nickname" required minlength="3" maxlength="16" spellcheck="false">
+          <span class="indice-pseudo" id="ins-pseudo-indice" aria-live="polite"></span>
+        </div>
+        <div class="champ"><label for="ins-email">Adresse e-mail</label><input id="ins-email" type="email" autocomplete="email" required maxlength="254"></div>
+        <div class="champ">
+          <label for="ins-mdp">Mot de passe</label>
+          <input id="ins-mdp" type="password" autocomplete="new-password" required minlength="10" maxlength="128" aria-describedby="ins-mdp-aide">
+          <div class="force" aria-hidden="true"><span id="ins-force"></span></div>
+          <span class="aide" id="ins-mdp-aide">10 caractères minimum. Mélange lettres, chiffres et symboles.</span>
+        </div>
+        <div class="champ"><label for="ins-mdp2">Confirme le mot de passe</label><input id="ins-mdp2" type="password" autocomplete="new-password" required maxlength="128"></div>
+        <label class="case"><input id="ins-cgu" type="checkbox" required> <span>J'accepte les <a href="mentions-legales.html#cluf" target="_blank" rel="noopener">conditions d'utilisation</a> et la <a href="mentions-legales.html#confidentialite" target="_blank" rel="noopener">politique de confidentialité</a>.</span></label>
+        <button class="btn btn-or" type="submit">Créer mon compte</button>
+      </form>
+
+      <form class="formulaire" id="form-oubli" hidden novalidate>
+        <h2>Mot de passe oublié</h2>
+        <p class="meta">Indique ton adresse e-mail : tu recevras un lien pour choisir un nouveau mot de passe.</p>
+        <div class="champ"><label for="ou-email">Adresse e-mail</label><input id="ou-email" type="email" autocomplete="email" required maxlength="254"></div>
+        <button class="btn btn-or" type="submit">Recevoir le lien</button>
+        <p class="meta"><a href="#" id="lien-retour">Retour à la connexion</a></p>
+      </form>
+
+      <form class="formulaire" id="form-nouveau-mdp" hidden novalidate>
+        <h2>Nouveau mot de passe</h2>
+        <div class="champ"><label for="nm-mdp">Nouveau mot de passe</label><input id="nm-mdp" type="password" autocomplete="new-password" required minlength="10" maxlength="128"></div>
+        <div class="champ"><label for="nm-mdp2">Confirme-le</label><input id="nm-mdp2" type="password" autocomplete="new-password" required maxlength="128"></div>
+        <button class="btn btn-or" type="submit">Enregistrer</button>
+      </form>
+
+      <div class="message" id="msg-visiteur" role="status" hidden></div>
+    </div>
+  </div>
+</section>
+
+<section class="container section" id="vue-membre" hidden>
+  <div class="compte-entete">
+    <div>
+      <h1>Bonjour, <span id="m-pseudo"></span></h1>
+      <p class="meta" id="m-depuis"></p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-contour" href="hotel-des-ventes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4c3.3 0 6 1.3 6 3s-2.7 3-6 3-6-1.3-6-3 2.7-3 6-3zM3 7v4c0 1.7 2.7 3 6 3s6-1.3 6-3V7M9 14v3c0 1.7 2.7 3 6 3s6-1.3 6-3v-4c0-1.7-2.7-3-6-3"/></svg>Hôtel des ventes</a>
+      <button class="btn btn-discret" type="button" id="b-deconnexion">Se déconnecter</button>
+    </div>
+  </div>
+
+  <div class="onglets" role="tablist" aria-label="Sections du compte">
+    <button type="button" role="tab" aria-selected="true" aria-controls="p-personnages" id="o-personnages">Personnages</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="p-banque" id="o-banque">Banque</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="p-importer" id="o-importer">Importer ma sauvegarde</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="p-parametres" id="o-parametres">Paramètres</button>
+  </div>
+
+  <div id="p-personnages" role="tabpanel" aria-labelledby="o-personnages">
+    <div class="personnages" id="liste-persos"></div>
+    <p class="vide-texte" id="aucun-perso" hidden>Aucun personnage pour l'instant. Ils apparaîtront ici quand les serveurs en ligne ouvriront. En attendant, tu peux <a href="#" data-aller="importer">importer ta sauvegarde</a> pour les voir.</p>
+    <div class="bloc" id="detail-perso" hidden>
+      <div class="bloc-titre"><h2 id="d-nom"></h2><span id="d-statut"></span></div>
+      <p class="meta" id="d-infos"></p>
+      <h3>Équipement</h3>
+      <div class="equipement" id="d-equipement"></div>
+      <div class="bloc">
+        <div class="bloc-titre"><h3>Sac</h3><span class="meta" id="d-sac-total"></span></div>
+        <div class="objets" id="d-sac"></div>
+      </div>
+      <div class="bloc">
+        <button class="btn btn-danger btn-petit" type="button" id="b-retirer-perso" hidden>Retirer ce personnage importé du site</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="p-banque" role="tabpanel" aria-labelledby="o-banque" hidden>
+    <div class="grille grille-2">
+      <div class="carte">
+        <h2>Gains de l'hôtel des ventes</h2>
+        <p class="meta">L'argent de tes ventes attend ici jusqu'à ce que tu l'encaisses sur un personnage.</p>
+        <p><strong id="b-gains"></strong></p>
+        <div class="formulaire">
+          <div class="champ"><label for="b-perso">Encaisser sur</label><select id="b-perso"></select></div>
+          <button class="btn btn-or" type="button" id="b-encaisser">Encaisser</button>
+        </div>
+      </div>
+      <div class="carte">
+        <h2>Banque commune</h2>
+        <p class="meta" id="b-infos"></p>
+        <p id="b-statut"></p>
+      </div>
+    </div>
+    <div class="bloc">
+      <div class="bloc-titre"><h3>Objets en banque</h3><span class="meta" id="b-total"></span></div>
+      <div class="objets" id="b-objets"></div>
+    </div>
+  </div>
+
+  <div id="p-importer" role="tabpanel" aria-labelledby="o-importer" hidden>
+    <div class="carte">
+      <h2>Importer ma sauvegarde (version PC)</h2>
+      <p>Tant que les serveurs en ligne ne sont pas ouverts, tes personnages vivent dans ta sauvegarde sur ton PC. Importe-la pour les voir ici. Ces copies sont marquées <strong>non vérifiées</strong> : elles servent à l'affichage et ne peuvent pas commercer.</p>
+      <ol class="etapes">
+        <li>Appuie sur <strong>Windows + R</strong>, colle <code class="chemin">%APPDATA%\Godot\app_userdata\Vaelmyr</code> puis valide.</li>
+        <li>Glisse ici <strong>vaelmyr_personnages.json</strong>, et aussi <strong>vaelmyr_personnages_banque.json</strong> pour ta banque.</li>
+        <li>Vérifie l'aperçu, puis clique sur <strong>Importer</strong>.</li>
+      </ol>
+      <div class="zone-depot bloc" id="zone-depot">
+        <p>Glisse tes fichiers de sauvegarde ici</p>
+        <label class="btn btn-contour" for="fichiers-sauvegarde">Choisir les fichiers</label>
+        <input class="visuellement-cache" id="fichiers-sauvegarde" type="file" accept=".json,application/json" multiple>
+      </div>
+      <div class="bloc" id="apercu-import" hidden>
+        <h3>Aperçu</h3>
+        <div class="personnages" id="apercu-persos"></div>
+        <p class="meta" id="apercu-banque"></p>
+        <div class="actions"><button class="btn btn-or" type="button" id="b-importer">Importer</button></div>
+      </div>
+      <div class="message bloc" id="msg-import" role="status" hidden></div>
+    </div>
+  </div>
+
+  <div id="p-parametres" role="tabpanel" aria-labelledby="o-parametres" hidden>
+    <div class="grille grille-2">
+      <form class="carte formulaire" id="f-pseudo" novalidate>
+        <h2>Pseudo</h2>
+        <div class="champ"><label for="pa-pseudo">Nouveau pseudo</label><input id="pa-pseudo" type="text" minlength="3" maxlength="16" required spellcheck="false"></div>
+        <button class="btn btn-contour" type="submit">Changer de pseudo</button>
+      </form>
+      <form class="carte formulaire" id="f-email" novalidate>
+        <h2>Adresse e-mail</h2>
+        <p class="meta" id="pa-email-actuel"></p>
+        <div class="champ"><label for="pa-email">Nouvelle adresse</label><input id="pa-email" type="email" autocomplete="email" required maxlength="254"></div>
+        <button class="btn btn-contour" type="submit">Changer d'adresse</button>
+      </form>
+      <form class="carte formulaire" id="f-mdp" novalidate>
+        <h2>Mot de passe</h2>
+        <div class="champ"><label for="pa-mdp">Nouveau mot de passe</label><input id="pa-mdp" type="password" autocomplete="new-password" minlength="10" maxlength="128" required></div>
+        <div class="champ"><label for="pa-mdp2">Confirme-le</label><input id="pa-mdp2" type="password" autocomplete="new-password" maxlength="128" required></div>
+        <button class="btn btn-contour" type="submit">Changer le mot de passe</button>
+      </form>
+      <form class="carte formulaire" id="f-supprimer" novalidate>
+        <h2>Supprimer mon compte</h2>
+        <p class="meta">Ton compte, tes personnages, ta banque et tes annonces seront effacés définitivement.</p>
+        <div class="champ"><label for="pa-confirmation">Pour confirmer, tape ton pseudo</label><input id="pa-confirmation" type="text" autocomplete="off" required spellcheck="false"></div>
+        <button class="btn btn-danger" type="submit">Supprimer définitivement</button>
+      </form>
+    </div>
+    <div class="message bloc" id="msg-parametres" role="status" hidden></div>
+  </div>
+</section>
+</main>
+<footer class="pied">
+  <div class="container">
+    <div>
+      <a class="marque" href="index.html"><img src="assets/img/logo-vaelmyr-online-96.webp" alt="" width="36" height="36"><span>VAELMYR <small>ONLINE</small></span></a>
+      <p>Un MMORPG d'aventure, de récolte et d'artisanat, en développement actif. Version <span data-version>Alpha 0.5.0</span>.</p>
+    </div>
+    <div>
+      <h2>Jouer</h2>
+      <ul>
+        <li><a href="telecharger.html">Télécharger</a></li>
+        <li><a href="mises-a-jour.html">Mises à jour</a></li>
+        <li><a href="hotel-des-ventes.html">Hôtel des ventes</a></li>
+        <li><a href="compte.html">Mon compte</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Informations</h2>
+      <ul>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+        <li><a href="mentions-legales.html#confidentialite">Confidentialité</a></li>
+        <li><a href="mentions-legales.html#cluf">Licence du jeu</a></li>
+      </ul>
+    </div>
+    <div class="bas">
+      <span>© <span data-annee>2026</span> VAELOS. Tous droits réservés.</span>
+      <span>Vaelmyr Online est un jeu original, en version alpha.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

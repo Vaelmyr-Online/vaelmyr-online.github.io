@@ -1,0 +1,136 @@
+/* =====================================================================
+   Vaelmyr Online : contenu du site à mettre à jour à chaque version
+   ---------------------------------------------------------------------
+   1. Change « version » et « date ».
+   2. Mets les liens de téléchargement (url), la taille et l'empreinte SHA-256
+      donnée par construire-installateur.bat. Un lien vide affiche « Bientôt disponible ».
+   3. Ajoute la nouvelle note de version EN HAUT de la liste « notes ».
+   ===================================================================== */
+window.VAELMYR_DONNEES = {
+  version: "0.5.0",
+  canal: "Alpha",
+  date: "2026-12-17",
+
+  telechargements: {
+    windows: {
+      fichier: "Vaelmyr-Online-Setup-0.5.0.exe",
+      url: "",
+      taille: "210 Mo",
+      sha256: "5f1613940f142a8020b61e375a8cba4ccf26f20d8a8d96d0483a04453df9b117"
+    },
+    windowsPortable: {
+      fichier: "Vaelmyr-Online-0.5.0-Windows-portable.zip",
+      url: "",
+      taille: "233 Mo",
+      sha256: "8a785cc7cf3dbf2bc0bd81e9fba85b4e0412ce8ef9a1bd3f81d1bd800286d994"
+    },
+    android: {
+      // APK Release signée (com.vaelos.vaelmyr), Android 7 ou plus, 64 bits (arm64)
+      fichier: "Vaelmyr-Online-0.5.0.apk",
+      url: "",
+      taille: "253 Mo",
+      sha256: "e28526cd46473f5e29d995a326c930668cf1101479c76a591ade6e18b0d043e6"
+    },
+    iphone: {
+      // lien public TestFlight (https://testflight.apple.com/join/...) quand la bêta sera prête
+      url: ""
+    }
+  },
+
+  notes: [
+    {
+      version: "0.5.0",
+      date: "2026-12-17",
+      titre: "L'Arsenal",
+      image: "assets/img/galerie/n_fightforge-petit.webp",
+      resume: "Armes et armures de classe du T1 au T6, services VIP, score de puissance et une ville plus grande.",
+      sections: [
+        { titre: "Nouveautés", points: [
+          "Le jeu s'appelle maintenant Vaelmyr Online, avec un nouveau logo.",
+          "Chaque arme, main gauche et armure de classe se fabrique dès le T1 et devient plus forte à chaque tier, jusqu'au T6.",
+          "Trois familles d'armures : tissu pour le mage et le prêtre, cuir pour l'assassin, l'archer et le berserker, fer pour le gardien.",
+          "Services VIP : hôtel des ventes accessible partout, artisan appelé à tes côtés, retour en ville.",
+          "Fiche de personnage avec score de puissance, rang et graphique de tes forces.",
+          "Bocaux de poussière en quatre tailles : 100, 1 000, 10 000 et 100 000."
+        ]},
+        { titre: "Améliorations", points: [
+          "La ville est plus grande, avec des parvis pavés devant chaque atelier.",
+          "Quatre camps de monstres par zone et plus de vie : oiseaux, feuilles qui tombent, flocons.",
+          "Sans arme, seul le clic droit est disponible : les compétences demandent une arme équipée."
+        ]}
+      ]
+    },
+    {
+      version: "0.4.0",
+      date: "2026-12-17",
+      titre: "Forge et banque commune",
+      image: "assets/img/galerie/n_gems-petit.webp",
+      resume: "Une banque partagée par tous tes personnages, les minerais et les lingots, un artisan par métier.",
+      sections: [
+        { titre: "Nouveautés", points: [
+          "La banque est commune à tous les personnages de ton compte, avec glisser-déposer entre le sac et les coffres.",
+          "Nouvelle famille de minerais (cuivre, étain, fer, cobalt, orichalque, astralite), fondus en lingots à la forge.",
+          "Bocaux de poussière élémentaire, échangeables entre joueurs.",
+          "Un nouveau sapin de Noël au cœur de la ville."
+        ]},
+        { titre: "Améliorations", points: [
+          "Chaque artisan propose ses propres recettes, rangées par catégories avec des filtres.",
+          "Nouvelles icônes de compétences.",
+          "Le chat peut se replier et se cache quand la banque est ouverte."
+        ]}
+      ]
+    },
+    {
+      version: "0.3.0",
+      date: "2026-12-17",
+      titre: "Un monde vivant",
+      image: "assets/img/galerie/zone_t3-petit.webp",
+      resume: "Monstres et camps dans chaque région, gemmes revues, premier test du multijoueur et un jeu plus fluide.",
+      sections: [
+        { titre: "Nouveautés", points: [
+          "Camps de monstres dans chaque région : hommes des cavernes, squelettes, chevaliers et leurs variantes.",
+          "Premier test du multijoueur : chat, amis, guilde, échanges et duels.",
+          "Toutes les gemmes donnent maintenant vie, chances et dégâts critiques, et dégâts."
+        ]},
+        { titre: "Améliorations", points: [
+          "Le jeu est beaucoup plus fluide : la mini-carte et l'interface demandent bien moins de calculs.",
+          "Préréglages graphiques : Bas, Moyen, Haut, Ultra et Personnalisé.",
+          "Les robes et armures suivent mieux les jambes des personnages."
+        ]}
+      ]
+    },
+    {
+      version: "0.2.0",
+      date: "2026-12-16",
+      titre: "La Tour de l'Ombre",
+      image: "assets/img/galerie/etage2_cimes-petit.webp",
+      resume: "Quatre donjons élémentaires et leurs seigneurs, gemmes, montures et ton île personnelle.",
+      sections: [
+        { titre: "Nouveautés", points: [
+          "La Tour de l'Ombre s'élève en ville : Abysses de Nérelle, Cimes de Zéphyrion, Forge d'Ignar et Puits de Vélyth.",
+          "Chaque seigneur laisse un coffre, avec une chance d'obtenir une gemme. Les donjons se jouent du tier 1 au tier 12.",
+          "Gemmes et poussières élémentaires, à sertir sur ton équipement.",
+          "Montures à l'écurie : âne bâté, cheval de trait, loup des neiges et renne de Noël.",
+          "Ton île personnelle, avec sa maison et sa ferme.",
+          "Calendrier de l'Avent, boutique et prise en charge de la manette."
+        ]}
+      ]
+    },
+    {
+      version: "0.1.0",
+      date: "2026-12-15",
+      titre: "Premiers pas",
+      image: "assets/img/galerie/v_town-petit.webp",
+      resume: "La première version jouable : la ville enneigée, six héros, la récolte et l'artisanat.",
+      sections: [
+        { titre: "Nouveautés", points: [
+          "Création de personnage avec six héros : gardien, prêtre, archer, mage, berserker et assassin.",
+          "La ville d'hiver, ses ateliers et ses habitants.",
+          "Récolte du bois, de la pierre, des fibres, des cuirs et des poissons dans six régions, du T1 au T6.",
+          "Combat avec barre de compétences, globes de vie et de mana, et premières quêtes.",
+          "Inventaire, équipement et banque."
+        ]}
+      ]
+    }
+  ]
+};

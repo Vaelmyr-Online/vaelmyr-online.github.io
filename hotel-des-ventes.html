@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://tmdqatevntvcuxzfsney.supabase.co wss://tmdqatevntvcuxzfsney.supabase.co; manifest-src 'self'; worker-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hôtel des ventes de Vaelmyr Online</title>
+<meta name="description" content="Parcours les annonces de l&#x27;hôtel des ventes de Vaelmyr Online, achète et vends tes objets depuis le site.">
+<meta name="theme-color" content="#0d131b">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Vaelmyr Online">
+<meta property="og:title" content="Hôtel des ventes de Vaelmyr Online">
+<meta property="og:description" content="Parcours les annonces de l&#x27;hôtel des ventes de Vaelmyr Online, achète et vends tes objets depuis le site.">
+<meta property="og:image" content="https://vaelos-pixel.github.io/vaelmyr-online/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/supabase.min.js" defer></script>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/donnees.js" defer></script>
+<script src="assets/js/commun.js" defer></script>
+<script src="assets/js/hdv.js" defer></script>
+</head>
+<body data-page="hdv">
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="container">
+    <a class="marque" href="index.html" aria-label="Vaelmyr Online, accueil"><img src="assets/img/logo-vaelmyr-online-96.webp" alt="" width="44" height="44"><span>VAELMYR <small>ONLINE</small></span></a>
+    <button class="menu-bouton" type="button" aria-controls="nav" aria-expanded="false"><span class="visuellement-cache">Menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="index.html" data-page="accueil">Accueil</a>
+      <a href="telecharger.html" data-page="telecharger">Télécharger</a>
+      <a href="mises-a-jour.html" data-page="mises-a-jour">Mises à jour</a>
+      <a href="hotel-des-ventes.html" data-page="hdv">Hôtel des ventes</a>
+      <a class="btn btn-contour btn-petit" id="bouton-compte" href="compte.html" data-page="compte">Mon compte</a>
+    </nav>
+  </div>
+</header>
+<main id="contenu">
+<section class="container page-titre">
+  <h1>Hôtel des ventes</h1>
+  <p>Achète et vends avec tous les joueurs de Vaelmyr Online, depuis le site. Les objets achetés arrivent dans ta banque commune.</p>
+</section>
+
+<section class="container">
+  <div class="bandeau" id="bandeau-hdv" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5.5M12 7.6v.1"/></svg><p id="bandeau-texte"></p></div>
+
+  <div class="onglets" role="tablist" aria-label="Sections de l'hôtel des ventes">
+    <button type="button" role="tab" aria-selected="true" aria-controls="p-parcourir" id="o-parcourir">Parcourir</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="p-vendre" id="o-vendre">Vendre</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="p-mes" id="o-mes">Mes annonces</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="p-historique" id="o-historique">Historique</button>
+  </div>
+
+  <div id="p-parcourir" role="tabpanel" aria-labelledby="o-parcourir">
+    <div class="hdv-barre">
+      <label class="visuellement-cache" for="f-recherche">Rechercher un objet</label>
+      <input class="recherche" id="f-recherche" type="search" placeholder="Rechercher un objet…" maxlength="40" autocomplete="off">
+      <label class="visuellement-cache" for="f-tier">Tier</label>
+      <select id="f-tier"><option value="">Tous les tiers</option><option value="1">T1</option><option value="2">T2</option><option value="3">T3</option><option value="4">T4</option><option value="5">T5</option><option value="6">T6</option></select>
+      <label class="visuellement-cache" for="f-tri">Trier</label>
+      <select id="f-tri"><option value="prix">Prix croissant</option><option value="prix-desc">Prix décroissant</option><option value="fin">Fin la plus proche</option><option value="recent">Plus récentes</option></select>
+    </div>
+    <div class="puces" id="f-categories" role="group" aria-label="Catégories">
+      <button type="button" data-categorie="" aria-pressed="true">Tout</button>
+      <button type="button" data-categorie="class_weapon" aria-pressed="false">Armes de classe</button>
+      <button type="button" data-categorie="gear" aria-pressed="false">Équipement</button>
+      <button type="button" data-categorie="tool" aria-pressed="false">Outils</button>
+      <button type="button" data-categorie="resource" aria-pressed="false">Ressources</button>
+      <button type="button" data-categorie="material" aria-pressed="false">Matériaux</button>
+      <button type="button" data-categorie="consumable" aria-pressed="false">Consommables</button>
+      <button type="button" data-categorie="trophy" aria-pressed="false">Trophées et coffres</button>
+      <button type="button" data-categorie="mount" aria-pressed="false">Montures</button>
+    </div>
+    <table class="annonces" aria-describedby="resultat-annonces">
+      <thead><tr><th scope="col">Objet</th><th scope="col">Quantité</th><th scope="col">Prix unitaire</th><th scope="col">Vendeur</th><th scope="col">Fin dans</th><th scope="col"><span class="visuellement-cache">Action</span></th></tr></thead>
+      <tbody id="liste-annonces"></tbody>
+    </table>
+    <p class="meta" id="resultat-annonces" aria-live="polite"></p>
+    <div class="pagination">
+      <button class="btn btn-discret btn-petit" type="button" id="page-prec">Précédent</button>
+      <span id="page-num"></span>
+      <button class="btn btn-discret btn-petit" type="button" id="page-suiv">Suivant</button>
+    </div>
+  </div>
+
+  <div id="p-vendre" role="tabpanel" aria-labelledby="o-vendre" hidden>
+    <p class="message message-info" id="vendre-connexion" hidden><a href="compte.html">Connecte-toi</a> pour vendre les objets de ta banque.</p>
+    <div class="grille grille-2" id="vendre-contenu" hidden>
+      <div class="carte">
+        <h2>Ta banque</h2>
+        <p class="meta">Choisis l'objet à mettre en vente.</p>
+        <div class="objets" id="vendre-objets"></div>
+      </div>
+      <form class="carte formulaire" id="f-vendre" novalidate>
+        <h2>Nouvelle annonce</h2>
+        <div class="annonce-objet" id="v-objet"><p class="vide-texte">Aucun objet choisi.</p></div>
+        <div class="champ"><label for="v-qte">Quantité</label><input id="v-qte" type="number" min="1" step="1" value="1" required></div>
+        <div class="champ"><label for="v-prix">Prix unitaire (pièces d'argent)</label><input id="v-prix" type="number" min="1" step="1" required><span class="aide" id="v-prix-aide"></span></div>
+        <div class="champ"><label for="v-duree">Durée</label><select id="v-duree"><option value="2">2 heures</option><option value="8">8 heures</option><option value="24" selected>24 heures</option></select></div>
+        <div class="champ"><label for="v-perso">Le dépôt est payé par</label><select id="v-perso"></select></div>
+        <div class="resume" id="v-resume"></div>
+        <button class="btn btn-or" type="submit" id="v-valider" disabled>Mettre en vente</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="p-mes" role="tabpanel" aria-labelledby="o-mes" hidden>
+    <p class="message message-info" id="mes-connexion" hidden><a href="compte.html">Connecte-toi</a> pour voir tes annonces.</p>
+    <div id="mes-contenu" hidden>
+      <div class="carte bloc-titre">
+        <div><h2>Gains à encaisser</h2><p class="meta">Encaisse-les sur un de tes personnages.</p></div>
+        <div class="actions"><strong id="mes-gains"></strong><select id="mes-perso" aria-label="Personnage qui reçoit l'argent"></select><button class="btn btn-or btn-petit" type="button" id="mes-encaisser">Encaisser</button></div>
+      </div>
+      <table class="annonces bloc">
+        <thead><tr><th scope="col">Objet</th><th scope="col">Vendu</th><th scope="col">Prix unitaire</th><th scope="col">État</th><th scope="col">Fin</th><th scope="col"><span class="visuellement-cache">Action</span></th></tr></thead>
+        <tbody id="mes-annonces"></tbody>
+      </table>
+      <p class="vide-texte" id="mes-vide" hidden>Tu n'as aucune annonce.</p>
+    </div>
+  </div>
+
+  <div id="p-historique" role="tabpanel" aria-labelledby="o-historique" hidden>
+    <p class="message message-info" id="hist-connexion" hidden><a href="compte.html">Connecte-toi</a> pour voir ton historique.</p>
+    <table class="annonces" id="hist-table" hidden>
+      <thead><tr><th scope="col">Date</th><th scope="col">Opération</th><th scope="col">Objet</th><th scope="col">Montant</th><th scope="col">Personnage</th></tr></thead>
+      <tbody id="hist-lignes"></tbody>
+    </table>
+    <p class="vide-texte" id="hist-vide" hidden>Aucune opération pour l'instant.</p>
+  </div>
+</section>
+
+<dialog class="boite" id="dlg-achat" aria-labelledby="achat-titre">
+  <form method="dialog" class="formulaire" id="f-achat" novalidate>
+    <h2 id="achat-titre">Acheter</h2>
+    <div class="annonce-objet" id="achat-objet"></div>
+    <div class="champ"><label for="achat-qte">Quantité</label><input id="achat-qte" type="number" min="1" step="1" value="1" required></div>
+    <div class="champ"><label for="achat-perso">Payer avec</label><select id="achat-perso"></select></div>
+    <div class="resume" id="achat-resume"></div>
+    <div class="message" id="achat-msg" role="alert" hidden></div>
+    <div class="boite-actions">
+      <button class="btn btn-discret" type="button" id="achat-annuler">Annuler</button>
+      <button class="btn btn-or" type="submit" id="achat-valider">Acheter</button>
+    </div>
+  </form>
+</dialog>
+</main>
+<footer class="pied">
+  <div class="container">
+    <div>
+      <a class="marque" href="index.html"><img src="assets/img/logo-vaelmyr-online-96.webp" alt="" width="36" height="36"><span>VAELMYR <small>ONLINE</small></span></a>
+      <p>Un MMORPG d'aventure, de récolte et d'artisanat, en développement actif. Version <span data-version>Alpha 0.5.0</span>.</p>
+    </div>
+    <div>
+      <h2>Jouer</h2>
+      <ul>
+        <li><a href="telecharger.html">Télécharger</a></li>
+        <li><a href="mises-a-jour.html">Mises à jour</a></li>
+        <li><a href="hotel-des-ventes.html">Hôtel des ventes</a></li>
+        <li><a href="compte.html">Mon compte</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Informations</h2>
+      <ul>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+        <li><a href="mentions-legales.html#confidentialite">Confidentialité</a></li>
+        <li><a href="mentions-legales.html#cluf">Licence du jeu</a></li>
+      </ul>
+    </div>
+    <div class="bas">
+      <span>© <span data-annee>2026</span> VAELOS. Tous droits réservés.</span>
+      <span>Vaelmyr Online est un jeu original, en version alpha.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
