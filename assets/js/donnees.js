@@ -14,9 +14,9 @@ window.VAELMYR_DONNEES = {
   telechargements: {
     windows: {
       fichier: "Vaelmyr-Online-Installation.exe",
-      url: "https://github.com/Vaelmyr-Online/vaelmyr-online.github.io/releases/download/jeu-0.6.0/Vaelmyr-Online-Installation.exe",
+      url: "https://github.com/Vaelmyr-Online/vaelmyr-online.github.io/releases/download/launcher-1.1.0/Vaelmyr-Online-Installation.exe",
       taille: "1 Mo, puis environ 590 Mo pour le jeu",
-      sha256: "45faed5ffb2ea1fb0195f9e197d38065990dbc8bc2e475c71ae3b4210c60ff3e"
+      sha256: "f7e033a71342fb5b7050302e1dc7e4bce8d8f3e43fa124e8f7871051d06254e3"
     },
     windowsPortable: {
       url: ""
