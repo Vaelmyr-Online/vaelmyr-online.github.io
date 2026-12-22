@@ -20,13 +20,12 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261222b">
+<link rel="stylesheet" href="assets/css/site.css?v=20261222c">
 <script src="assets/js/supabase.min.js" defer></script>
 <script src="assets/js/config.js" defer></script>
-<script src="assets/js/donnees.js" defer></script>
-<script src="assets/js/objets.js" defer></script>
-<script src="assets/js/commun.js?v=20261222b" defer></script>
-<script src="assets/js/compte.js?v=20261222b" defer></script>
+<script src="assets/js/donnees.js?v=20261222c" defer></script>
+<script src="assets/js/commun.js?v=20261222c" defer></script>
+<script src="assets/js/compte.js?v=20261222c" defer></script>
 </head>
 <body data-page="compte">
 <a class="lien-evitement" href="#contenu">Aller au contenu</a>
@@ -39,6 +38,7 @@
       <a href="monde.html" data-page="monde">Monde</a>
       <a href="mises-a-jour.html" data-page="mises-a-jour">Mises à jour</a>
       <a href="hotel-des-ventes.html" data-page="hdv">Hôtel des ventes</a>
+      <a href="classement.html" data-page="classement">Classement</a>
       <a href="telecharger.html" data-page="telecharger">Télécharger</a>
       <a class="btn btn-contour btn-petit" id="bouton-compte" href="compte.html" data-page="compte">Mon compte</a>
     </nav>
@@ -121,14 +121,13 @@
 
   <div class="onglets" role="tablist" aria-label="Sections du compte">
     <button type="button" role="tab" aria-selected="true" aria-controls="p-personnages" id="o-personnages">Personnages</button>
-    <button type="button" role="tab" aria-selected="false" aria-controls="p-banque" id="o-banque">Banque</button>
-    <button type="button" role="tab" aria-selected="false" aria-controls="p-importer" id="o-importer">Importer ma sauvegarde</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="p-banque" id="o-banque">Coffre de banque</button>
     <button type="button" role="tab" aria-selected="false" aria-controls="p-parametres" id="o-parametres">Paramètres</button>
   </div>
 
   <div id="p-personnages" role="tabpanel" aria-labelledby="o-personnages">
     <div class="personnages" id="liste-persos"></div>
-    <p class="vide-texte" id="aucun-perso" hidden>Aucun personnage pour l'instant. Ils apparaîtront ici quand les serveurs en ligne ouvriront. En attendant, tu peux <a href="#" data-aller="importer">importer ta sauvegarde</a> pour les voir.</p>
+    <p class="vide-texte" id="aucun-perso" hidden>Aucun personnage pour l'instant. Lance la nouvelle version du jeu et connecte-toi avec ce compte : tes personnages, ton sac et ton coffre arrivent ici tout seuls.</p>
     <div class="bloc" id="detail-perso" hidden>
       <div class="bloc-titre"><h2 id="d-nom"></h2><span id="d-statut"></span></div>
       <p class="meta" id="d-infos"></p>
@@ -138,9 +137,6 @@
         <div class="bloc-titre"><h3>Sac</h3><span class="meta" id="d-sac-total"></span></div>
         <div class="objets" id="d-sac"></div>
       </div>
-      <div class="bloc">
-        <button class="btn btn-danger btn-petit" type="button" id="b-retirer-perso" hidden>Retirer ce personnage importé du site</button>
-      </div>
     </div>
   </div>
 
@@ -148,7 +144,7 @@
     <div class="grille grille-2">
       <div class="carte">
         <h2>Gains de l'hôtel des ventes</h2>
-        <p class="meta">L'argent de tes ventes attend ici jusqu'à ce que tu l'encaisses sur un personnage.</p>
+        <p class="meta">L'argent et l'or de tes ventes attendent ici jusqu'à ce que tu les encaisses sur un personnage.</p>
         <p><strong id="b-gains"></strong></p>
         <div class="formulaire">
           <div class="champ"><label for="b-perso">Encaisser sur</label><select id="b-perso"></select></div>
@@ -158,36 +154,12 @@
       <div class="carte">
         <h2>Banque commune</h2>
         <p class="meta" id="b-infos"></p>
-        <p id="b-statut"></p>
+        <p class="meta" id="b-places"></p>
       </div>
     </div>
     <div class="bloc">
       <div class="bloc-titre"><h3>Objets en banque</h3><span class="meta" id="b-total"></span></div>
       <div class="objets" id="b-objets"></div>
-    </div>
-  </div>
-
-  <div id="p-importer" role="tabpanel" aria-labelledby="o-importer" hidden>
-    <div class="carte">
-      <h2>Importer ma sauvegarde (version PC)</h2>
-      <p>Tant que les serveurs en ligne ne sont pas ouverts, tes personnages vivent dans ta sauvegarde sur ton PC. Importe-la pour les voir ici. Ces copies sont marquées <strong>non vérifiées</strong> : elles servent à l'affichage et ne peuvent pas commercer.</p>
-      <ol class="etapes">
-        <li>Appuie sur <strong>Windows + R</strong>, colle <code class="chemin">%APPDATA%\Godot\app_userdata\Vaelmyr</code> puis valide.</li>
-        <li>Glisse ici <strong>vaelmyr_personnages.json</strong>, et aussi <strong>vaelmyr_personnages_banque.json</strong> pour ta banque.</li>
-        <li>Vérifie l'aperçu, puis clique sur <strong>Importer</strong>.</li>
-      </ol>
-      <div class="zone-depot bloc" id="zone-depot">
-        <p>Glisse tes fichiers de sauvegarde ici</p>
-        <label class="btn btn-contour" for="fichiers-sauvegarde">Choisir les fichiers</label>
-        <input class="visuellement-cache" id="fichiers-sauvegarde" type="file" accept=".json,application/json" multiple>
-      </div>
-      <div class="bloc" id="apercu-import" hidden>
-        <h3>Aperçu</h3>
-        <div class="personnages" id="apercu-persos"></div>
-        <p class="meta" id="apercu-banque"></p>
-        <div class="actions"><button class="btn btn-or" type="button" id="b-importer">Importer</button></div>
-      </div>
-      <div class="message bloc" id="msg-import" role="status" hidden></div>
     </div>
   </div>
 
@@ -241,6 +213,7 @@
       <ul>
         <li><a href="compte.html">Mon compte</a></li>
         <li><a href="hotel-des-ventes.html">Hôtel des ventes</a></li>
+        <li><a href="classement.html">Classement des héros</a></li>
         <li><a href="mentions-legales.html">Mentions légales</a></li>
         <li><a href="mentions-legales.html#confidentialite">Confidentialité</a></li>
         <li><a href="mentions-legales.html#cluf">Licence du jeu</a></li>

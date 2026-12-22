@@ -54,6 +54,13 @@ window.VAELMYR_DONNEES = {
           "La fabrication monte maintenant du T1 au T12.",
           "Le Rang de Pouvoir (RP) mesure la force de ton équipement, de tes gemmes et de ton niveau."
         ]},
+        { titre: "En ligne", points: [
+          "Tes personnages, ton sac et ton coffre de banque sont gardés en ligne : tu les retrouves sur le site et sur un autre appareil.",
+          "L'hôtel des ventes est ouvert entre joueurs, dans le jeu et sur le site. Les annonces de marchands ont disparu.",
+          "Échange de l'or : achète ou vends de l'or contre de l'argent du jeu, au prix fixé par les joueurs.",
+          "Classement des héros par Rang de Pouvoir.",
+          "Chaque donjon terminé donne de l'or, jusqu'à 150 par jour."
+        ]},
         { titre: "Donjons", points: [
           "La Tour de l'Ombre passe à six donjons, avec les Racines de Gorrm et le Bastion de Voltarax.",
           "Chaque donjon est tiré au hasard et compte un à trois boss.",

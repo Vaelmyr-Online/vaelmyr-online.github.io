@@ -1,6 +1,6 @@
 /* =====================================================================
    Vaelmyr Online : « Mon compte »
-   Inscription, connexion, personnages, banque, import de sauvegarde, paramètres.
+   Inscription, connexion, personnages, banque, paramètres.
    Le site ne fait que LIRE ses propres données ; toute écriture passe par
    une fonction SQL contrôlée côté serveur (voir vaelmyr-backend).
    ===================================================================== */
@@ -38,9 +38,8 @@
   const URL_COMPTE = location.origin + location.pathname;
   const RESERVES = ["admin", "administrateur", "moderateur", "modérateur", "vaelmyr", "vaelos", "systeme", "système",
     "support", "staff", "octave", "marchand", "serveur"];
-  const SEUILS_VIP = [0, 750, 2000, 4000, 7000, 11000, 16000, 23000, 32000, 45000, 62000, 85000];
   const EMPLACEMENTS = [["weapon", "Arme"], ["offhand", "Main gauche"], ["head", "Tête"], ["armor", "Torse"], ["feet", "Pieds"], ["mount", "Monture"]];
-  const MAX_EMPLACEMENTS = 2;
+  const CASES_PAR_COFFRE = 40;
 
   let utilisateur = null;   // utilisateur Supabase (id, email)
   let profil = null;        // public.profiles
@@ -88,12 +87,7 @@
   function enJeu(c) { return c.online_until && new Date(c.online_until).getTime() > Date.now(); }
 
   function pastillesStatut(c) {
-    return [
-      V.el("span", { class: "pastille " + (c.verified ? "pastille-teal" : "pastille-gris"),
-        title: c.verified ? "Géré par les serveurs du jeu" : "Copie d'une sauvegarde locale : affichage seulement",
-        texte: c.verified ? "Vérifié" : "Copie importée" }),
-      enJeu(c) ? V.el("span", { class: "pastille pastille-teal", texte: "En jeu" }) : null
-    ];
+    return [enJeu(c) ? V.el("span", { class: "pastille pastille-teal", texte: "En jeu" }) : null];
   }
 
   function totalObjets(lignes) {
@@ -102,10 +96,15 @@
     return V.nombre(lignes.length) + (lignes.length > 1 ? " objets différents" : " objet") + " · " + V.nombre(total) + " au total";
   }
 
-  function grilleObjets(zone, lignes, texteVide) {
+  function caseObjet(item, id, qte, lieu) {
+    return V.el("button", { type: "button", class: "choix-objet", "aria-label": (item ? item.name : id) + (qte > 1 ? ", " + V.nombre(qte) : ""),
+      onclick: () => V.fiche(item, id, qte, lieu) }, V.vignette(item, id, qte));
+  }
+
+  function grilleObjets(zone, lignes, texteVide, lieu) {
     V.vider(zone);
     if (!lignes.length) { zone.append(V.el("p", { class: "vide-texte", texte: texteVide })); return; }
-    V.trierObjets(lignes, catalogue).forEach((l) => zone.append(V.vignette(l.item, l.item_id, Number(l.qty))));
+    V.trierObjets(lignes, catalogue).forEach((l) => zone.append(caseObjet(l.item, l.item_id, Number(l.qty), lieu)));
   }
 
   // ================================================================== visiteur : connexion, inscription
@@ -328,7 +327,7 @@
         db.from("profiles").select("id,pseudo,created_at,banned_until").eq("id", uid).maybeSingle(),
         db.from("characters").select("id,slot,name,hero,level,xp,silver,gold,power,title,skin,guild,equipment,data,vip_level,premium_until,verified,online_until,created_at,updated_at")
           .eq("account_id", uid).order("slot"),
-        db.from("banks").select("chests,ah_earnings,verified,updated_at").eq("account_id", uid).maybeSingle(),
+        db.from("banks").select("chests,ah_earnings,or_gains,verified,updated_at").eq("account_id", uid).maybeSingle(),
         V.catalogue().catch(() => new Map())
       ]);
       if (!utilisateur || utilisateur.id !== uid || recuperation) return;
@@ -338,14 +337,14 @@
       if (!p.data) {
         const err = new Error("compte_introuvable"); err.code = "compte_introuvable"; throw err;
       }
-      profil = p.data; persos = c.data || []; banque = b.data || { chests: 1, ah_earnings: 0, verified: false };
+      profil = p.data; persos = c.data || []; banque = b.data || { chests: 1, ah_earnings: 0, or_gains: 0, verified: false };
       catalogue = cat;
       afficherEntete();
       afficherPersos();
       afficherBanque();
       montrer("membre");
       const voulu = location.hash.replace(/^#/, "");
-      if (["personnages", "banque", "importer", "parametres"].indexOf(voulu) >= 0) onglets.activer("o-" + voulu);
+      if (["personnages", "banque", "parametres"].indexOf(voulu) >= 0) onglets.activer("o-" + voulu);
     } catch (err) {
       montrer("membre");
       V.toast("Impossible de charger ton compte : " + V.messageErreur(err), "erreur", 9000);
@@ -358,7 +357,7 @@
     const [c, b] = await Promise.all([
       db.from("characters").select("id,slot,name,hero,level,xp,silver,gold,power,title,skin,guild,equipment,data,vip_level,premium_until,verified,online_until,created_at,updated_at")
         .eq("account_id", uid).order("slot"),
-      db.from("banks").select("chests,ah_earnings,verified,updated_at").eq("account_id", uid).maybeSingle()
+      db.from("banks").select("chests,ah_earnings,or_gains,verified,updated_at").eq("account_id", uid).maybeSingle()
     ]);
     if (!c.error) persos = c.data || [];
     if (!b.error && b.data) banque = b.data;
@@ -405,6 +404,7 @@
           V.el("div", { class: "meta" },
             V.el("span", { texte: heros(c.hero).nom }),
             V.el("span", { texte: "Niveau " + c.level }),
+            V.el("span", { texte: V.nombre(c.power) + " RP" }),
             V.argent(c.silver)),
           V.el("div", { class: "meta" }, pastillesStatut(c)))));
     });
@@ -419,7 +419,7 @@
     const tries = persos.slice().sort((a, b) => Number(b.verified) - Number(a.verified) || a.slot - b.slot);
     tries.forEach((c) => {
       select.append(V.el("option", { value: c.id,
-        texte: c.name + " · niveau " + c.level + (c.verified ? "" : " (non vérifié)") }));
+        texte: c.name + " · niveau " + c.level }));
     });
     if (!tries.length) select.append(V.el("option", { value: "", texte: "Aucun personnage" }));
     if (tries.some((c) => c.id === avant)) select.value = avant;
@@ -438,15 +438,15 @@
     const morceaux = [
       heros(c.hero).nom + (heros(c.hero).role ? " (" + heros(c.hero).role + ")" : ""),
       "Niveau " + c.level,
+      V.nombre(c.power) + " RP",
       V.argent(c.silver),
       Number(c.gold) > 0 ? V.or(c.gold) : null,
       c.guild ? "Guilde : " + c.guild : null,
       c.title ? "Titre : " + c.title : null,
       c.vip_level > 0 ? "VIP " + c.vip_level + (c.premium_until && new Date(c.premium_until).getTime() > Date.now()
         ? " (actif jusqu'au " + V.date(c.premium_until) + ")" : "") : null,
-      c.data && c.data.ile ? "Île : niveau " + V.nombre(c.data.ile) : null,
-      c.verified ? "Mis à jour le " + V.dateHeure(c.updated_at)
-        : (c.data && c.data.importe_le ? "Importé le " + V.dateHeure(c.data.importe_le) : null)
+      c.data && c.data.island_level ? "Île : niveau " + V.nombre(c.data.island_level) : null,
+      "Mis à jour le " + V.dateHeure(c.updated_at)
     ].filter(Boolean);
     morceaux.forEach((m, i) => { if (i) infos.append(" · "); infos.append(m); });
 
@@ -454,48 +454,32 @@
     EMPLACEMENTS.forEach(([cle, libelle]) => {
       const idObjet = c.equipment && typeof c.equipment[cle] === "string" ? c.equipment[cle] : "";
       equip.append(V.el("div", { class: "emplacement" },
-        idObjet ? V.vignette(catalogue.get(idObjet), idObjet, 1) : V.el("div", { class: "objet vide", "aria-hidden": "true" }),
+        idObjet ? caseObjet(catalogue.get(idObjet), idObjet, 1, "Équipé") : V.el("div", { class: "objet vide", "aria-hidden": "true" }),
         V.el("span", { texte: libelle })));
     });
 
-    $("#b-retirer-perso").hidden = c.verified;
     const sac = $("#d-sac");
     V.vider(sac).append(V.el("p", { class: "meta" }, V.el("span", { class: "chargement" }), " Chargement du sac…"));
     $("#d-sac-total").textContent = "";
     const r = await db.from("character_items").select("item_id,qty").eq("character_id", c.id).limit(1000);
     if (persoChoisi !== c.id) return;
     if (r.error) { V.vider(sac).append(V.el("p", { class: "vide-texte", texte: V.messageErreur(r.error) })); return; }
-    grilleObjets(sac, r.data || [], "Le sac est vide.");
+    grilleObjets(sac, r.data || [], "Le sac est vide.", "Dans le sac");
     $("#d-sac-total").textContent = totalObjets(r.data || []);
   }
 
-  $("#b-retirer-perso").addEventListener("click", (e) => {
-    const b = e.currentTarget;
-    if (!persoChoisi || !V.deuxiemeClic(b, "Clique encore pour confirmer")) return;
-    V.occupe(b, async () => {
-      try {
-        await V.rpc("retirer_personnage_importe", { p_character: persoChoisi });
-        V.toast("Personnage retiré du site. Ta sauvegarde sur ton PC n'est pas touchée.", "ok");
-        persoChoisi = null;
-        await recharger();
-      } catch (err) { V.toast(V.messageErreur(err), "erreur"); }
-    });
-  });
-
   // ------------------------------------------------------------------ banque
   async function afficherBanque() {
-    V.vider($("#b-gains")).append(V.argent(banque.ah_earnings));
-    $("#b-encaisser").disabled = !(Number(banque.ah_earnings) > 0) || !persos.length;
+    V.vider($("#b-gains")).append(V.argent(banque.ah_earnings), " ", V.or(banque.or_gains));
+    $("#b-encaisser").disabled = !(Number(banque.ah_earnings) > 0 || Number(banque.or_gains) > 0) || !persos.length;
     $("#b-infos").textContent = V.nombre(banque.chests) + (banque.chests > 1 ? " coffres" : " coffre") + " · partagée par tous tes personnages";
-    V.vider($("#b-statut")).append(V.el("span", {
-      class: "pastille " + (banque.verified ? "pastille-teal" : "pastille-gris"),
-      texte: banque.verified ? "Vérifiée par le serveur" : "Copie importée ou vide"
-    }));
     const zone = $("#b-objets");
     const r = await db.from("bank_items").select("item_id,qty").eq("account_id", utilisateur.id).limit(1000);
     if (r.error) { V.vider(zone).append(V.el("p", { class: "vide-texte", texte: V.messageErreur(r.error) })); return; }
-    grilleObjets(zone, r.data || [], "Ta banque est vide.");
-    $("#b-total").textContent = totalObjets(r.data || []);
+    const lignes = r.data || [];
+    grilleObjets(zone, lignes, "Ta banque est vide.", "En banque");
+    $("#b-total").textContent = totalObjets(lignes);
+    $("#b-places").textContent = V.nombre(lignes.length) + " emplacements occupés sur " + V.nombre(banque.chests * CASES_PAR_COFFRE);
   }
 
   let requeteEncaisser = V.uuid();
@@ -506,217 +490,11 @@
       try {
         const r = await V.rpc("hdv_encaisser", { p_character: perso, p_request: requeteEncaisser });
         requeteEncaisser = V.uuid();
-        V.toast(V.nombre(r.montant) + " pièces d'argent encaissées.", "ok");
+        V.toast(V.nombre(r.montant) + " pièces d'argent" + (Number(r.or) > 0 ? " et " + V.nombre(r.or) + " or" : "") + " encaissés.", "ok");
         await recharger();
       } catch (err) {
         if (err.code) requeteEncaisser = V.uuid(); // réponse du serveur : nouvelle requête au prochain essai
         V.toast(V.messageErreur(err), "erreur");
-      }
-    });
-  });
-
-  // ------------------------------------------------------------------ import de sauvegarde
-  const zoneDepot = $("#zone-depot");
-  const champFichiers = $("#fichiers-sauvegarde");
-  const msgImport = $("#msg-import");
-  let aImporter = null;
-
-  zoneDepot.addEventListener("dragover", (e) => { e.preventDefault(); zoneDepot.classList.add("survol"); });
-  zoneDepot.addEventListener("dragleave", () => zoneDepot.classList.remove("survol"));
-  zoneDepot.addEventListener("drop", (e) => {
-    e.preventDefault();
-    zoneDepot.classList.remove("survol");
-    lireFichiers(e.dataTransfer ? e.dataTransfer.files : []);
-  });
-  champFichiers.addEventListener("change", () => { lireFichiers(champFichiers.files); champFichiers.value = ""; });
-
-  function entier(v, min, max) {
-    const n = Math.floor(Number(v));
-    if (!Number.isFinite(n)) return null;
-    return Math.min(Math.max(n, min), max);
-  }
-  function texteCourt(v, n) { return typeof v === "string" && v.trim() ? v.trim().slice(0, n) : ""; }
-  function objetsPropres(dict, max) {
-    const out = {};
-    if (!dict || typeof dict !== "object" || Array.isArray(dict)) return out;
-    let n = 0;
-    Object.keys(dict).forEach((k) => {
-      if (n >= max || !/^[a-z0-9_]{1,64}$/.test(k)) return;
-      const q = entier(dict[k], 0, 1000000000);
-      if (q > 0) { out[k] = q; n++; }
-    });
-    return out;
-  }
-  function equipementPropre(e) {
-    const out = {};
-    if (!e || typeof e !== "object" || Array.isArray(e)) return out;
-    Object.keys(e).forEach((k) => {
-      if (/^[a-z_]{1,16}$/.test(k) && typeof e[k] === "string" && /^[a-z0-9_]{1,64}$/.test(e[k])) out[k] = e[k];
-    });
-    return out;
-  }
-  function niveauVip(points, premiumUnix) {
-    const p = Math.max(0, Number(points) || 0);
-    const actif = premiumUnix > 0 && premiumUnix * 1000 > Date.now();
-    if (!actif && p <= 0) return 0;
-    let n = 0;
-    SEUILS_VIP.forEach((s, i) => { if (p >= s) n = i + 1; });
-    return n;
-  }
-  function donneesPerso(s) {
-    const premium = entier(s.premium_until, 0, 32503680000) || 0;
-    const data = {};
-    const garder = (cle, v) => {
-      if (v === undefined || v === null || v === "") return;
-      const t = JSON.stringify(v);
-      if (t && t.length <= 6000) data[cle] = v;
-    };
-    garder("metiers", s.professions);
-    garder("montures", s.mounts);
-    garder("tour", s.tower_tiers);
-    garder("ile", s.island_level);
-    garder("cree_le", s.created);
-    const guilde = s.guild && typeof s.guild === "object" ? s.guild.name : s.guild;
-    return {
-      nom: typeof s.name === "string" ? s.name : "",
-      heros: typeof s.hero === "string" ? s.hero : "",
-      niveau: entier(s.level, 1, 100) || 1,
-      xp: entier(s.xp, 0, 999999999999999) || 0,
-      argent: entier(s.silver, 0, 999999999999999) || 0,
-      or: entier(s.gold, 0, 999999999999999) || 0,
-      titre: texteCourt(s.active_title, 40),
-      apparence: texteCourt(s.active_skin, 40),
-      guilde: texteCourt(guilde, 32),
-      vip_niveau: niveauVip(s.vip_points, premium),
-      premium_jusqua: premium || null,
-      equipement: equipementPropre(s.equipment),
-      objets: objetsPropres(s.inventory, 500),
-      data: data
-    };
-  }
-
-  async function lireFichiers(fichiers) {
-    V.message(msgImport, "");
-    const liste = Array.from(fichiers || []).slice(0, 4);
-    if (!liste.length) return;
-    let fichierPersos = null, fichierBanque = null;
-    const ignores = [];
-    for (const f of liste) {
-      if (f.size > 4 * 1024 * 1024) { ignores.push(f.name); continue; }
-      let json = null;
-      try { json = JSON.parse(await f.text()); } catch (e) { json = null; }
-      if (json && typeof json === "object" && Array.isArray(json.slots)) fichierPersos = json;
-      else if (json && typeof json === "object" && json.items && typeof json.items === "object" && !Array.isArray(json.items)) fichierBanque = json;
-      else ignores.push(f.name);
-    }
-    if (!fichierPersos && !fichierBanque) {
-      $("#apercu-import").hidden = true;
-      aImporter = null;
-      V.message(msgImport, "Ces fichiers ne ressemblent pas à une sauvegarde de Vaelmyr Online. Choisis vaelmyr_personnages.json (et vaelmyr_personnages_banque.json pour la banque).", "erreur");
-      return;
-    }
-
-    const lot = { persos: [], banque: null, ignores: ignores };
-    if (fichierPersos) {
-      fichierPersos.slots.slice(0, MAX_EMPLACEMENTS).forEach((s, i) => {
-        if (!s || typeof s !== "object") return;
-        const d = donneesPerso(s);
-        let erreur = "";
-        if (raisonNom(d.nom)) erreur = "nom_invalide";
-        else if (!Object.prototype.hasOwnProperty.call(V.HEROS, d.heros)) erreur = "heros_invalide";
-        else if (persos.some((c) => c.slot === i && c.verified)) erreur = "personnage_verifie";
-        lot.persos.push({ slot: i, donnees: d, erreur: erreur });
-      });
-    }
-    if (fichierBanque) {
-      lot.banque = { objets: objetsPropres(fichierBanque.items, 1000), coffres: entier(fichierBanque.chests, 1, 50) || 1, ancienne: false };
-    } else if (fichierPersos) {
-      // Anciennes sauvegardes : une banque par personnage, fusionnée comme le fait le jeu
-      const fusion = {};
-      let coffres = 1;
-      fichierPersos.slots.forEach((s) => {
-        if (!s || typeof s !== "object") return;
-        const o = objetsPropres(s.bank, 1000);
-        Object.keys(o).forEach((k) => { fusion[k] = Math.min((fusion[k] || 0) + o[k], 1000000000); });
-        coffres = Math.max(coffres, entier(s.bank_chests, 1, 50) || 1);
-      });
-      if (Object.keys(fusion).length) lot.banque = { objets: fusion, coffres: coffres, ancienne: true };
-    }
-    if (lot.banque && banque && banque.verified) lot.banque.erreur = "banque_verifiee";
-    aImporter = lot;
-    afficherApercu(lot);
-  }
-
-  function afficherApercu(lot) {
-    const zone = V.vider($("#apercu-persos"));
-    lot.persos.forEach((p) => {
-      const d = p.donnees;
-      const nbObjets = Object.keys(d.objets).length;
-      zone.append(V.el("div", { class: "carte perso perso-statique" },
-        portrait(d.heros),
-        V.el("div", null,
-          V.el("h3", { texte: d.nom || "Sans nom" }),
-          V.el("div", { class: "meta" },
-            V.el("span", { texte: heros(d.heros).nom }),
-            V.el("span", { texte: "Niveau " + d.niveau }),
-            V.argent(d.argent),
-            V.el("span", { texte: V.nombre(nbObjets) + (nbObjets > 1 ? " objets" : " objet") + " dans le sac" })),
-          p.erreur ? V.el("div", { class: "meta" }, V.el("span", { class: "pastille pastille-rouge", texte: V.messageErreur(p.erreur) })) : null)));
-    });
-    if (!lot.persos.length) zone.append(V.el("p", { class: "vide-texte", texte: "Aucun personnage dans ces fichiers." }));
-
-    let texteBanque;
-    if (lot.banque) {
-      const n = Object.keys(lot.banque.objets).length;
-      texteBanque = "Banque commune : " + V.nombre(n) + (n > 1 ? " objets différents" : " objet") + ", " +
-        V.nombre(lot.banque.coffres) + (lot.banque.coffres > 1 ? " coffres" : " coffre") +
-        (lot.banque.ancienne ? " (ancienne banque des personnages)." : ".") +
-        (lot.banque.erreur ? " " + V.messageErreur(lot.banque.erreur) : "");
-    } else {
-      texteBanque = "Pas de fichier de banque : seuls les personnages seront importés.";
-    }
-    if (lot.ignores.length) texteBanque += " Fichiers ignorés : " + lot.ignores.join(", ") + ".";
-    $("#apercu-banque").textContent = texteBanque;
-    $("#apercu-import").hidden = false;
-    const importable = lot.persos.some((p) => !p.erreur) || (lot.banque && !lot.banque.erreur);
-    $("#b-importer").disabled = !importable;
-  }
-
-  $("#b-importer").addEventListener("click", (e) => {
-    if (!aImporter) return;
-    const lot = aImporter;
-    V.occupe(e.currentTarget, async () => {
-      const erreurs = [];
-      let nbPersos = 0, banqueOk = false;
-      for (const p of lot.persos) {
-        if (p.erreur) { erreurs.push((p.donnees.nom || "Personnage") + " : " + V.messageErreur(p.erreur)); continue; }
-        try {
-          await V.rpc("importer_personnage", { p_slot: p.slot, p_donnees: p.donnees, p_request: V.uuid() });
-          nbPersos++;
-        } catch (err) { erreurs.push((p.donnees.nom || "Personnage") + " : " + V.messageErreur(err)); }
-      }
-      if (lot.banque && !lot.banque.erreur) {
-        try {
-          await V.rpc("importer_banque", { p_objets: lot.banque.objets, p_coffres: lot.banque.coffres, p_request: V.uuid() });
-          banqueOk = true;
-        } catch (err) { erreurs.push("Banque : " + V.messageErreur(err)); }
-      } else if (lot.banque && lot.banque.erreur) {
-        erreurs.push("Banque : " + V.messageErreur(lot.banque.erreur));
-      }
-      const reussi = [];
-      if (nbPersos) reussi.push(nbPersos + (nbPersos > 1 ? " personnages importés" : " personnage importé"));
-      if (banqueOk) reussi.push("banque importée");
-      let texte = reussi.length ? reussi.join(" et ").replace(/^./, (x) => x.toUpperCase()) + "." : "";
-      if (erreurs.length) texte += (texte ? " " : "") + "Problèmes : " + erreurs.join(" ; ");
-      V.message(msgImport, texte, erreurs.length ? (reussi.length ? "info" : "erreur") : "ok");
-      if (reussi.length) {
-        $("#apercu-import").hidden = true;
-        aImporter = null;
-        await recharger();
-        if (!erreurs.length) {
-          V.toast("Import terminé.", "ok");
-          onglets.activer("o-personnages");
-        }
       }
     });
   });

@@ -519,3 +519,14 @@ body[data-page="compte"] h1 { font-size: clamp(1.7rem, 3vw, 2.2rem); }
 .etapes-cartes h2, body[data-page="telecharger"] .carte h2 { font-size: 1.35rem; }
 .aide-lente { opacity: 0; animation: apparait 0.4s 6s forwards; }
 @keyframes apparait { to { opacity: 1; } }
+
+/* Classement, échange de l'or et fiche d'un objet */
+.classement .rang { min-width: 2.2rem; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.classement .rang-1 { color: #ffd35c; font-size: 1.2rem; }
+.classement .rang-2 { color: #d5e0ee; font-size: 1.12rem; }
+.classement .rang-3 { color: #dd9c65; font-size: 1.06rem; }
+.classement .rang-portrait { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: var(--panel-2); }
+.classement .rp { color: var(--gold); }
+.classement .moi td { background: var(--panel-2); border-color: rgba(240, 180, 76, .45); }
+.equipement .choix-objet, #d-sac .choix-objet, #b-objets .choix-objet { width: 100%; }
+#p-or .resume strong { font-variant-numeric: tabular-nums; }

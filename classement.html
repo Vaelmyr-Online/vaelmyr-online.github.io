@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://tmdqatevntvcuxzfsney.supabase.co wss://tmdqatevntvcuxzfsney.supabase.co; manifest-src 'self'; worker-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classement des héros de Vaelmyr Online</title>
+<meta name="description" content="Les héros les plus puissants de Vaelmyr Online, classés par Rang de Pouvoir.">
+<meta name="theme-color" content="#10131f">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Vaelmyr Online">
+<meta property="og:title" content="Classement des héros de Vaelmyr Online">
+<meta property="og:description" content="Les héros les plus puissants de Vaelmyr Online, classés par Rang de Pouvoir.">
+<meta property="og:image" content="https://vaelmyr-online.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=20261222c">
+<script src="assets/js/supabase.min.js" defer></script>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/donnees.js?v=20261222c" defer></script>
+<script src="assets/js/commun.js?v=20261222c" defer></script>
+<script src="assets/js/classement.js" defer></script>
+</head>
+<body data-page="classement">
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="container">
+    <a class="marque" href="index.html" aria-label="Vaelmyr Online, accueil"><img src="assets/img/logo-vaelmyr-online-96.webp" alt="" width="44" height="44"><span>VAELMYR <small>ONLINE</small></span></a>
+    <button class="menu-bouton" type="button" aria-controls="nav" aria-expanded="false"><span class="visuellement-cache">Menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="heros.html" data-page="heros">Héros</a>
+      <a href="monde.html" data-page="monde">Monde</a>
+      <a href="mises-a-jour.html" data-page="mises-a-jour">Mises à jour</a>
+      <a href="hotel-des-ventes.html" data-page="hdv">Hôtel des ventes</a>
+      <a href="classement.html" data-page="classement">Classement</a>
+      <a href="telecharger.html" data-page="telecharger">Télécharger</a>
+      <a class="btn btn-contour btn-petit" id="bouton-compte" href="compte.html" data-page="compte">Mon compte</a>
+    </nav>
+  </div>
+</header>
+<main id="contenu">
+<section class="container page-titre">
+  <h1>Classement des héros</h1>
+  <p>Les 100 héros les plus puissants, classés par Rang de Pouvoir (RP) : équipement, gemmes et niveau.</p>
+</section>
+<section class="container section">
+  <div class="puces" id="c-heros" role="group" aria-label="Classe">
+    <button type="button" data-heros="" aria-pressed="true">Tous</button>
+    <button type="button" data-heros="gardien" aria-pressed="false">Gardien</button>
+    <button type="button" data-heros="berserker" aria-pressed="false">Berserker</button>
+    <button type="button" data-heros="assassin" aria-pressed="false">Assassin</button>
+    <button type="button" data-heros="archer" aria-pressed="false">Archer</button>
+    <button type="button" data-heros="mage" aria-pressed="false">Mage</button>
+    <button type="button" data-heros="pretre" aria-pressed="false">Prêtre</button>
+  </div>
+  <table class="annonces classement" id="c-table" hidden>
+    <thead><tr><th scope="col">Rang et héros</th><th scope="col">Niveau</th><th scope="col">RP</th><th scope="col">Classe</th><th scope="col">Guilde</th></tr></thead>
+    <tbody id="c-lignes"></tbody>
+  </table>
+  <p class="meta" id="c-etat" aria-live="polite">Chargement du classement…</p>
+</section>
+</main>
+<footer class="pied">
+  <div class="container">
+    <div>
+      <a class="marque" href="index.html"><img src="assets/img/logo-vaelmyr-online-96.webp" alt="" width="36" height="36"><span>VAELMYR <small>ONLINE</small></span></a>
+      <p>Un MMORPG d'aventure, de récolte et d'artisanat, en développement actif.</p>
+    </div>
+    <div>
+      <h2>Le jeu</h2>
+      <ul>
+        <li><a href="heros.html">Héros et armes</a></li>
+        <li><a href="monde.html">Monde et donjons</a></li>
+        <li><a href="mises-a-jour.html">Mises à jour</a></li>
+        <li><a href="telecharger.html">Télécharger</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Ton compte et le site</h2>
+      <ul>
+        <li><a href="compte.html">Mon compte</a></li>
+        <li><a href="hotel-des-ventes.html">Hôtel des ventes</a></li>
+        <li><a href="classement.html">Classement des héros</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+        <li><a href="mentions-legales.html#confidentialite">Confidentialité</a></li>
+        <li><a href="mentions-legales.html#cluf">Licence du jeu</a></li>
+      </ul>
+    </div>
+    <div class="bas">
+      <span>© <span data-annee>2026</span> VAELOS. Tous droits réservés.</span>
+      <span>Vaelmyr Online est un jeu original, en version alpha.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -17,7 +17,8 @@
   };
   const OPERATIONS = {
     achat: ["Achat", -1], vente: ["Vente", 1], mise_en_vente: ["Mise en vente (frais)", -1],
-    retrait: ["Retrait", 0], expiration: ["Expiration", 0], encaissement: ["Encaissement", 1]
+    retrait: ["Retrait", 0], expiration: ["Expiration", 0], encaissement: ["Encaissement", 1],
+    or_achat: ["Achat d'or", -1], or_vente: ["Vente d'or", 1], or_ordre: ["Ordre d'or posé", -1], or_annule: ["Ordre d'or annulé", 0]
   };
 
   let db = null;
@@ -27,13 +28,24 @@
   let persos = [];
   let banque = null;
   let catalogue = new Map();
-  const filtres = { q: "", tier: "", categorie: "", tri: "prix", page: 0 };
+  let commerce = null; // réponse de mon_commerce()
+  const filtres = { objet: "", q: "", tier: "", categorie: "", tri: "prix", page: 0 };
   let jetonAnnonces = 0;
 
   const entier = (v) => { const n = Math.floor(Number(v)); return Number.isFinite(n) ? n : null; };
   const nomObjet = (item, id) => (item && item.name) || id;
   const vipActif = (c) => c && c.vip_level >= NIVEAU_VIP_TAXE && c.premium_until && new Date(c.premium_until).getTime() > Date.now();
-  const peutCommercer = () => persos.some((c) => c.verified) && banque && banque.verified;
+  /** Pourquoi ce compte ne peut pas acheter ni vendre depuis le site ("" si tout va bien). */
+  function raisonBloque() {
+    if (!utilisateur) return "Connecte-toi pour acheter et vendre.";
+    if (!persos.length) return V.ERREURS.compte_non_verifie;
+    if (!commerce) return "";
+    if (commerce.raison) {
+      return V.messageErreur(commerce.raison) + (commerce.raison === "jouer_dabord" && Number(commerce.minutes) > 0 ? " Encore " + V.nombre(commerce.minutes) + " min." : "");
+    }
+    return commerce.en_jeu ? V.ERREURS.personnage_en_jeu : "";
+  }
+  const peutCommercer = () => !raisonBloque();
 
   function remplirPersos(select, filtreVerifies) {
     const avant = select.value;
@@ -41,7 +53,7 @@
     const liste = persos.filter((c) => !filtreVerifies || c.verified)
       .sort((a, b) => Number(b.verified) - Number(a.verified) || a.slot - b.slot);
     liste.forEach((c) => select.append(V.el("option", { value: c.id,
-      texte: c.name + " · " + V.nombre(c.silver) + " pièces" + (c.verified ? "" : " (non vérifié)") })));
+      texte: c.name + " · " + V.nombre(c.silver) + " pièces" })));
     if (!liste.length) select.append(V.el("option", { value: "", texte: "Aucun personnage" }));
     if (liste.some((c) => c.id === avant)) select.value = avant;
     return liste.length;
@@ -60,21 +72,24 @@
   function surOnglet(nom) {
     if (nom === "vendre") afficherVendre();
     else if (nom === "mes") chargerMesAnnonces();
+    else if (nom === "or") chargerOr();
     else if (nom === "historique") chargerHistorique();
   }
 
   // ================================================================== compte (facultatif)
   async function chargerCompte() {
-    if (!db || !utilisateur) { persos = []; banque = null; majBandeau(); return; }
+    if (!db || !utilisateur) { persos = []; banque = null; commerce = null; majBandeau(); return; }
     const uid = utilisateur.id;
-    const [c, b, p] = await Promise.all([
-      db.from("characters").select("id,slot,name,level,silver,verified,vip_level,premium_until").eq("account_id", uid).order("slot"),
-      db.from("banks").select("ah_earnings,verified,chests").eq("account_id", uid).maybeSingle(),
-      db.from("profiles").select("pseudo").eq("id", uid).maybeSingle()
+    const [c, b, p, m] = await Promise.all([
+      db.from("characters").select("id,slot,name,level,silver,gold,verified,vip_level,premium_until").eq("account_id", uid).order("slot"),
+      db.from("banks").select("ah_earnings,or_gains,verified,chests").eq("account_id", uid).maybeSingle(),
+      db.from("profiles").select("pseudo").eq("id", uid).maybeSingle(),
+      db.rpc("mon_commerce")
     ]);
     if (!utilisateur || utilisateur.id !== uid) return;
     persos = c.error ? [] : (c.data || []);
     banque = b.error ? null : b.data;
+    commerce = m.error ? null : m.data;
     if (p.data) V.majBoutonCompte(p.data.pseudo);
     majBandeau();
   }
@@ -82,7 +97,7 @@
   function majBandeau() {
     const bandeau = $("#bandeau-hdv");
     if (utilisateur && !peutCommercer()) {
-      $("#bandeau-texte").textContent = "Le commerce entre joueurs ouvrira avec les serveurs en ligne de Vaelmyr Online : seuls les personnages gérés par le serveur du jeu pourront acheter et vendre (les copies importées d'une sauvegarde servent à l'affichage). En attendant, parcours les annonces des marchands.";
+      $("#bandeau-texte").textContent = raisonBloque();
       bandeau.hidden = false;
     } else {
       bandeau.hidden = true;
@@ -102,6 +117,7 @@
       .gt("expires_at", new Date().toISOString());
     if (filtres.categorie) q = q.eq("items.category", filtres.categorie);
     if (filtres.tier) q = q.eq("items.tier", Number(filtres.tier));
+    if (filtres.objet) q = q.eq("item_id", filtres.objet);
     if (filtres.q) {
       // Le nom affiché peut être plus récent que celui du serveur : on cherche dans les noms affichés
       const plat = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -127,7 +143,8 @@
     V.vider(corps);
     (r.data || []).forEach((a) => corps.append(ligneAnnonce(a)));
     resultat.textContent = total ? V.nombre(total) + (total > 1 ? " annonces en cours." : " annonce en cours.")
-      : (filtres.q || filtres.tier || filtres.categorie ? "Aucune annonce ne correspond à ta recherche." : "Aucune annonce pour le moment.");
+      : (filtres.q || filtres.tier || filtres.categorie || filtres.objet ? "Aucune annonce ne correspond à ta recherche."
+        : "Aucune annonce pour le moment. Toutes les ventes viennent de vrais joueurs : sois le premier à vendre !");
     const pages = Math.max(1, Math.ceil(total / PAR_PAGE));
     $("#page-num").textContent = "Page " + (filtres.page + 1) + " sur " + pages;
     $("#page-prec").disabled = filtres.page <= 0;
@@ -135,7 +152,7 @@
   }
 
   function ligneAnnonce(a) {
-    const item = V.habiller(Object.assign({ id: a.item_id }, a.items || {}));
+    const item = Object.assign({ id: a.item_id }, a.items || {});
     return V.el("tr", null,
       V.el("td", null, V.el("div", { class: "annonce-objet" },
         V.vignette(item, a.item_id, 0),
@@ -148,6 +165,18 @@
       V.el("td", { "data-libelle": "Fin dans", texte: V.duree(new Date(a.expires_at).getTime() - Date.now()) }),
       V.el("td", null, V.el("button", { type: "button", class: "btn btn-or btn-petit", texte: "Acheter",
         "aria-label": "Acheter " + nomObjet(item, a.item_id), onclick: () => ouvrirAchat(a, item) })));
+  }
+
+  // Lien « Voir les annonces » de la fiche d'un objet
+  const objetDemande = new URLSearchParams(location.search).get("objet") || "";
+  if (/^[a-z0-9_]{1,64}$/.test(objetDemande)) {
+    filtres.objet = objetDemande;
+    V.catalogue().then((c) => {
+      const zone = $("#filtre-objet");
+      zone.append("Annonces pour : ", V.el("strong", { texte: nomObjet(c.get(objetDemande), objetDemande) }), " ",
+        V.el("a", { href: "hotel-des-ventes.html", texte: "Tout voir" }));
+      zone.hidden = false;
+    }).catch(() => null);
   }
 
   function nouvelleRecherche() { filtres.page = 0; chargerAnnonces(); }
@@ -191,7 +220,7 @@
     remplirPersos($("#achat-perso"), false);
     V.message($("#achat-msg"), "");
     if (!persos.length) V.message($("#achat-msg"), "Il te faut un personnage pour acheter.", "info");
-    else if (!peutCommercer()) V.message($("#achat-msg"), V.ERREURS.compte_non_verifie, "info");
+    else if (!peutCommercer()) V.message($("#achat-msg"), raisonBloque(), "info");
     majResumeAchat();
     if (typeof dlgAchat.showModal === "function") dlgAchat.showModal();
   }
@@ -209,7 +238,7 @@
       ligneResume("Total", V.argent(total), "total"));
     if (perso) resume.append(ligneResume("Argent de " + perso.name + " après l'achat",
       perso.silver >= total ? V.argent(perso.silver - total) : V.el("span", { class: "erreur", texte: "insuffisant" })));
-    $("#achat-valider").disabled = !ok || !perso || !perso.verified || !(banque && banque.verified) || perso.silver < total;
+    $("#achat-valider").disabled = !ok || !perso || !peutCommercer() || perso.silver < total;
   }
   $("#achat-qte").addEventListener("input", majResumeAchat);
   $("#achat-perso").addEventListener("change", majResumeAchat);
@@ -323,7 +352,7 @@
       ligneResume("Taxe à la vente (" + Math.round(taux * 100) + " %)", V.argent(taxe)),
       ligneResume("Tu recevras si tout est vendu", V.argent(valeur - taxe), "total"));
     if (perso && perso.silver < depot) resume.append(V.el("div", null, V.el("span", { class: "erreur", texte: perso.name + " n'a pas assez d'argent pour les frais." })));
-    $("#v-valider").disabled = !perso || perso.silver < depot;
+    $("#v-valider").disabled = !perso || perso.silver < depot || !peutCommercer();
   }
   ["#v-qte", "#v-prix"].forEach((s) => $(s).addEventListener("input", majResumeVente));
   ["#v-duree", "#v-perso"].forEach((s) => $(s).addEventListener("change", majResumeVente));
@@ -361,9 +390,9 @@
     $("#mes-connexion").hidden = !!utilisateur;
     $("#mes-contenu").hidden = !utilisateur;
     if (!utilisateur) return;
-    V.vider($("#mes-gains")).append(V.argent(banque ? banque.ah_earnings : 0));
+    V.vider($("#mes-gains")).append(V.argent(banque ? banque.ah_earnings : 0), " ", V.or(banque ? banque.or_gains : 0));
     const nb = remplirPersos($("#mes-perso"), false);
-    $("#mes-encaisser").disabled = !(banque && Number(banque.ah_earnings) > 0) || !nb;
+    $("#mes-encaisser").disabled = !(banque && (Number(banque.ah_earnings) > 0 || Number(banque.or_gains) > 0)) || !nb;
     const corps = $("#mes-annonces");
     const r = await db.rpc("hdv_mes_annonces");
     V.vider(corps);
@@ -412,7 +441,7 @@
       try {
         const r = await V.rpc("hdv_encaisser", { p_character: perso, p_request: requeteEncaisser });
         requeteEncaisser = V.uuid();
-        V.toast(V.nombre(r.montant) + " pièces d'argent encaissées.", "ok");
+        V.toast(V.nombre(r.montant) + " pièces d'argent" + (Number(r.or) > 0 ? " et " + V.nombre(r.or) + " or" : "") + " encaissés.", "ok");
         await chargerCompte();
       } catch (err) {
         if (err.code) requeteEncaisser = V.uuid();
@@ -420,6 +449,104 @@
       }
     }).then(chargerMesAnnonces);
   });
+
+  // ================================================================== échange de l'or
+  let sensOr = "achat", prixOrTouche = false, requeteOr = V.uuid(), carnet = null;
+
+  async function chargerOr() {
+    if (!db) return;
+    const [k, o] = await Promise.all([db.rpc("or_carnet"), utilisateur ? db.rpc("or_mes_ordres") : Promise.resolve({ data: [] })]);
+    if (k.error) { V.message($("#or-msg"), V.messageErreur(k.error), "erreur"); return; }
+    carnet = k.data;
+    $("#or-dernier").textContent = carnet.dernier ? V.nombre(carnet.dernier) : "aucun échange";
+    $("#or-moyenne").textContent = carnet.moyenne ? V.nombre(carnet.moyenne) : "aucune";
+    $("#or-volume").textContent = V.nombre(carnet.volume) + " or";
+    [["#or-ventes", carnet.ventes], ["#or-achats", carnet.achats]].forEach(([zone, lignes]) => {
+      V.vider($(zone));
+      if (!lignes.length) $(zone).append(V.el("p", { class: "vide-texte", texte: "Personne pour l'instant." }));
+      lignes.forEach((l) => $(zone).append(V.el("div", null, V.argent(l.prix), V.or(l.qte))));
+    });
+    $("#or-connexion").hidden = !!utilisateur;
+    $("#f-or").hidden = !utilisateur;
+    const actifs = (o.data || []).filter((x) => x.statut === "actif");
+    $("#or-ordres-bloc").hidden = !actifs.length;
+    const corps = V.vider($("#or-ordres"));
+    actifs.forEach((x) => corps.append(V.el("tr", null,
+      V.el("td", { texte: x.sens === "achat" ? "Achat d'or" : "Vente d'or" }),
+      V.el("td", { class: "num", "data-libelle": "Reste", texte: V.nombre(x.qte_restante) + " / " + V.nombre(x.qte_initiale) }),
+      V.el("td", { class: "num", "data-libelle": "Prix pour 1 or" }, V.argent(x.prix)),
+      V.el("td", { "data-libelle": "Fin dans", texte: V.duree(new Date(x.expires_at).getTime() - Date.now()) }),
+      V.el("td", null, V.el("button", { type: "button", class: "btn btn-discret btn-petit", texte: "Annuler", onclick: (e) => annulerOr(e.currentTarget, x) })))));
+    if (utilisateur) remplirPersos($("#or-perso"), false);
+    proposerPrixOr();
+    majResumeOr();
+  }
+
+  function proposerPrixOr() {
+    if (prixOrTouche || !carnet) return;
+    const face = sensOr === "achat" ? carnet.ventes : carnet.achats;
+    const p = face.length ? face[0].prix : carnet.dernier;
+    $("#or-prix").value = p ? String(p) : "";
+  }
+
+  function majResumeOr() {
+    const resume = V.vider($("#or-resume"));
+    const qte = entier($("#or-qte").value), prix = entier($("#or-prix").value);
+    const perso = persos.find((c) => c.id === $("#or-perso").value);
+    const ok = qte >= 1 && qte <= 1000000 && prix >= 1 && prix <= 1000000000;
+    $("#or-valider").textContent = sensOr === "achat" ? "Acheter de l'or" : "Vendre de l'or";
+    if (!ok || !perso) {
+      resume.append(V.el("div", null, V.el("span", { texte: perso ? "Indique une quantité et un prix." : "Il te faut un personnage." })));
+      $("#or-valider").disabled = true;
+      return;
+    }
+    const total = qte * prix;
+    const assez = sensOr === "achat" ? perso.silver >= total : perso.gold >= qte;
+    resume.append(
+      ligneResume(sensOr === "achat" ? "Tu payes au plus" : "Tu touches au moins", V.argent(total), "total"),
+      ligneResume(perso.name + " a", sensOr === "achat" ? V.argent(perso.silver) : V.or(perso.gold)));
+    if (!assez) resume.append(V.el("div", null, V.el("span", { class: "erreur", texte: V.ERREURS[sensOr === "achat" ? "argent_insuffisant" : "or_insuffisant"] })));
+    $("#or-valider").disabled = !assez || !peutCommercer();
+  }
+
+  V.$$("[data-sens]").forEach((b) => b.addEventListener("click", () => {
+    sensOr = b.dataset.sens; prixOrTouche = false;
+    V.$$("[data-sens]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    proposerPrixOr(); majResumeOr();
+  }));
+  $("#or-qte").addEventListener("input", majResumeOr);
+  $("#or-prix").addEventListener("input", () => { prixOrTouche = true; majResumeOr(); });
+  $("#or-perso").addEventListener("change", majResumeOr);
+  $("#f-or").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const params = { p_character: $("#or-perso").value, p_sens: sensOr, p_qte: entier($("#or-qte").value), p_prix: entier($("#or-prix").value), p_request: requeteOr };
+    V.occupe($("#or-valider"), async () => {
+      try {
+        const r = await V.rpc("or_placer_ordre", params);
+        requeteOr = V.uuid();
+        const fait = Number(r.echange), reste = Number(r.reste);
+        V.message($("#or-msg"), (fait ? V.nombre(fait) + " or " + (params.p_sens === "achat" ? "acheté" : "vendu") + " pour " + V.nombre(r.argent) + " pièces d'argent. " : "") +
+          (reste ? V.nombre(reste) + " or en attente à ce prix, pendant 30 jours." : ""), "ok");
+        prixOrTouche = false;
+        await chargerCompte();
+      } catch (err) {
+        if (err.code) requeteOr = V.uuid();
+        V.message($("#or-msg"), V.messageErreur(err), "erreur");
+      }
+    }).then(chargerOr);
+  });
+
+  function annulerOr(b, x) {
+    if (!V.deuxiemeClic(b, "Confirmer")) return;
+    V.occupe(b, async () => {
+      try {
+        await V.rpc("or_annuler", { p_ordre: x.id, p_request: V.uuid() });
+        V.toast("Ordre annulé. Ta mise t'attend dans les gains à encaisser (Mes annonces).", "ok", 8000);
+        await chargerCompte();
+      } catch (err) { V.toast(V.messageErreur(err), "erreur"); }
+      chargerOr();
+    });
+  }
 
   // ================================================================== historique
   async function chargerHistorique() {
@@ -441,7 +568,7 @@
       corps.append(V.el("tr", null,
         V.el("td", { texte: V.dateHeure(h.at) }),
         V.el("td", { "data-libelle": "Opération", texte: op[0] }),
-        V.el("td", { "data-libelle": "Objet", texte: h.item_id ? nomObjet(item, h.item_id) + (h.qty ? " × " + V.nombre(h.qty) : "") : "—" }),
+        V.el("td", { "data-libelle": "Objet", texte: h.item_id ? nomObjet(item, h.item_id) + (h.qty ? " × " + V.nombre(h.qty) : "") : h.qty ? V.nombre(h.qty) + " or" : "—" }),
         V.el("td", { class: "num", "data-libelle": "Montant" }, montant),
         V.el("td", { "data-libelle": "Personnage", texte: h.character_name || "—" })));
     });
@@ -465,5 +592,5 @@
   }
   chargerAnnonces();
   const voulu = location.hash.replace(/^#/, "");
-  if (["vendre", "mes", "historique"].indexOf(voulu) >= 0) onglets.activer("o-" + voulu);
+  if (["vendre", "mes", "or", "historique"].indexOf(voulu) >= 0) onglets.activer("o-" + voulu);
 })();

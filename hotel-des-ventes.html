@@ -20,13 +20,12 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v=20261222c">
 <script src="assets/js/supabase.min.js" defer></script>
 <script src="assets/js/config.js" defer></script>
-<script src="assets/js/donnees.js" defer></script>
-<script src="assets/js/objets.js" defer></script>
-<script src="assets/js/commun.js" defer></script>
-<script src="assets/js/hdv.js" defer></script>
+<script src="assets/js/donnees.js?v=20261222c" defer></script>
+<script src="assets/js/commun.js?v=20261222c" defer></script>
+<script src="assets/js/hdv.js?v=20261222c" defer></script>
 </head>
 <body data-page="hdv">
 <a class="lien-evitement" href="#contenu">Aller au contenu</a>
@@ -39,6 +38,7 @@
       <a href="monde.html" data-page="monde">Monde</a>
       <a href="mises-a-jour.html" data-page="mises-a-jour">Mises à jour</a>
       <a href="hotel-des-ventes.html" data-page="hdv">Hôtel des ventes</a>
+      <a href="classement.html" data-page="classement">Classement</a>
       <a href="telecharger.html" data-page="telecharger">Télécharger</a>
       <a class="btn btn-contour btn-petit" id="bouton-compte" href="compte.html" data-page="compte">Mon compte</a>
     </nav>
@@ -47,7 +47,7 @@
 <main id="contenu">
 <section class="container page-titre">
   <h1>Hôtel des ventes</h1>
-  <p>Achète et vends avec tous les joueurs de Vaelmyr Online, depuis le site. Les objets achetés arrivent dans ta banque commune.</p>
+  <p>Achète et vends avec les autres joueurs, depuis le site ou dans le jeu : c'est le même hôtel des ventes. Les objets achetés ici arrivent dans ton coffre de banque.</p>
 </section>
 
 <section class="container">
@@ -57,6 +57,7 @@
     <button type="button" role="tab" aria-selected="true" aria-controls="p-parcourir" id="o-parcourir">Parcourir</button>
     <button type="button" role="tab" aria-selected="false" aria-controls="p-vendre" id="o-vendre">Vendre</button>
     <button type="button" role="tab" aria-selected="false" aria-controls="p-mes" id="o-mes">Mes annonces</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="p-or" id="o-or">Échange de l'or</button>
     <button type="button" role="tab" aria-selected="false" aria-controls="p-historique" id="o-historique">Historique</button>
   </div>
 
@@ -65,7 +66,7 @@
       <label class="visuellement-cache" for="f-recherche">Rechercher un objet</label>
       <input class="recherche" id="f-recherche" type="search" placeholder="Rechercher un objet…" maxlength="40" autocomplete="off">
       <label class="visuellement-cache" for="f-tier">Tier</label>
-      <select id="f-tier"><option value="">Tous les tiers</option><option value="1">T1</option><option value="2">T2</option><option value="3">T3</option><option value="4">T4</option><option value="5">T5</option><option value="6">T6</option></select>
+      <select id="f-tier"><option value="">Tous les tiers</option><option value="1">T1</option><option value="2">T2</option><option value="3">T3</option><option value="4">T4</option><option value="5">T5</option><option value="6">T6</option><option value="7">T7</option><option value="8">T8</option><option value="9">T9</option><option value="10">T10</option><option value="11">T11</option><option value="12">T12</option></select>
       <label class="visuellement-cache" for="f-tri">Trier</label>
       <select id="f-tri"><option value="prix">Prix croissant</option><option value="prix-desc">Prix décroissant</option><option value="fin">Fin la plus proche</option><option value="recent">Plus récentes</option></select>
     </div>
@@ -80,6 +81,7 @@
       <button type="button" data-categorie="trophy" aria-pressed="false">Trophées et coffres</button>
       <button type="button" data-categorie="mount" aria-pressed="false">Montures</button>
     </div>
+    <p class="meta" id="filtre-objet" hidden></p>
     <table class="annonces" aria-describedby="resultat-annonces">
       <thead><tr><th scope="col">Objet</th><th scope="col">Quantité</th><th scope="col">Prix unitaire</th><th scope="col">Vendeur</th><th scope="col">Fin dans</th><th scope="col"><span class="visuellement-cache">Action</span></th></tr></thead>
       <tbody id="liste-annonces"></tbody>
@@ -128,6 +130,50 @@
     </div>
   </div>
 
+  <div id="p-or" role="tabpanel" aria-labelledby="o-or" hidden>
+    <p>Échange ton or contre de l'argent du jeu, ou l'inverse. Ce sont les joueurs qui font le prix. L'or se gagne en jouant : chaque donjon terminé en donne.</p>
+    <div class="resume bloc">
+      <div><span>Dernier prix pour 1 or</span><strong id="or-dernier">…</strong></div>
+      <div><span>Moyenne sur 24 h</span><strong id="or-moyenne">…</strong></div>
+      <div><span>Échangé en 24 h</span><strong id="or-volume">…</strong></div>
+    </div>
+    <div class="grille grille-3 bloc">
+      <div class="carte">
+        <h2>Ton ordre</h2>
+        <p class="message message-info" id="or-connexion" hidden><a href="compte.html">Connecte-toi</a> pour échanger de l'or.</p>
+        <form class="formulaire" id="f-or" novalidate hidden>
+          <div class="puces" role="group" aria-label="Sens de l'échange">
+            <button type="button" data-sens="achat" aria-pressed="true">Acheter</button>
+            <button type="button" data-sens="vente" aria-pressed="false">Vendre</button>
+          </div>
+          <div class="champ"><label for="or-perso">Personnage</label><select id="or-perso"></select></div>
+          <div class="champ"><label for="or-qte">Quantité d'or</label><input id="or-qte" type="number" min="1" max="1000000" step="1" value="10" required></div>
+          <div class="champ"><label for="or-prix">Prix pour 1 or (pièces d'argent)</label><input id="or-prix" type="number" min="1" step="1" required></div>
+          <div class="resume" id="or-resume"></div>
+          <button class="btn btn-or" type="submit" id="or-valider" disabled>Acheter de l'or</button>
+        </form>
+        <div class="message bloc" id="or-msg" role="status" hidden></div>
+      </div>
+      <div class="carte">
+        <h2>Or en vente</h2>
+        <p class="meta">Prix pour 1 or, et quantité.</p>
+        <div class="resume" id="or-ventes"></div>
+      </div>
+      <div class="carte">
+        <h2>Demandes d'achat</h2>
+        <p class="meta">Prix pour 1 or, et quantité.</p>
+        <div class="resume" id="or-achats"></div>
+      </div>
+    </div>
+    <div class="bloc" id="or-ordres-bloc" hidden>
+      <h3>Mes ordres en attente</h3>
+      <table class="annonces">
+        <thead><tr><th scope="col">Ordre</th><th scope="col">Reste</th><th scope="col">Prix pour 1 or</th><th scope="col">Fin dans</th><th scope="col"><span class="visuellement-cache">Action</span></th></tr></thead>
+        <tbody id="or-ordres"></tbody>
+      </table>
+    </div>
+  </div>
+
   <div id="p-historique" role="tabpanel" aria-labelledby="o-historique" hidden>
     <p class="message message-info" id="hist-connexion" hidden><a href="compte.html">Connecte-toi</a> pour voir ton historique.</p>
     <table class="annonces" id="hist-table" hidden>
@@ -173,6 +219,7 @@
       <ul>
         <li><a href="compte.html">Mon compte</a></li>
         <li><a href="hotel-des-ventes.html">Hôtel des ventes</a></li>
+        <li><a href="classement.html">Classement des héros</a></li>
         <li><a href="mentions-legales.html">Mentions légales</a></li>
         <li><a href="mentions-legales.html#confidentialite">Confidentialité</a></li>
         <li><a href="mentions-legales.html#cluf">Licence du jeu</a></li>

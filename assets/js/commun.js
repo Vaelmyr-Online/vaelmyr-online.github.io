@@ -121,14 +121,23 @@
     compte_introuvable: "Compte introuvable.",
     compte_suspendu: "Ton compte est suspendu.",
     trop_de_requetes: "Doucement ! Trop d'actions en peu de temps. Réessaie dans une minute.",
-    personnage_en_jeu: "Un de tes personnages est en jeu : l'hôtel des ventes du site reprend quand tu quittes le jeu.",
+    personnage_en_jeu: "Tu es en train de jouer : achète et vends directement dans le jeu. Le site reprend la main quelques minutes après ta partie.",
     duree_invalide: "Durée invalide.",
     quantite_invalide: "Quantité invalide.",
     prix_invalide: "Prix invalide.",
     objet_non_echangeable: "Cet objet ne peut pas être vendu.",
     trop_d_annonces: "Tu as déjà le nombre maximal d'annonces en cours.",
     personnage_introuvable: "Personnage introuvable.",
-    compte_non_verifie: "Le commerce ouvrira avec les serveurs en ligne : les personnages importés d'une sauvegarde ne peuvent pas encore acheter ni vendre.",
+    compte_non_verifie: "Lance le jeu une fois avec ce compte : tes personnages arriveront ici et le commerce s'ouvrira.",
+    jouer_dabord: "Le commerce s'ouvre après 30 minutes de jeu en ligne.",
+    compte_de_test: "Ce compte sert aux essais du jeu : il ne peut ni acheter, ni vendre, ni entrer au classement.",
+    compte_en_verification: "Tes gains récents sont inhabituels : ton commerce est en pause. Il se rouvre tout seul en jouant.",
+    or_en_verification: "Tes gains d'or récents sont inhabituels : la vente d'or est en pause.",
+    or_insuffisant: "Pas assez d'or sur ce personnage.",
+    trop_d_ordres: "Tu as déjà 10 ordres en cours : annules-en un.",
+    ordre_contre_toi: "Tu as déjà un ordre en face à ce prix : annule-le d'abord.",
+    ordre_introuvable: "Cet ordre est déjà terminé.",
+    banque_pleine: "Ta banque est pleine : fais de la place dans le jeu d'abord.",
     argent_insuffisant: "Pas assez d'argent sur ce personnage.",
     quantite_insuffisante: "Quantité insuffisante.",
     annonce_introuvable: "Cette annonce n'existe plus.",
@@ -138,14 +147,7 @@
     pseudo_invalide: "Pseudo invalide : 3 à 16 caractères (lettres, chiffres, espace, - _ ').",
     pseudo_pris: "Ce pseudo est déjà pris.",
     confirmation_incorrecte: "La confirmation ne correspond pas à ton pseudo.",
-    import_ferme: "L'import des sauvegardes est fermé pour le moment.",
-    donnees_invalides: "Ce fichier ne ressemble pas à une sauvegarde de Vaelmyr Online.",
-    emplacement_invalide: "Emplacement de personnage invalide.",
-    heros_invalide: "Classe inconnue dans la sauvegarde.",
-    nom_invalide: "Nom de personnage invalide.",
-    nom_pris: "Ce nom de personnage est déjà utilisé par un autre joueur.",
-    personnage_verifie: "Ce personnage est géré par le serveur du jeu : une sauvegarde locale ne peut pas le remplacer.",
-    banque_verifiee: "Ta banque est gérée par le serveur du jeu : une sauvegarde locale ne peut pas la remplacer.",
+    donnees_invalides: "Vérifie les champs du formulaire.",
     erreur_interne: "Une erreur inattendue s'est produite. Réessaie plus tard.",
     // Authentification (codes Supabase Auth)
     invalid_credentials: "E-mail ou mot de passe incorrect.",
@@ -228,7 +230,7 @@
   };
 
   // Catalogue des objets (nom, icône, tier...), gardé une heure dans l'onglet
-  const CLE_CATALOGUE = "vaelmyr-catalogue-v1";
+  const CLE_CATALOGUE = "vaelmyr-catalogue-v2";
   V.catalogue = async function () {
     if (V._catalogue) return V._catalogue;
     try {
@@ -238,23 +240,22 @@
         return V._catalogue;
       }
     } catch (e) { /* stockage indisponible : on relit la base */ }
-    const r = await V.db().from("items").select("id,name,type,category,tier,icon,base_price,tradeable").order("id").limit(5000);
-    if (r.error) throw r.error;
-    try { sessionStorage.setItem(CLE_CATALOGUE, JSON.stringify({ t: Date.now(), items: r.data })); } catch (e) { /* plein ou bloqué */ }
-    V._catalogue = indexer(r.data || []);
+    const items = [];
+    for (let debut = 0; debut < 10000; debut += 1000) { // la base rend 1000 lignes au plus à la fois
+      const r = await V.db().from("items").select("id,name,type,category,tier,icon,base_price,tradeable").order("id").range(debut, debut + 999);
+      if (r.error) throw r.error;
+      items.push(...r.data);
+      if (r.data.length < 1000) break;
+    }
+    try { sessionStorage.setItem(CLE_CATALOGUE, JSON.stringify({ t: Date.now(), items: items })); } catch (e) { /* plein ou bloqué */ }
+    V._catalogue = indexer(items);
     return V._catalogue;
   };
   function indexer(items) {
     const m = new Map();
-    items.forEach((i) => m.set(i.id, V.habiller(i)));
+    items.forEach((i) => m.set(i.id, i));
     return m;
   }
-
-  // Nom et icône actuels d'un objet que le serveur connaît sous son ancien nom (voir objets.js)
-  V.habiller = function (item, id) {
-    const o = item && (window.VAELMYR_OBJETS || {})[id || item.id];
-    return o ? Object.assign({}, item, { name: o[0], icon: o[1] }) : item;
-  };
 
   V.CATEGORIES = {
     class_weapon: "Armes de classe", gear: "Équipement", tool: "Outils", resource: "Ressources",
@@ -283,6 +284,29 @@
       img,
       tier ? V.el("span", { class: "tier t" + tier, texte: "T" + tier }) : null,
       qte > 1 ? V.el("span", { class: "qte", texte: qte >= 100000 ? Math.floor(qte / 1000) + "k" : V.nombre(qte) }) : null);
+  };
+
+  /** Fiche d'un objet, ouverte en cliquant sur sa case (utile sur téléphone, où rien ne s'affiche au survol). */
+  V.fiche = function (item, id, qte, lieu) {
+    let d = V.$("#fiche-objet");
+    if (!d) {
+      d = V.el("dialog", { class: "boite", id: "fiche-objet", "aria-label": "Détail de l'objet" });
+      d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
+      document.body.append(d);
+    }
+    const ligne = (l, v) => V.el("div", null, V.el("span", { texte: l }), v instanceof Node ? v : V.el("span", { texte: v }));
+    V.vider(d).append(V.el("div", { class: "formulaire" },
+      V.el("div", { class: "annonce-objet" }, V.vignette(item, id, 0),
+        V.el("div", null, V.el("strong", { texte: item ? item.name : id }),
+          V.el("small", { texte: item ? (item.tier ? "T" + item.tier + " · " : "") + item.type : "Objet inconnu" }))),
+      V.el("div", { class: "resume" },
+        qte ? ligne(lieu || "Quantité", V.nombre(qte)) : null,
+        item && item.tradeable ? ligne("Prix conseillé", V.argent(item.base_price)) : null,
+        item && !item.tradeable ? ligne("Vente", "impossible") : null),
+      V.el("div", { class: "boite-actions" },
+        V.el("button", { type: "button", class: "btn btn-discret", texte: "Fermer", onclick: () => d.close() }),
+        item && item.tradeable ? V.el("a", { class: "btn btn-contour", href: "hotel-des-ventes.html?objet=" + encodeURIComponent(id), texte: "Voir les annonces" }) : null)));
+    if (typeof d.showModal === "function") d.showModal();
   };
 
   /** Trie des lignes {item_id, qty} : catégorie, puis tier décroissant, puis nom. */
