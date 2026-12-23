@@ -7,9 +7,9 @@
    3. Ajoute la nouvelle note de version EN HAUT de la liste « notes ».
    ===================================================================== */
 window.VAELMYR_DONNEES = {
-  version: "0.6.0",
+  version: "0.7.0",
   canal: "Alpha",
-  date: "2026-12-22",
+  date: "2026-12-23",
 
   telechargements: {
     windows: {
@@ -37,6 +37,47 @@ window.VAELMYR_DONNEES = {
   // « aVenir: true » : nouveautés prêtes dans le jeu mais pas encore publiées. À la sortie, enlève cette ligne
   // et mets le vrai numéro de version.
   notes: [
+    {
+      "version": "0.7.0",
+      "date": "2026-12-23",
+      "titre": "Les six factions",
+      "resume": "Une ville refaite sur plusieurs niveaux, six factions à rejoindre, des combats plus souples, de nouveaux effets de sorts et le passe KRAMPUS.",
+      "sections": [
+        {
+          "titre": "Factions et passe",
+          "points": [
+            "Rejoins l'une des six factions avec la touche U : missions du jour, huit rangs, capes et récompenses.",
+            "Le passe KRAMPUS a 30 paliers et sa rangée de récompenses gratuites est ouverte à tous. La rangée payante arrivera plus tard."
+          ]
+        },
+        {
+          "titre": "Combats",
+          "points": [
+            "Le héros glisse, sprinte et continue de courir pendant ses coups.",
+            "Une touche pressée un peu trop tôt est gardée et part dès que possible.",
+            "Des hordes de monstres t'attendent dans les donjons.",
+            "Les sorts des 54 armes ont de nouveaux effets."
+          ]
+        },
+        {
+          "titre": "Monde",
+          "points": [
+            "La ville est refaite avec du relief : cinq niveaux, des escaliers, des ponts et un port.",
+            "La carte du monde est nouvelle, et elle trace le chemin jusqu'à l'endroit choisi.",
+            "La neige couvre tout l'écran."
+          ]
+        },
+        {
+          "titre": "Confort",
+          "points": [
+            "Cinq niveaux de qualité, de Faible à Epic, et un jeu plus fluide quand il y a beaucoup de monstres.",
+            "Le menu des paramètres et plusieurs fenêtres sont refaits.",
+            "Sur un clavier AZERTY, la monture passe sur la touche Q.",
+            "Pour jouer à deux, il faut la même version du jeu."
+          ]
+        }
+      ]
+    },
     {
       version: "0.6.0",
       date: "2026-12-22",
