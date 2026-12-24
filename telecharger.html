@@ -5,14 +5,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://tmdqatevntvcuxzfsney.supabase.co wss://tmdqatevntvcuxzfsney.supabase.co; manifest-src 'self'; worker-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Télécharger Vaelmyr Online : Windows, Android et iPhone</title>
-<meta name="description" content="Télécharge Vaelmyr Online sur Windows : le launcher installe le jeu et le garde à jour. Android et iPhone arrivent plus tard.">
+<meta name="description" content="Télécharge Vaelmyr Online sur Windows : le launcher installe le jeu et le garde à jour. Une version de test est ouverte sur Android. L'iPhone arrive plus tard.">
 <meta name="theme-color" content="#10131f">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Vaelmyr Online">
 <meta property="og:title" content="Télécharger Vaelmyr Online : Windows, Android et iPhone">
-<meta property="og:description" content="Télécharge Vaelmyr Online sur Windows : le launcher installe le jeu et le garde à jour. Android et iPhone arrivent plus tard.">
+<meta property="og:description" content="Télécharge Vaelmyr Online sur Windows : le launcher installe le jeu et le garde à jour. Une version de test est ouverte sur Android. L'iPhone arrive plus tard.">
 <meta property="og:image" content="https://vaelmyr-online.github.io/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -21,7 +21,7 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v=202612241500">
-<script src="assets/js/donnees.js?v=202612241500" defer></script>
+<script src="assets/js/donnees.js?v=202612241600" defer></script>
 <script src="assets/js/commun.js?v=202612241500" defer></script>
 <script src="assets/js/telecharger.js" defer></script>
 </head>
@@ -45,7 +45,7 @@
 <main id="contenu">
 <section class="container page-titre">
   <h1>Télécharger Vaelmyr Online</h1>
-  <p>Vaelmyr Online est en version alpha. Le jeu est ouvert sur Windows ; Android et iPhone arrivent plus tard.</p>
+  <p>Vaelmyr Online est en version alpha. Le jeu est ouvert sur Windows, et en version de test sur Android. L'iPhone arrive plus tard.</p>
 </section>
 
 <section class="container">
@@ -65,9 +65,11 @@
       <article class="carte plateforme" id="plateforme-android" data-plateforme="android">
         <div class="plateforme-entete"><div class="plateforme-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 2.5h7a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2zM10.5 18.5h3"/></svg></div><div><h3>Android</h3><p class="sous">Android 7 ou plus récent, 64 bits</p></div></div>
         <ul>
-          <li>Fichier .apk à installer directement sur ton téléphone ou ta tablette.</li>
+          <li><strong>Version de test</strong> : elle a seulement été vérifiée sur un téléphone simulé. Tu peux rencontrer des ralentissements ou des bugs.</li>
+          <li>Fichier .apk à installer directement sur ton téléphone ou ta tablette. Télécharge-le de préférence en Wi-Fi.</li>
           <li>Android te demandera d'autoriser l'installation depuis ton navigateur : c'est normal.</li>
-          <li>Commandes tactiles adaptées à l'écran.</li>
+          <li>Même compte que sur Windows, avec des commandes tactiles.</li>
+          <li>Pas de mise à jour automatique : reviens ici à chaque nouvelle version.</li>
         </ul>
         <div class="actions">
           <a class="btn btn-or" data-telechargement="android" href="#" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11.5M7 10l5 5 5-5M4.5 19.5h15"/></svg><span>Télécharger l'APK</span></a>
@@ -105,6 +107,8 @@
         <li>Télécharge <strong>le fichier .apk</strong> depuis ton téléphone.</li>
         <li>Ouvre-le. Si Android bloque l'installation, autorise ton navigateur à <strong>installer des applis inconnues</strong> (Paramètres, Applications, Accès spéciaux).</li>
         <li>Installe puis lance Vaelmyr Online. Tu peux retirer cette autorisation juste après.</li>
+        <li>La première entrée en ville est plus longue que les suivantes : laisse la barre aller jusqu'au bout.</li>
+        <li>Si le jeu ralentit, baisse la qualité dans <strong>Paramètres, Graphismes</strong>.</li>
       </ol>
     </article>
   </div>
@@ -136,7 +140,7 @@
             <tr><th scope="row">Système</th><td>Android 7 ou plus récent</td></tr>
             <tr><th scope="row">Appareil</th><td>Puce 64 bits (arm64), récente de préférence</td></tr>
             <tr><th scope="row">Mémoire</th><td>3 Go minimum, 4 Go conseillés</td></tr>
-            <tr><th scope="row">Espace</th><td>1,5 Go libres</td></tr>
+            <tr><th scope="row">Espace</th><td>2 Go libres</td></tr>
           </tbody>
         </table>
       </div>

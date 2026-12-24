@@ -23,10 +23,10 @@ window.VAELMYR_DONNEES = {
     },
     android: {
       // APK Release signée (com.vaelos.vaelmyr), Android 7 ou plus, 64 bits (arm64)
-      fichier: "Vaelmyr-Online-0.5.0.apk",
-      url: "",
-      taille: "253 Mo",
-      sha256: "e28526cd46473f5e29d995a326c930668cf1101479c76a591ade6e18b0d043e6"
+      fichier: "Vaelmyr-Online-0.7.0.apk",
+      url: "https://github.com/Vaelmyr-Online/vaelmyr-online.github.io/releases/download/android-0.7.0/Vaelmyr-Online-0.7.0.apk",
+      taille: "546 Mo",
+      sha256: "377c54bd96c61e8f65cd724c109be514dfab18ddb952a07578af96033a1dcda8"
     },
     iphone: {
       // lien public TestFlight (https://testflight.apple.com/join/...) quand la bêta sera prête
