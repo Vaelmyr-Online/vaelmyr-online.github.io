@@ -20,9 +20,9 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=202612230514">
-<script src="assets/js/donnees.js?v=202612230514" defer></script>
-<script src="assets/js/commun.js?v=202612230514" defer></script>
+<link rel="stylesheet" href="assets/css/site.css?v=202612241500">
+<script src="assets/js/donnees.js?v=202612241500" defer></script>
+<script src="assets/js/commun.js?v=202612241500" defer></script>
 </head>
 <body data-page="monde">
 <a class="lien-evitement" href="#contenu">Aller au contenu</a>
@@ -45,25 +45,43 @@
 <section class="container page-titre">
   <h1>Le monde de Vaelmyr</h1>
   <p>Tout part de la ville. Ses portes mènent aux premières zones, sa tour aux donjons, et la mer à ton île.</p>
-  <nav class="sommaire" aria-label="Sommaire"><a href="#ville">La ville</a><a href="#zones">Les zones</a><a href="#tour">Les donjons</a><a href="#ile">Ton île</a><a href="#cheval">Les chevaux</a><a href="#peche">La pêche</a></nav>
+  <nav class="sommaire" aria-label="Sommaire"><a href="#ville">La ville</a><a href="#factions">Les factions</a><a href="#zones">Les zones</a><a href="#tour">Les donjons</a><a href="#ile">Ton île</a><a href="#cheval">Les chevaux</a><a href="#peche">La pêche</a></nav>
 </section>
 
 <section class="section" id="ville">
   <div class="container duo">
-    <img class="vue" src="assets/img/jeu/ville.webp" srcset="assets/img/jeu/ville-petit.webp 800w, assets/img/jeu/ville.webp 1920w" sizes="(max-width: 860px) 94vw, 720px" alt="La place de la ville enneigée, son sapin et la Tour de l&#x27;Ombre" width="1920" height="1080">
+    <img class="vue" src="assets/img/jeu/ville-relief.webp" srcset="assets/img/jeu/ville-relief-petit.webp 800w, assets/img/jeu/ville-relief.webp 1584w" sizes="(max-width: 860px) 94vw, 720px" alt="La ville enneigée sur ses cinq niveaux, avec son canal, son sapin et la Tour de l'Ombre" width="1584" height="861" loading="lazy">
     <div>
       <h2>La ville enneigée</h2>
-      <p>Zone sûre et cœur du jeu. Les artisans y transforment tes ressources, la banque garde tes objets et l'hôtel des ventes les met en vente.</p>
-      <p>Au nord-est, la Tour de l'Ombre domine les toits. Entre dans son hall pour choisir ton donjon.</p>
+      <p>Zone sûre et cœur du jeu, bâtie sur cinq niveaux reliés par des escaliers et des ponts. Les artisans y transforment tes ressources, la banque garde tes objets et l'hôtel des ventes les met en vente.</p>
+      <p>Au nord-est, la Tour de l'Ombre domine les toits. Tout en bas, le port ouvre sur la mer et sur ton île.</p>
     </div>
   </div>
 </section>
 
-<section class="section section-alt" id="zones">
+<section class="section section-alt" id="factions">
+  <div class="container">
+    <div class="section-titre">
+      <h2>Six factions</h2>
+      <p>Appuie sur U pour en rejoindre une. Ses missions du jour te font monter huit rangs, avec une cape et des récompenses.</p>
+    </div>
+    <ul class="factions">
+      <li><img src="assets/img/factions/givre.webp" alt="Blason de la faction Givre" width="256" height="256" loading="lazy"><h3>Givre</h3><p>Minage et métal</p><small>Menée par Halvard</small></li>
+      <li><img src="assets/img/factions/sylve.webp" alt="Blason de la faction Sylve" width="256" height="256" loading="lazy"><h3>Sylve</h3><p>Bois et arcs</p><small>Menée par Sylvaine</small></li>
+      <li><img src="assets/img/factions/marais.webp" alt="Blason de la faction Marais" width="256" height="256" loading="lazy"><h3>Marais</h3><p>Plantes et magie</p><small>Menée par Grisel</small></li>
+      <li><img src="assets/img/factions/steppe.webp" alt="Blason de la faction Steppe" width="256" height="256" loading="lazy"><h3>Steppe</h3><p>Cuir et chevaux</p><small>Menée par Tarkan</small></li>
+      <li><img src="assets/img/factions/cote.webp" alt="Blason de la faction Côte" width="256" height="256" loading="lazy"><h3>Côte</h3><p>Pêche et cuisine</p><small>Menée par Armel</small></li>
+      <li><img src="assets/img/factions/ombre.webp" alt="Blason de la faction Ombre" width="256" height="256" loading="lazy"><h3>Ombre</h3><p>Combat et donjons</p><small>Menée par Nerys</small></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="zones">
   <div class="container">
     <div class="section-titre">
       <h2>220 zones, du T1 au T12</h2>
       <p>Chaque porte de la ville ouvre sur une zone T1. Plus tu t'éloignes, plus le rang monte, jusqu'au T12 aux quatre coins de la carte. Tu y trouves des camps, des ruines, des lacs, des animaux et de quoi récolter.</p>
+      <p><a class="suite" href="prochaine-mise-a-jour.html">Bientôt, six continents séparés par la mer</a></p>
     </div>
     <div class="trio">
       <article><img class="vue" src="assets/img/jeu/zone-lac.webp" srcset="assets/img/jeu/zone-lac-petit.webp 800w, assets/img/jeu/zone-lac.webp 1920w" sizes="(max-width: 860px) 94vw, 720px" alt="Un lac et son ponton, zone T1" width="1920" height="1080" loading="lazy"><h3>Rivières et lacs</h3><p>Un seul réseau d'eau traverse le monde, de la source au lac.</p></article>
@@ -88,7 +106,7 @@
   </div>
 </section>
 
-<section class="section" id="tour">
+<section class="section section-alt" id="tour">
   <div class="container">
     <div class="section-titre">
       <h2>La Tour de l'Ombre</h2>
@@ -136,7 +154,7 @@
   </div>
 </section>
 
-<section class="section section-alt">
+<section class="section">
   <div class="container duo duo-inverse">
     <img class="vue" src="assets/img/jeu/donjon-forge.webp" srcset="assets/img/jeu/donjon-forge-petit.webp 800w, assets/img/jeu/donjon-forge.webp 1920w" sizes="(max-width: 860px) 94vw, 720px" alt="Attaques annoncées au sol dans la Forge d&#x27;Ignar" width="1920" height="1080" loading="lazy">
     <div>
@@ -152,7 +170,7 @@
   </div>
 </section>
 
-<section class="section" id="ile">
+<section class="section section-alt" id="ile">
   <div class="container duo">
     <img class="vue" src="assets/img/jeu/ile-large.webp" srcset="assets/img/jeu/ile-large-petit.webp 800w, assets/img/jeu/ile-large.webp 1920w" sizes="(max-width: 860px) 94vw, 720px" alt="Une île complète avec ses maisons, ses champs et son ponton" width="1920" height="1080" loading="lazy">
     <div>
@@ -167,7 +185,7 @@
   </div>
 </section>
 
-<section class="section section-alt" id="cheval">
+<section class="section" id="cheval">
   <div class="container duo duo-inverse">
     <img class="vue" src="assets/img/jeu/cheval.webp" srcset="assets/img/jeu/cheval-petit.webp 800w, assets/img/jeu/cheval.webp 1920w" sizes="(max-width: 860px) 94vw, 720px" alt="Le mage en selle" width="1920" height="1080" loading="lazy">
     <div>
@@ -182,7 +200,7 @@
   </div>
 </section>
 
-<section class="section" id="peche">
+<section class="section section-alt" id="peche">
   <div class="container duo">
     <img class="vue" src="assets/img/jeu/peche.webp" srcset="assets/img/jeu/peche-petit.webp 800w, assets/img/jeu/peche.webp 1920w" sizes="(max-width: 860px) 94vw, 720px" alt="La barre de combat de la pêche, sur le ponton de l&#x27;île" width="1920" height="1080" loading="lazy">
     <div>
@@ -205,6 +223,7 @@
         <li><a href="heros.html">Héros et armes</a></li>
         <li><a href="monde.html">Monde et donjons</a></li>
         <li><a href="mises-a-jour.html">Mises à jour</a></li>
+        <li><a href="prochaine-mise-a-jour.html">Prochaine mise à jour</a></li>
         <li><a href="telecharger.html">Télécharger</a></li>
       </ul>
     </div>

@@ -11,12 +11,14 @@
     const zone = V.$("#nouvelles");
     const d = window.VAELMYR_DONNEES;
     if (!zone || !d || !Array.isArray(d.notes)) return;
-    const derniere = d.notes[0];
+    // la nouvelle principale est la dernière version publiée ; ce qui arrive a sa propre section plus haut
+    const notes = d.notes.filter((n) => !n.aVenir);
+    const derniere = notes[0];
     if (derniere) {
       V.$("#nouvelle-titre").textContent = derniere.titre;
       V.$("#nouvelle-resume").textContent = derniere.resume;
     }
-    d.notes.slice(1, 5).forEach((n) => {
+    notes.slice(1, 5).forEach((n) => {
       zone.append(V.el("li", null,
         V.el("a", { href: "mises-a-jour.html#" + ancre(n.version), texte: n.titre }),
         V.el("span", { texte: "Version " + n.version + ", " + V.date(n.date) })));

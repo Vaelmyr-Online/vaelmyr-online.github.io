@@ -38,6 +38,31 @@ window.VAELMYR_DONNEES = {
   // et mets le vrai numéro de version.
   notes: [
     {
+      version: "prochaine",
+      aVenir: true,
+      date: "2026-12-24",
+      titre: "Les six continents",
+      image: "assets/img/avenir/flotte.webp",
+      lien: "prochaine-mise-a-jour.html",
+      resume: "Un monde coupé par la mer, une ville pour chaque faction, un bateau à piloter, des donjons à étages et un nouveau début. La date de sortie sera annoncée ici.",
+      sections: [
+        { titre: "Monde", points: [
+          "Six continents et 346 zones, chacun avec ses rangs du T1 au T12.",
+          "Six villes de faction, avec leur banque, leur marché, leurs artisans et leur donjon.",
+          "Ton propre bateau, à piloter d'un port à l'autre et à faire grandir sur huit rangs."
+        ] },
+        { titre: "Nouveaux joueurs", points: [
+          "Une ouverture en pleine tempête, puis un réveil sur la plage.",
+          "Une île d'entraînement avec six leçons adaptées à ta classe."
+        ] },
+        { titre: "Combats et équipement", points: [
+          "Les six donjons refaits avec des escaliers, des terrasses et des ponts.",
+          "Quatre niveaux d'enchantement pour les armes et les armures.",
+          "Un équipement qui s'use et qu'Edda répare. Rien n'est jamais détruit."
+        ] }
+      ]
+    },
+    {
       "version": "0.7.0",
       "date": "2026-12-23",
       "titre": "Les six factions",

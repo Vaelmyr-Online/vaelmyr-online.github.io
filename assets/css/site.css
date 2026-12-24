@@ -530,3 +530,25 @@ body[data-page="compte"] h1 { font-size: clamp(1.7rem, 3vw, 2.2rem); }
 .classement .moi td { background: var(--panel-2); border-color: rgba(240, 180, 76, .45); }
 .equipement .choix-objet, #d-sac .choix-objet, #b-objets .choix-objet { width: 100%; }
 #p-or .resume strong { font-variant-numeric: tabular-nums; }
+
+/* Factions, passe et page de la prochaine mise à jour */
+.factions, .flotte { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.6rem 1.2rem; }
+.factions { grid-template-columns: repeat(6, minmax(0, 1fr)); text-align: center; }
+.factions img { width: 120px; height: auto; margin: 0 auto 0.7rem; display: block; }
+.factions h3, .flotte h3 { margin: 0 0 0.2rem; }
+.factions p, .flotte p { color: var(--muted); margin: 0; }
+.factions small { color: var(--teal-2); }
+.krampus img { width: min(100%, 300px); height: auto; margin: 0 auto; display: block; }
+.carte-monde img { width: 100%; height: auto; display: block; border-radius: var(--radius); }
+.villes { row-gap: 2.2rem; }
+.villes .maitre { color: var(--teal-2); font-size: 0.93rem; margin: 0 0 0.4rem; }
+.flotte { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 2rem; }
+.flotte img { width: 100%; height: auto; border-radius: 10px; margin-bottom: 0.7rem; display: block; }
+.duo + .bloc-large { margin-top: 3.5rem; }
+@media (max-width: 860px) {
+  .factions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .flotte { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .factions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

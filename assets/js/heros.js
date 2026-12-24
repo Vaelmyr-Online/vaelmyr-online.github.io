@@ -3,7 +3,7 @@
   "use strict";
   const V = window.V;
   const ARMES = window.VAELMYR_ARMES || {};
-  const TOUCHES = ["Touche Q", "Touche W", "Touche E", "Ultime, clic droit"];
+  const TOUCHES = ["Touche A", "Touche Z", "Touche E", "Ultime, clic droit"];
 
   function ligne(role, c) {
     return V.el("div", null, V.el("dt", null, V.el("span", { texte: role }), c[0]), V.el("dd", { texte: c[1] }));
