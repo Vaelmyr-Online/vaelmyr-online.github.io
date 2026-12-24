@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://tmdqatevntvcuxzfsney.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#10131f">
+<title>Administration</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css?v=202612241750">
+<link rel="stylesheet" href="assets/css/admin.css?v=1">
+<script src="assets/js/supabase.min.js" defer></script>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/commun.js?v=202612241750" defer></script>
+<script src="assets/js/admin-listes.js?v=1" defer></script>
+<script src="assets/js/admin.js?v=1" defer></script>
+</head>
+<body data-page="admin">
+<!-- Cette page est publique et ne protège rien : la base vérifie le rôle, le mot de passe et le code à chaque appel (migration 012). -->
+<header class="adm-tete" id="tete" hidden>
+  <strong>Administration</strong>
+  <nav class="onglets" role="tablist" aria-label="Rubriques" id="rubriques"></nav>
+  <button class="btn btn-discret btn-petit" type="button" id="quitter">Se déconnecter</button>
+</header>
+<main id="contenu" class="container adm">
+  <section id="vue-entree" class="connexion-boite" aria-live="polite">
+    <div class="carte" id="entree"><p class="meta"><span class="chargement"></span> Chargement…</p></div>
+    <div class="message bloc" id="msg-entree" role="status" hidden></div>
+  </section>
+  <section id="vue-panneau" hidden></section>
+</main>
+<noscript><p class="container">Cette page a besoin de JavaScript.</p></noscript>
+</body>
+</html>
