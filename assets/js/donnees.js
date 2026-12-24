@@ -7,9 +7,9 @@
    3. Ajoute la nouvelle note de version EN HAUT de la liste « notes ».
    ===================================================================== */
 window.VAELMYR_DONNEES = {
-  version: "0.7.0",
+  version: "0.7.1",
   canal: "Alpha",
-  date: "2026-12-23",
+  date: "2026-12-24",
 
   telechargements: {
     windows: {
@@ -37,6 +37,22 @@ window.VAELMYR_DONNEES = {
   // « aVenir: true » : nouveautés prêtes dans le jeu mais pas encore publiées. À la sortie, enlève cette ligne
   // et mets le vrai numéro de version.
   notes: [
+    {
+      "version": "0.7.1",
+      "date": "2026-12-24",
+      "titre": "La forge ne rame plus",
+      "resume": "Une petite mise à jour pour les joueurs sur PC : la forge et le sac s'ouvrent plus vite, et le jeu reste fluide quand ils sont ouverts.",
+      "sections": [
+        {
+          "titre": "Corrections",
+          "points": [
+            "La fenêtre de la forge et des autres ateliers ne fait plus ralentir le jeu.",
+            "Le sac s'ouvre plus vite et ses icônes s'affichent sans à-coup.",
+            "Tu peux toujours jouer avec des amis restés en 0.7.0, sur PC ou sur Android."
+          ]
+        }
+      ]
+    },
     {
       version: "prochaine",
       aVenir: true,
