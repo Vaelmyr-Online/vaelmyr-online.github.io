@@ -15,7 +15,7 @@
         n.aVenir ? V.el("span", { class: "pastille pastille-teal", texte: "Prochaine version" }) : null),
       n.image ? V.el("img", { class: "vue", src: n.image, alt: "", width: 1920, height: 1080 }) : null,
       V.el("p", { class: "note-resume", texte: n.resume }),
-      n.lien ? V.el("p", null, V.el("a", { class: "suite", href: n.lien, texte: "Voir la page de la prochaine mise à jour" })) : null);
+      n.lien ? V.el("p", null, V.el("a", { class: "suite", href: n.lien, texte: "Découvrir le monde" })) : null);
     (n.sections || []).forEach((s) => {
       article.append(
         V.el("h3", { texte: s.titre }),

@@ -15,7 +15,7 @@ window.VAELMYR_DONNEES = {
     windows: {
       fichier: "Vaelmyr-Online-Installation.exe",
       url: "https://github.com/Vaelmyr-Online/vaelmyr-online.github.io/releases/download/launcher-1.2.0/Vaelmyr-Online-Installation.exe",
-      taille: "1 Mo, puis environ 590 Mo pour le jeu",
+      taille: "1 Mo, puis 896 Mo pour le jeu",
       sha256: "eb2922ddb8965fe8ae41d347319933491d45ac86415b5d84b86cc6d2fbad2e04"
     },
     windowsPortable: {
@@ -24,7 +24,7 @@ window.VAELMYR_DONNEES = {
     android: {
       // APK Release signée (com.vaelos.vaelmyr), Android 7 ou plus, 64 bits (arm64)
       fichier: "Vaelmyr-Online-0.7.0-test-2.apk",
-      url: "https://github.com/Vaelmyr-Online/vaelmyr-online.github.io/releases/download/android-0.7.0/Vaelmyr-Online-0.7.0-test-2.apk",
+      url: "",
       taille: "546 Mo",
       sha256: "461239d4f6c550fb45418d5a9f3eaa1a0466fbe43ca0fd575e2777753444951f"
     },
