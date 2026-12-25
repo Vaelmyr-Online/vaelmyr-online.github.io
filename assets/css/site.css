@@ -109,6 +109,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .btn-or:hover { background: var(--gold-2); color: #1b1404; }
 .btn-contour { background: rgba(255, 255, 255, 0.03); color: var(--text); border-color: #525b7a; }
 .btn-contour:hover { color: #fff; border-color: var(--gold); background: rgba(240, 180, 76, 0.1); }
+.btn-discord, .pied a.btn-discord { background: #5865f2; color: #fff; }
+.btn-discord:hover, .pied a.btn-discord:hover { background: #4752c4; color: #fff; }
 .btn-discret { background: transparent; color: var(--muted); border-color: var(--line-2); }
 .btn-discret:hover { color: #fff; border-color: rgba(255,255,255,.25); }
 .btn-danger { background: rgba(238, 125, 114, 0.12); color: #ffb3ab; border-color: rgba(238, 125, 114, 0.5); }
@@ -443,12 +445,29 @@ dialog.boite h2 { font-size: 1.35rem; }
 @media (max-width: 1080px) {
   .grille-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 860px) {
-  .menu-bouton { display: block; }
+@media (max-width: 1290px) {
+  .entete .btn-discord span { display: none; }
+  .entete .container { gap: 0.8rem; }
+  .nav { gap: 0.1rem; white-space: nowrap; }
+  .nav a { padding: 0.5rem 0.6rem; }
+}
+@media (max-width: 1180px) {
+  .entete .btn-discord span { display: inline; }
+  .menu-bouton { display: block; margin-left: 0; order: 3; }
+  .entete .btn-discord { margin-left: auto; order: 2; }
+  .entete .container { gap: 0.7rem; }
   .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0.2rem; padding: 0.8rem 1.25rem 1.2rem; background: rgba(16,19,31,0.97); border-bottom: 1px solid var(--line); }
   .nav.ouvert { display: flex; }
   .nav a { padding: 0.8rem 0.9rem; border-radius: 10px; }
   .nav .btn { margin: 0.4rem 0 0; }
+}
+@media (max-width: 480px) {
+  .entete .btn-discord span { display: none; }
+  .entete .btn-discord { padding: 0.55rem 0.7rem; }
+  .entete .marque small { display: block; font-size: 0.6em; margin: 0; }
+  .entete .marque span { line-height: 1.15; }
+}
+@media (max-width: 860px) {
   .grille-3, .grille-2 { grid-template-columns: 1fr; }
   .hdv-barre { grid-template-columns: 1fr 1fr; }
   .hdv-barre .recherche { grid-column: 1 / -1; }
