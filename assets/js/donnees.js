@@ -7,9 +7,9 @@
    3. Ajoute la nouvelle note de version EN HAUT de la liste « notes ».
    ===================================================================== */
 window.VAELMYR_DONNEES = {
-  version: "0.7.1",
+  version: "0.8.0",
   canal: "Alpha",
-  date: "2026-12-24",
+  date: "2026-12-25",
 
   telechargements: {
     windows: {
@@ -38,6 +38,62 @@ window.VAELMYR_DONNEES = {
   // et mets le vrai numéro de version.
   notes: [
     {
+      "version": "0.8.0",
+      "date": "2026-12-25",
+      "titre": "Les six continents",
+      "resume": "Un monde coupé par la mer, une ville pour chaque faction, ton propre bateau à piloter, des donjons à étages et un nouveau début. Tout le monde doit passer à la 0.8.0 pour jouer en ligne.",
+      "image": "assets/img/avenir/flotte.webp",
+      "lien": "monde.html",
+      "sections": [
+        {
+          "titre": "Monde",
+          "points": [
+            "Six continents et 346 zones, chacun avec ses rangs du T1 au T12.",
+            "Six villes de faction, avec leur port, leur banque, leur marché, leurs artisans et leur donjon.",
+            "La tour de l'Ombre a disparu : chaque donjon s'ouvre dans la ville de sa faction.",
+            "Le grand port de Vaelmyr, avec son phare, et une nouvelle carte du monde.",
+            "Des habitants se promènent dans Vaelmyr.",
+            "La neige quitte Vaelmyr le 6 janvier et revient le 1er décembre."
+          ]
+        },
+        {
+          "titre": "Mer et bateaux",
+          "points": [
+            "Ton propre bateau, à piloter d'un port à l'autre et à faire grandir sur douze rangs.",
+            "Tu peux te promener sur le pont, ranger des objets dans les coffres et voir le bateau des autres joueurs.",
+            "Un passeur t'emmène aussi vers les îles et les villes."
+          ]
+        },
+        {
+          "titre": "Nouveaux joueurs",
+          "points": [
+            "Une ouverture en pleine tempête, racontée en sous-titres, puis un réveil sur la plage.",
+            "Les quêtes de la ville se prennent dans l'ordre que tu veux, dès le niveau 1.",
+            "Une île d'entraînement avec six leçons adaptées à ta classe.",
+            "Le didacticiel est obligatoire pour ton premier personnage."
+          ]
+        },
+        {
+          "titre": "Combats et équipement",
+          "points": [
+            "Les six donjons sont refaits avec des escaliers, des terrasses et des ponts.",
+            "Les monstres sont plus coriaces, et l'équipement donne aussi de la défense et de la mana.",
+            "Quatre niveaux d'enchantement pour les armes et les armures.",
+            "L'équipement et les gemmes s'usent, et Edda les répare contre des pièces d'argent. Rien n'est jamais détruit.",
+            "Huit nouveaux plats de poisson, du T4 au T12.",
+            "Deux nouvelles poussières, de terre et de tempête, avec leurs gemmes.",
+            "Le Rang de Pouvoir (RP) est recalculé pour tout le monde. Tes niveaux et tes objets ne changent pas."
+          ]
+        },
+        {
+          "titre": "Confort",
+          "points": [
+            "La forge, le sac et les autres fenêtres s'ouvrent plus vite."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.7.1",
       "date": "2026-12-24",
       "titre": "La forge ne rame plus",
@@ -51,31 +107,6 @@ window.VAELMYR_DONNEES = {
             "Tu peux toujours jouer avec des amis restés en 0.7.0, sur PC ou sur Android."
           ]
         }
-      ]
-    },
-    {
-      version: "prochaine",
-      aVenir: true,
-      date: "2026-12-24",
-      titre: "Les six continents",
-      image: "assets/img/avenir/flotte.webp",
-      lien: "prochaine-mise-a-jour.html",
-      resume: "Un monde coupé par la mer, une ville pour chaque faction, un bateau à piloter, des donjons à étages et un nouveau début. La date de sortie sera annoncée ici.",
-      sections: [
-        { titre: "Monde", points: [
-          "Six continents et 346 zones, chacun avec ses rangs du T1 au T12.",
-          "Six villes de faction, avec leur banque, leur marché, leurs artisans et leur donjon.",
-          "Ton propre bateau, à piloter d'un port à l'autre et à faire grandir sur huit rangs."
-        ] },
-        { titre: "Nouveaux joueurs", points: [
-          "Une ouverture en pleine tempête, puis un réveil sur la plage.",
-          "Une île d'entraînement avec six leçons adaptées à ta classe."
-        ] },
-        { titre: "Combats et équipement", points: [
-          "Les six donjons refaits avec des escaliers, des terrasses et des ponts.",
-          "Quatre niveaux d'enchantement pour les armes et les armures.",
-          "Un équipement qui s'use et qu'Edda répare. Rien n'est jamais détruit."
-        ] }
       ]
     },
     {
