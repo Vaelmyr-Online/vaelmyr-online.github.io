@@ -1,0 +1,81 @@
+/* Boutique : pièces d'or, diamants et skins. L'habit de Noël tient à la classe « noel » posée par saison.js. */
+.hors-noel { display: inline; } .si-noel { display: none; }
+.noel .hors-noel { display: none; } .noel .si-noel { display: inline; }
+
+/* Guirlande sous l'en-tête */
+.noel .entete::before, .noel .entete::after, .noel .entete .container::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 4px); height: 44px; pointer-events: none; background: url("../img/noel/guirlande.svg") 0 0 / 240px 44px repeat-x; }
+.noel .entete::after { background-image: url("../img/noel/lueur-1.svg"); animation: lueur 2.6s ease-in-out infinite alternate; }
+.noel .entete .container::after { background-image: url("../img/noel/lueur-2.svg"); animation: lueur 2.6s -2.6s ease-in-out infinite alternate; }
+@keyframes lueur { from { opacity: 0.1; } to { opacity: 1; } }
+
+/* Ouverture */
+.vitrine { position: relative; isolation: isolate; overflow: hidden; min-height: min(76vh, 660px); display: flex; align-items: center; padding: 5rem 0 4rem; }
+.vitrine-image { position: absolute; inset: 0; z-index: -2; }
+.vitrine-image img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.vitrine::before { content: ""; position: absolute; inset: 0 0 -1px; z-index: -1; background: linear-gradient(90deg, rgba(16,19,31,.93) 0%, rgba(16,19,31,.72) 36%, rgba(16,19,31,.05) 66%), linear-gradient(0deg, var(--bg) 0%, transparent 22%); }
+.neige { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.vitrine-texte { position: relative; z-index: 1; }
+.vitrine-texte > * { max-width: 560px; }
+.vitrine-texte > p { font-size: 1.15rem; color: #fff; }
+.vitrine-texte .ouverture { font-size: 1rem; padding: 0.8rem 1rem; border-radius: var(--radius); background: rgba(16,19,31,.72); border: 1px solid var(--gold); }
+.vitrine .sommaire a { background: rgba(16,19,31,.72); border-color: #525b7a; }
+
+/* Rayons */
+.rayon { scroll-margin-top: 68px; }
+.rayon-titre { display: flex; align-items: center; gap: 1.2rem; margin-bottom: 2.6rem; }
+.rayon-titre img { width: 92px; height: 92px; flex: none; }
+.rayon-titre h2 { margin: 0 0 0.2rem; }
+.rayon-titre p { margin: 0; color: var(--muted); font-size: 1.08rem; max-width: 640px; }
+.noel .rayon-titre h2::after { content: ""; display: inline-block; width: 1.3em; height: 0.9em; margin-left: 0.4em; vertical-align: -0.08em; background: url("../img/noel/houx.svg") center / contain no-repeat; }
+
+.paquets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+.paquet { position: relative; display: flex; flex-direction: column; text-align: center; padding: 1.8rem 1.1rem 1.2rem; border-radius: 14px; border: 1px solid var(--line); background: radial-gradient(circle at 50% 40%, rgba(240,180,76,.24), transparent 58%), var(--panel); }
+.paquet-diamant { background: radial-gradient(circle at 50% 40%, rgba(110,200,250,.26), transparent 58%), var(--panel-2); }
+.paquet img { width: min(100%, 250px); height: auto; margin: 0.6rem auto 1.1rem; }
+.paquet h3 { margin: 0 0 0.2rem; font-size: 1.18rem; }
+.paquet p { color: var(--muted); margin: 0 0 1.1rem; font-size: 0.95rem; }
+.bientot, .bientot[disabled] { width: 100%; margin-top: auto; opacity: 1; background: rgba(255,255,255,.06); color: var(--text); border-color: #525b7a; cursor: default; }
+.noel .paquet, .noel .skin, .noel .cadeau { border-color: rgba(255,255,255,.14); }
+.noel .paquet-or { background: radial-gradient(circle at 50% 40%, rgba(255,196,92,.36), transparent 58%), linear-gradient(180deg, #8c1f27, #5b141d); }
+.noel .paquet-diamant { background: radial-gradient(circle at 50% 40%, rgba(130,215,255,.34), transparent 58%), linear-gradient(180deg, #1c5a45, #113a30); }
+.noel .paquet p { color: #f1e6e2; }
+.noel .bientot { background: rgba(10,12,22,.42); border-color: rgba(255,255,255,.3); color: #fff; }
+.noel .paquet::before, .noel .skin::before, .noel .cadeau::before { content: ""; position: absolute; z-index: 1; left: -4px; right: -4px; top: -10px; height: 30px; background: url("../img/noel/neige-bord.svg") 0 0 / 200px 30px repeat-x; border-radius: 14px 14px 0 0; filter: drop-shadow(0 3px 3px rgba(5,7,16,.3)); pointer-events: none; }
+.noel .paquet:nth-child(even)::before, .noel .skin:nth-child(even)::before { background-position: -90px 0; }
+
+.skins { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.skin { position: relative; display: flex; flex-direction: column; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.skin-image { aspect-ratio: 16 / 10; overflow: hidden; border-radius: 13px 13px 0 0; }
+.skin-image > img { width: 100%; height: 100%; object-fit: cover; }
+.skin-heros { display: flex; justify-content: center; align-items: flex-end; background: radial-gradient(circle at 50% 60%, #46527c, #1d2338 72%); }
+.skin-heros > img { width: 37%; height: 94%; object-fit: contain; object-position: 50% 100%; margin: 0 -2%; }
+.skin-texte { padding: 1.1rem 1.3rem 1.4rem; }
+.skin-texte h3 { margin: 0 0 0.3rem; }
+.skin-texte p { color: var(--muted); }
+
+.questions { align-items: center; }
+.questions dl { margin: 1.4rem 0 0; }
+.questions dt { font-weight: 650; }
+.questions dd { margin: 0.1rem 0 1.2rem; color: var(--muted); }
+.cadeau { position: relative; padding: 2.4rem 1.6rem 1.8rem; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); text-align: center; }
+.cadeau .btn { margin-top: 0.4rem; }
+
+@media (max-width: 1080px) { .paquets { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.8rem; } }
+@media (max-width: 860px) {
+  .vitrine { display: block; padding: 0 0 1rem; min-height: 0; }
+  .vitrine-image { position: relative; }
+  .vitrine-image img { aspect-ratio: 16 / 10; }
+  .vitrine::before { display: none; }
+  .vitrine-image::after { content: ""; position: absolute; inset: 60% 0 -1px; background: linear-gradient(0deg, var(--bg) 4%, transparent); }
+  .neige { height: 62vw; }
+  .vitrine-texte { margin-top: 0.6rem; }
+  .skins { grid-template-columns: minmax(0, 1fr); row-gap: 1.8rem; }
+}
+@media (max-width: 560px) {
+  .paquets { gap: 1.6rem 0.8rem; }
+  .paquet { padding: 1.6rem 0.6rem 0.7rem; }
+  .paquet h3 { font-size: 1rem; }
+  .paquet p { font-size: 0.85rem; margin-bottom: 0.8rem; }
+  .bientot { white-space: normal; padding: 0.65rem 0.4rem; font-size: 0.88rem; }
+  .rayon-titre img { width: 68px; height: 68px; }
+}

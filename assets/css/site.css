@@ -445,13 +445,13 @@ dialog.boite h2 { font-size: 1.35rem; }
 @media (max-width: 1080px) {
   .grille-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 1290px) {
+@media (max-width: 1420px) {
   .entete .btn-discord span { display: none; }
   .entete .container { gap: 0.8rem; }
   .nav { gap: 0.1rem; white-space: nowrap; }
   .nav a { padding: 0.5rem 0.6rem; }
 }
-@media (max-width: 1180px) {
+@media (max-width: 1290px) {
   .entete .btn-discord span { display: inline; }
   .menu-bouton { display: block; margin-left: 0; order: 3; }
   .entete .btn-discord { margin-left: auto; order: 2; }
@@ -571,3 +571,36 @@ body[data-page="compte"] h1 { font-size: clamp(1.7rem, 3vw, 2.2rem); }
 @media (max-width: 480px) {
   .factions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Bouton de la boutique, à côté de « Mon compte » sur toutes les pages */
+.btn-boutique, .nav a.btn-boutique { background: var(--gold); color: #1b1404; font-weight: 700; }
+.btn-boutique:hover, .nav a.btn-boutique:hover { background: var(--gold-2); color: #1b1404; }
+.nav a.btn-boutique[aria-current="page"] { color: #1b1404; border-color: #fff; }
+.nav .btn-boutique + .btn { margin-left: 0.3rem; }
+.noel .btn-boutique, .noel .nav a.btn-boutique { background: #c4282d; color: #fff; border-color: #e9777a; }
+.noel .btn-boutique:hover, .noel .nav a.btn-boutique:hover { background: #a91f25; color: #fff; }
+.boutique-mobile { display: none; }
+@media (max-width: 1290px) {
+  .boutique-mobile { display: inline-flex; margin-left: auto; order: 1; }
+  .entete .boutique-mobile + .menu-bouton ~ .btn-discord { margin-left: 0; }
+}
+@media (max-width: 480px) {
+  .entete .container { gap: 0.45rem; }
+  .boutique-mobile { padding: 0.55rem 0.6rem; }
+  .entete .marque { gap: 0.4rem; }
+  .entete .marque img { width: 36px; height: 36px; }
+  .entete .marque span { font-size: 0.95rem; letter-spacing: 0.08em; }
+}
+@media (max-width: 420px) {
+  .boutique-mobile span { font-size: 0.82rem; }
+  .boutique-mobile svg { display: none; }
+}
+.nav { white-space: nowrap; }
+@media (min-width: 1421px) { .entete .container { width: min(100% - 2.5rem, 1380px); } }
+#bouton-compte { display: inline-block; max-width: 9.5rem; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+@media (max-width: 1290px) {
+  .nav { z-index: 3; }
+  .nav .btn-boutique + .btn { margin-left: 0; }
+  #bouton-compte { max-width: none; }
+}
+@media (max-width: 359px) { .entete .marque span { display: none; } }
