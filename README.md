@@ -25,6 +25,5 @@ Configure les secrets dans Supabase Edge Functions pour le même environnement S
 - `BOUTIQUE_STRIPE_VIP_7`, `BOUTIQUE_STRIPE_VIP_30` et `BOUTIQUE_STRIPE_VIP_90` contiennent les tarifs récurrents en euros, taxes incluses, aux intervalles d’une semaine, de 30 jours et de 90 jours.
 - `BOUTIQUE_VIP_OR` vaut `on` pour ouvrir les achats de VIP avec l’or du jeu.
 - `BOUTIQUE_STRIPE_VIP_LIVE` vaut `on` pour ouvrir les abonnements VIP réels après vérification du webhook et du portail de résiliation.
-- `BOUTIQUE_STRIPE_AUTOMATIC_TAX` vaut `on` si Stripe Tax a été configuré pour le compte et doit calculer les taxes au règlement.
 
 Le serveur bloque les achats en euros tant que les secrets Stripe manquent. En mode test, `boutique.html?test=1` ouvre les paiements Stripe aux administrateurs et les paiements de test ne livrent ni or ni VIP. Le VIP en or a son propre réglage et débite le solde de jeu quand il est activé. Configure la résiliation en fin de période dans Stripe et publie les conditions de vente et la procédure de remboursement avant le passage en mode réel.

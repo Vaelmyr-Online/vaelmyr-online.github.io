@@ -158,7 +158,6 @@ async function ouvrirVip(req: Request, client: Stripe, gestion: boolean) {
     mode: "subscription",
     customer: id,
     locale: "fr",
-    payment_method_types: ["card"],
     line_items: [{ price: tarif.id, quantity: 1 }],
     client_reference_id: joueur.id,
     success_url: `${boutique.href}?paiement=${mode === "test" ? "retour-vip-test&test=1" : "retour-vip"}#vip`,
@@ -166,7 +165,6 @@ async function ouvrirVip(req: Request, client: Stripe, gestion: boolean) {
     expires_at: Math.floor(Date.now() / 1000) + 35 * 60,
     subscription_data: { metadata },
     metadata,
-    automatic_tax: { enabled: Deno.env.get("BOUTIQUE_STRIPE_AUTOMATIC_TAX") === "on" },
   });
   if (!paiement.url) throw new Error("URL de l’abonnement manquante");
   return json({ url: paiement.url });
@@ -241,13 +239,11 @@ async function creerPaiement(req: Request, client: Stripe) {
   const paiement = await client.checkout.sessions.create({
     mode: "payment",
     locale: "fr",
-    payment_method_types: ["card"],
     line_items: [{ price: tarif.id, quantity: 1 }],
     client_reference_id: joueur.id,
     success_url: `${boutique.href}?paiement=${mode === "test" ? "retour-test&test=1" : "retour"}`,
     cancel_url: `${boutique.href}?paiement=annule`,
     metadata: { integration, personnage, pack: corps.pack, tarif: tarif.id, requete: crypto.randomUUID() },
-    automatic_tax: { enabled: Deno.env.get("BOUTIQUE_STRIPE_AUTOMATIC_TAX") === "on" },
   });
   if (!paiement.url) throw new Error("URL de Checkout manquante");
   return json({ url: paiement.url });
