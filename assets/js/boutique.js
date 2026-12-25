@@ -45,44 +45,84 @@
   const connexion = document.getElementById("connexion-boutique");
   const choix = document.getElementById("choix-personnage");
   const selecteur = document.getElementById("personnage-boutique");
-  const boutons = [...document.querySelectorAll("button[data-pack]")];
+  const statutVip = document.getElementById("statut-vip");
+  const boutons = [...document.querySelectorAll("button[data-pack], button[data-vip-or], button[data-vip-eur], #portail-vip")];
   const adresse = new URL("/functions/v1/boutique-paiements", window.VAELMYR_CONFIG.supabaseUrl);
   const page = new URL(location.href);
   if (page.searchParams.get("test") === "1") adresse.searchParams.set("test", "1");
 
   let disponible = false;
+  let vipOr = false;
+  let vipStripe = false;
+  let connecte = false;
   let enCours = false;
+  let achatEnOr = null;
 
   function actualiserBoutons() {
     selecteur.disabled = enCours;
-    for (const bouton of boutons) bouton.disabled = enCours || !disponible || !selecteur.value;
+    for (const bouton of boutons) {
+      if (bouton.id === "portail-vip") {
+        bouton.disabled = enCours || !connecte || !vipStripe;
+        continue;
+      }
+      const actif = bouton.dataset.pack ? disponible : bouton.dataset.vipOr ? vipOr : vipStripe;
+      bouton.disabled = enCours || !actif || !selecteur.value;
+    }
   }
 
   async function ouvrir(bouton) {
     if (bouton.disabled) return;
+    const estPortail = bouton.id === "portail-vip";
+    const site = new URL(adresse);
+    const estVipOr = Boolean(bouton.dataset.vipOr);
+    const texte = bouton.dataset.pack ? statut : statutVip;
+    const corps = { personnage: selecteur.value };
+    if (estPortail) {
+      site.pathname += "/portail";
+    } else if (estVipOr) {
+      site.pathname += "/vip-or";
+      corps.jours = bouton.dataset.vipOr;
+      const choixAchat = `${corps.personnage}:${corps.jours}`;
+      if (achatEnOr?.choix !== choixAchat) {
+        if (!window.confirm(`Confirmer pour ce personnage : ${bouton.textContent.trim()} ?`)) return;
+        achatEnOr = { choix: choixAchat, requete: crypto.randomUUID() };
+      }
+      corps.requete = achatEnOr.requete;
+    } else if (bouton.dataset.vipEur) {
+      site.pathname += "/vip";
+      corps.jours = bouton.dataset.vipEur;
+    } else {
+      corps.pack = bouton.dataset.pack;
+    }
     enCours = true;
     actualiserBoutons();
-    statut.textContent = "Ouverture du paiement Stripe…";
+    texte.textContent = estVipOr ? "Validation de l’achat…" : "Ouverture de Stripe…";
     try {
       const session = await V.session();
       if (!session) throw new Error("Reconnecte-toi pour acheter de l’or.");
-      const reponse = await fetch(adresse, {
+      const reponse = await fetch(site, {
         method: "POST",
         headers: { Authorization: `Bearer ${session.access_token}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ pack: bouton.dataset.pack, personnage: selecteur.value }),
+        body: JSON.stringify(corps),
         signal: AbortSignal.timeout(15000),
       });
       const resultat = await reponse.json();
       if (!reponse.ok) {
-        statut.textContent = resultat.erreur ?? "Le paiement est momentanément indisponible.";
+        if (estVipOr && reponse.status < 500) achatEnOr = null;
+        texte.textContent = resultat.erreur ?? "Le paiement est momentanément indisponible.";
+      } else if (estVipOr && resultat.ok === true) {
+        achatEnOr = null;
+        texte.textContent = "Achat confirmé. Les jours de VIP seront appliqués dans le jeu.";
       } else {
         const destination = new URL(resultat.url);
-        if (destination.origin !== "https://checkout.stripe.com") throw new Error("URL Stripe invalide");
+        if (!["https://checkout.stripe.com", "https://billing.stripe.com"].includes(destination.origin)) {
+          throw new Error("URL Stripe invalide");
+        }
         location.assign(destination.href);
         return;
       }
     } catch {
-      statut.textContent = "Impossible d’ouvrir le paiement. Vérifie ta connexion et réessaie.";
+      texte.textContent = "Impossible de poursuivre. Vérifie ta connexion et réessaie.";
     }
     enCours = false;
     actualiserBoutons();
@@ -102,10 +142,13 @@
     const messages = {
       retour: "De retour de Stripe. L’or sera crédité après confirmation du paiement.",
       "retour-test": "De retour d’un essai Stripe. Cet essai ne crédite pas d’or en jeu.",
+      "retour-vip": "De retour de Stripe. Ton VIP sera appliqué dans le jeu après confirmation du paiement.",
+      "retour-vip-test": "De retour d’un essai Stripe. Cet essai n’active pas de VIP en jeu.",
       annule: "Le paiement a été annulé.",
     };
     const message = Object.hasOwn(messages, retour) ? messages[retour] : "";
-    if (message) statut.textContent = message;
+    const texteRetour = retour?.startsWith("retour-vip") ? statutVip : statut;
+    if (message) texteRetour.textContent = message;
     try {
       const session = await V.session();
       const reponse = await fetch(adresse, {
@@ -115,26 +158,31 @@
         signal: AbortSignal.timeout(10000),
       });
       if (!reponse.ok) return;
-      const { mode } = await reponse.json();
-      if (mode !== "live" && mode !== "test") return;
+      const config = await reponse.json();
+      const mode = config.mode;
+      disponible = mode === "live" || mode === "test";
+      vipOr = config.vipOr === true;
+      vipStripe = config.vip === true;
+      if (!disponible && !vipOr) return;
       if (!session) {
         if (!message) statut.textContent = "";
         connexion.hidden = false;
         return;
       }
+      connecte = true;
       const resultats = await V.db().from("characters").select("id,name")
-        .eq("account_id", session.user.id).order("slot");
+        .eq("account_id", session.user.id).eq("verified", true).order("slot");
       if (resultats.error) throw resultats.error;
       if (!resultats.data.length) {
-        statut.textContent = "Crée un personnage dans le jeu pour recevoir tes pièces d’or.";
+        statut.textContent = "Connecte-toi au jeu avec un personnage avant d’acheter.";
+        actualiserBoutons();
         return;
       }
       selecteur.add(new Option("Sélectionne un personnage", ""));
       for (const personnage of resultats.data) selecteur.add(new Option(personnage.name, personnage.id));
       if (resultats.data.length === 1) selecteur.selectedIndex = 1;
       choix.hidden = false;
-      if (!message) statut.textContent = mode === "test" ? "Mode test Stripe. Aucun paiement réel." : "";
-      disponible = true;
+      if (!message && disponible) statut.textContent = mode === "test" ? "Mode test Stripe. Aucun paiement réel." : "";
       actualiserBoutons();
     } catch {
       if (!message) statut.textContent = "Les achats sont momentanément indisponibles.";

@@ -14,14 +14,17 @@ Les polices Cinzel et Inter sont sous licence SIL Open Font License 1.1.
 
 ## Paiements de la boutique
 
-La fonction Supabase `boutique-paiements` ouvre Stripe Checkout pour le personnage sélectionné. Elle vérifie la session Supabase elle-même et vérifie la signature de Stripe avant de traiter les événements reçus sur `/functions/v1/boutique-paiements/webhook`. Abonne ce webhook à `checkout.session.completed` et à `checkout.session.async_payment_succeeded`.
+La fonction Supabase `boutique-paiements` ouvre Stripe Checkout pour le personnage sélectionné. Elle vérifie la session Supabase et la signature des événements reçus sur `/functions/v1/boutique-paiements/webhook`. Abonne le webhook à `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `invoice.paid`, `customer.subscription.created`, `customer.subscription.updated` et `customer.subscription.deleted`.
 
 Configure les secrets dans Supabase Edge Functions pour le même environnement Stripe.
 
 - `BOUTIQUE_STRIPE_MODE` vaut `test` ou `live`.
-- `BOUTIQUE_STRIPE_KEY` contient la clé serveur Stripe. Avec une clé restreinte, il faut la lecture des tarifs ainsi que la lecture et l’écriture des sessions Checkout.
+- `BOUTIQUE_STRIPE_KEY` contient la clé serveur Stripe. Avec une clé restreinte, il faut la lecture des tarifs, des factures et des abonnements, la lecture et l’écriture des clients et des sessions Checkout, ainsi que l’écriture des sessions du portail client.
 - `BOUTIQUE_STRIPE_WEBHOOK_SECRET` contient le secret de signature du webhook.
 - `BOUTIQUE_STRIPE_PRICE_600`, `BOUTIQUE_STRIPE_PRICE_1275`, `BOUTIQUE_STRIPE_PRICE_2625`, `BOUTIQUE_STRIPE_PRICE_6900` et `BOUTIQUE_STRIPE_PRICE_14250` contiennent les identifiants des tarifs ponctuels en euros, taxes incluses.
+- `BOUTIQUE_STRIPE_VIP_7`, `BOUTIQUE_STRIPE_VIP_30` et `BOUTIQUE_STRIPE_VIP_90` contiennent les tarifs récurrents en euros, taxes incluses, aux intervalles d’une semaine, de 30 jours et de 90 jours.
+- `BOUTIQUE_VIP_OR` vaut `on` pour ouvrir les achats de VIP avec l’or du jeu.
+- `BOUTIQUE_STRIPE_VIP_LIVE` vaut `on` pour ouvrir les abonnements VIP réels après vérification du webhook et du portail de résiliation.
 - `BOUTIQUE_STRIPE_AUTOMATIC_TAX` vaut `on` si Stripe Tax a été configuré pour le compte et doit calculer les taxes au règlement.
 
-Tant que le mode et les secrets requis sont absents, la boutique reste fermée. En mode test, `boutique.html?test=1` est réservée aux comptes administrateurs et ne modifie aucun solde d’or. Publie les conditions de vente et la procédure de remboursement avant de passer en mode réel.
+Le serveur bloque les achats en euros tant que les secrets Stripe manquent. En mode test, `boutique.html?test=1` ouvre les paiements Stripe aux administrateurs et les paiements de test ne livrent ni or ni VIP. Le VIP en or a son propre réglage et débite le solde de jeu quand il est activé. Configure la résiliation en fin de période dans Stripe et publie les conditions de vente et la procédure de remboursement avant le passage en mode réel.

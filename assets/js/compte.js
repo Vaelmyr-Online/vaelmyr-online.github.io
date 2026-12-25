@@ -560,7 +560,12 @@
         await V.rpc("supprimer_mon_compte", { p_confirmation: confirmation });
         messageApresDeconnexion = "Ton compte et toutes ses données ont été supprimés.";
         await db.auth.signOut({ scope: "local" }).catch(() => null);
-      } catch (err) { V.message(msgParametres, V.messageErreur(err), "erreur"); }
+      } catch (err) {
+        const message = err.message === "abonnement_vip_a_resilier"
+          ? "Résilie ton abonnement dans la boutique et ferme tout paiement en cours avant de supprimer ton compte."
+          : V.messageErreur(err);
+        V.message(msgParametres, message, "erreur");
+      }
     });
   });
 })();

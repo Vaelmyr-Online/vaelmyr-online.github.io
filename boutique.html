@@ -108,12 +108,26 @@
 
 <section class="section section-alt rayon" id="vip">
   <div class="container">
-    <div class="rayon-titre"><div><h2>VIP</h2><p>Payé avec l’or du jeu</p></div></div>
+    <div class="rayon-titre"><div><h2>VIP</h2><p>Achat en or du jeu ou abonnement renouvelable en euros. Résiliation possible depuis le portail Stripe, avec accès jusqu’à la fin de la période payée.</p></div></div>
+    <p id="statut-vip" role="status"></p>
     <div class="paquets paquets-vip">
-      <article class="paquet"><h3>7 jours</h3><p>600 or</p></article>
-      <article class="paquet"><h3>30 jours</h3><p>2 625 or</p></article>
-      <article class="paquet"><h3>90 jours</h3><p>6 900 or</p></article>
+      <article class="paquet">
+        <h3>7 jours</h3>
+        <button class="btn achat-or" type="button" data-vip-or="7" disabled>Acheter pour 600 or</button>
+        <button class="btn btn-contour" type="button" data-vip-eur="7" disabled>4,99 € tous les 7 jours</button>
+      </article>
+      <article class="paquet">
+        <h3>30 jours</h3>
+        <button class="btn achat-or" type="button" data-vip-or="30" disabled>Acheter pour 2 625 or</button>
+        <button class="btn btn-contour" type="button" data-vip-eur="30" disabled>19,99 € tous les 30 jours</button>
+      </article>
+      <article class="paquet">
+        <h3>90 jours</h3>
+        <button class="btn achat-or" type="button" data-vip-or="90" disabled>Acheter pour 6 900 or</button>
+        <button class="btn btn-contour" type="button" data-vip-eur="90" disabled>49,99 € tous les 90 jours</button>
+      </article>
     </div>
+    <p><button class="btn btn-contour" id="portail-vip" type="button" disabled>Gérer ou résilier mon abonnement</button></p>
   </div>
 </section>
 

@@ -62,13 +62,14 @@
 
 .paquets-or { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .paquets-vip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.paquets-vip .btn { margin-top: .65rem; }
 .achat-or { width: 100%; margin-top: auto; color: #fff; background: #991f29; border-color: #e29554; }
 .achat-or:hover:not(:disabled) { background: #b02a36; color: #fff; }
 .achat-or:disabled { cursor: not-allowed; }
 .choix-personnage { margin-bottom: 1.4rem; }
 .choix-personnage label { display: block; margin-bottom: .35rem; }
 .choix-personnage select { max-width: 100%; padding: .55rem; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: .4rem; }
-#statut-boutique:empty { display: none; }
+#statut-boutique:empty, #statut-vip:empty { display: none; }
 #skins .skin { min-height: 8rem; display: grid; place-items: center; }
 #skins .skin p { margin: 0; font-size: 1.2rem; }
 .boutique-pied nav { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
