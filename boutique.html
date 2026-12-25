@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://tmdqatevntvcuxzfsney.supabase.co wss://tmdqatevntvcuxzfsney.supabase.co; manifest-src 'self'; worker-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Boutique : pièces d&#x27;or, diamants et skins | Vaelmyr Online</title>
-<meta name="description" content="La boutique de Vaelmyr Online ouvre bientôt : pièces d&#x27;or, diamants et skins pour ton héros, ton cheval et ton bateau.">
+<title>Boutique | Vaelmyr Online</title>
+<meta name="description" content="Packs d’or, jours de VIP et skins de Vaelmyr Online.">
 <meta name="theme-color" content="#10131f">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Vaelmyr Online">
-<meta property="og:title" content="Boutique : pièces d&#x27;or, diamants et skins | Vaelmyr Online">
-<meta property="og:description" content="La boutique de Vaelmyr Online ouvre bientôt : pièces d&#x27;or, diamants et skins pour ton héros, ton cheval et ton bateau.">
+<meta property="og:title" content="Boutique | Vaelmyr Online">
+<meta property="og:description" content="Packs d’or, jours de VIP et skins de Vaelmyr Online.">
 <meta property="og:image" content="https://vaelmyr-online.github.io/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -23,9 +23,11 @@
 <link rel="stylesheet" href="assets/css/site.css?v=202612252107">
 <script src="assets/js/saison.js?v=202612252107"></script>
 <script src="assets/js/donnees.js?v=202612252107" defer></script>
+<script src="assets/js/supabase.min.js" defer></script>
+<script src="assets/js/config.js?v=202612252107" defer></script>
 <script src="assets/js/commun.js?v=202612252107" defer></script>
-<link rel="stylesheet" href="assets/css/boutique.css?v=202612252107">
-<script src="assets/js/boutique.js?v=202612252107" defer></script>
+<link rel="stylesheet" href="assets/css/boutique.css?v=v2">
+<script src="assets/js/boutique.js?v=v2" defer></script>
 </head>
 <body data-page="boutique">
 <a class="lien-evitement" href="#contenu">Aller au contenu</a>
@@ -53,9 +55,7 @@
   <canvas id="neige" class="neige" aria-hidden="true"></canvas>
   <div class="container vitrine-texte">
     <h1><span class="si-noel">La boutique de Noël</span><span class="hors-noel">La boutique</span></h1>
-    <p>Des pièces d'or pour ton aventure, des diamants pour ton style.</p>
-    <p class="ouverture"><strong>Ouverture bientôt.</strong> Rien n'est encore en vente : aucun achat n'est possible pour l'instant.</p>
-    <nav class="sommaire" aria-label="Rayons de la boutique"><a href="#or">Pièces d'or</a><a href="#diamants">Diamants</a><a href="#skins">Skins</a></nav>
+    <nav class="sommaire" aria-label="Rayons de la boutique"><a href="#or">Packs d’or</a><a href="#vip">VIP</a><a href="#skins">Skins</a></nav>
   </div>
 </section>
 
@@ -63,105 +63,64 @@
   <div class="container">
     <div class="rayon-titre">
       <img src="assets/img/boutique/or-icone.webp" alt="" width="160" height="160">
-      <div><h2>Pièces d'or</h2><p>Pour tes jours de VIP, ou à échanger contre des pièces d'argent avec les autres joueurs.</p></div>
+      <div><h2>Packs d’or</h2></div>
     </div>
-    <div class="paquets">
+    <p id="statut-boutique" role="status">Les achats sont momentanément indisponibles.</p>
+    <p id="connexion-boutique" hidden><a href="compte.html">Connecte-toi</a> pour choisir le personnage qui recevra l’or.</p>
+    <div class="choix-personnage" id="choix-personnage" hidden>
+      <label for="personnage-boutique">Personnage à créditer</label>
+      <select id="personnage-boutique"></select>
+    </div>
+    <div class="paquets paquets-or">
       <article class="paquet paquet-or">
         <img src="assets/img/boutique/or-1.webp" alt="" width="480" height="330" loading="lazy">
-        <h3>Poignée de pièces</h3>
-        <p>Pour un premier essai</p>
-        <button class="btn bientot" type="button" disabled>Bientôt disponible</button>
+        <h3>600 or</h3>
+        <p>4,99 €</p>
+        <button class="btn achat-or" type="button" data-pack="600" aria-label="Acheter 600 or pour 4,99 €" disabled>Acheter</button>
       </article>
       <article class="paquet paquet-or">
         <img src="assets/img/boutique/or-2.webp" alt="" width="480" height="330" loading="lazy">
-        <h3>Bourse pleine</h3>
-        <p>Pour tenir la semaine</p>
-        <button class="btn bientot" type="button" disabled>Bientôt disponible</button>
+        <h3>1 275 or</h3>
+        <p>9,99 €</p>
+        <button class="btn achat-or" type="button" data-pack="1275" aria-label="Acheter 1 275 or pour 9,99 €" disabled>Acheter</button>
       </article>
       <article class="paquet paquet-or">
         <img src="assets/img/boutique/or-3.webp" alt="" width="480" height="330" loading="lazy">
-        <h3>Coffre du marchand</h3>
-        <p>Pour voir plus grand</p>
-        <button class="btn bientot" type="button" disabled>Bientôt disponible</button>
+        <h3>2 625 or</h3>
+        <p>19,99 €</p>
+        <button class="btn achat-or" type="button" data-pack="2625" aria-label="Acheter 2 625 or pour 19,99 €" disabled>Acheter</button>
       </article>
       <article class="paquet paquet-or">
         <img src="assets/img/boutique/or-4.webp" alt="" width="480" height="330" loading="lazy">
-        <h3>Trésor de Vaelmyr</h3>
-        <p>Le plus gros du royaume</p>
-        <button class="btn bientot" type="button" disabled>Bientôt disponible</button>
+        <h3>6 900 or</h3>
+        <p>49,99 €</p>
+        <button class="btn achat-or" type="button" data-pack="6900" aria-label="Acheter 6 900 or pour 49,99 €" disabled>Acheter</button>
+      </article>
+      <article class="paquet paquet-or">
+        <img src="assets/img/boutique/or-4.webp" alt="" width="480" height="330" loading="lazy">
+        <h3>14 250 or</h3>
+        <p>99,99 €</p>
+        <button class="btn achat-or" type="button" data-pack="14250" aria-label="Acheter 14 250 or pour 99,99 €" disabled>Acheter</button>
       </article>
     </div>
   </div>
 </section>
 
-<section class="section section-alt rayon" id="diamants">
+<section class="section section-alt rayon" id="vip">
   <div class="container">
-    <div class="rayon-titre">
-      <img src="assets/img/boutique/diamant-icone.webp" alt="" width="160" height="160">
-      <div><h2>Diamants</h2><p>La monnaie des skins. Avec eux, tu changes l'allure de ton héros, de ton cheval et de ton bateau.</p></div>
-    </div>
-    <div class="paquets">
-      <article class="paquet paquet-diamant">
-        <img src="assets/img/boutique/diamant-1.webp" alt="" width="480" height="330" loading="lazy">
-        <h3>Éclats de glace</h3>
-        <p>Quelques diamants</p>
-        <button class="btn bientot" type="button" disabled>Bientôt disponible</button>
-      </article>
-      <article class="paquet paquet-diamant">
-        <img src="assets/img/boutique/diamant-2.webp" alt="" width="480" height="330" loading="lazy">
-        <h3>Cœur de givre</h3>
-        <p>De quoi choisir un skin</p>
-        <button class="btn bientot" type="button" disabled>Bientôt disponible</button>
-      </article>
-      <article class="paquet paquet-diamant">
-        <img src="assets/img/boutique/diamant-3.webp" alt="" width="480" height="330" loading="lazy">
-        <h3>Cascade de diamants</h3>
-        <p>Pour changer de style</p>
-        <button class="btn bientot" type="button" disabled>Bientôt disponible</button>
-      </article>
-      <article class="paquet paquet-diamant">
-        <img src="assets/img/boutique/diamant-4.webp" alt="" width="480" height="330" loading="lazy">
-        <h3>Trésor de l'hiver</h3>
-        <p>Pour les collectionneurs</p>
-        <button class="btn bientot" type="button" disabled>Bientôt disponible</button>
-      </article>
+    <div class="rayon-titre"><div><h2>VIP</h2><p>Payé avec l’or du jeu</p></div></div>
+    <div class="paquets paquets-vip">
+      <article class="paquet"><h3>7 jours</h3><p>600 or</p></article>
+      <article class="paquet"><h3>30 jours</h3><p>2 625 or</p></article>
+      <article class="paquet"><h3>90 jours</h3><p>6 900 or</p></article>
     </div>
   </div>
 </section>
 
 <section class="section rayon" id="skins">
   <div class="container">
-    <div class="rayon-titre">
-      <div><h2>Skins</h2><p>Ils s'achètent avec des diamants. Rien que de l'apparence, aucun bonus de force.</p></div>
-    </div>
-    <div class="skins">
-      <article class="skin">
-        <div class="skin-image skin-heros"><img src="assets/img/heros/assassin.webp" alt="" width="600" height="800" loading="lazy"><img src="assets/img/heros/gardien.webp" alt="" width="600" height="800" loading="lazy"><img src="assets/img/heros/mage.webp" alt="" width="600" height="800" loading="lazy"></div>
-        <div class="skin-texte"><h3>Tenues de héros</h3><p>Une nouvelle allure pour les six héros. Ton arme reste visible.</p><span class="pastille pastille-teal">En préparation</span></div>
-      </article>
-      <article class="skin">
-        <div class="skin-image"><img src="assets/img/boutique/cheval.webp" alt="" width="640" height="400" loading="lazy"></div>
-        <div class="skin-texte"><h3>Robes de cheval</h3><p>Pour qu'on te reconnaisse de loin sur les routes.</p><span class="pastille pastille-teal">En préparation</span></div>
-      </article>
-      <article class="skin">
-        <div class="skin-image"><img src="assets/img/avenir/bateau-8.webp" alt="" width="640" height="360" loading="lazy"></div>
-        <div class="skin-texte"><h3>Habits de navire</h3><p>Coque, voiles et dorures, du petit bateau au grand vaisseau.</p><span class="pastille pastille-teal">En préparation</span></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section section-alt">
-  <div class="container duo questions">
-    <div>
-      <h2>Avant l'ouverture</h2>
-      <dl>
-        <dt>Quand la boutique ouvre-t-elle ?</dt><dd>La date n'est pas encore fixée. Elle sera annoncée ici et sur le Discord.</dd>
-        <dt>Combien ça coûtera ?</dt><dd>Les prix ne sont pas encore fixés. Ils seront affichés en euros avant tout achat.</dd>
-        <dt>Je suis mineur, pourrai-je acheter ?</dt><dd>Seulement avec l'accord d'un parent.</dd>
-      </dl>
-    </div>
-    <div class="cadeau"><h3>Sois prévenu de l'ouverture</h3><p>L'annonce partira d'abord sur le Discord.</p><a class="btn btn-discord btn-grand" href="https://discord.gg/dSMFwR76EN" target="_blank" rel="noopener noreferrer">Rejoindre le Discord</a></div>
+    <div class="rayon-titre"><div><h2>Skins</h2><p>Payés directement en euros</p></div></div>
+    <div class="skin"><p>Bientôt disponible</p></div>
   </div>
 </section>
 </main>
@@ -192,6 +151,14 @@
         <li><a href="mentions-legales.html#confidentialite">Confidentialité</a></li>
         <li><a href="mentions-legales.html#cluf">Licence du jeu</a></li>
       </ul>
+    </div>
+    <div class="bas boutique-pied">
+      <span>Paiement sécurisé par Stripe</span>
+      <nav aria-label="Informations d’achat">
+        <a href="mentions-legales.html#cluf">Conditions de vente</a>
+        <a href="mailto:vaelmyr.online@gmail.com?subject=Demande%20de%20remboursement">Remboursement</a>
+        <a href="mentions-legales.html#editeur">Contact</a>
+      </nav>
     </div>
     <div class="bas">
       <span>© <span data-annee>2026</span> VAELOS. Tous droits réservés.</span>

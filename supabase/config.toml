@@ -1,0 +1,4 @@
+project_id = "vaelmyr-online"
+
+[functions.boutique-paiements]
+verify_jwt = false

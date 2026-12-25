@@ -1,4 +1,4 @@
-/* Boutique : pièces d'or, diamants et skins. L'habit de Noël tient à la classe « noel » posée par saison.js. */
+/* Boutique : packs d’or, VIP et skins. */
 .hors-noel { display: inline; } .si-noel { display: none; }
 .noel .hors-noel { display: none; } .noel .si-noel { display: inline; }
 
@@ -60,7 +60,19 @@
 .cadeau { position: relative; padding: 2.4rem 1.6rem 1.8rem; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); text-align: center; }
 .cadeau .btn { margin-top: 0.4rem; }
 
-@media (max-width: 1080px) { .paquets { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.8rem; } }
+.paquets-or { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.paquets-vip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.achat-or { width: 100%; margin-top: auto; color: #fff; background: #991f29; border-color: #e29554; }
+.achat-or:hover:not(:disabled) { background: #b02a36; color: #fff; }
+.achat-or:disabled { cursor: not-allowed; }
+.choix-personnage { margin-bottom: 1.4rem; }
+.choix-personnage label { display: block; margin-bottom: .35rem; }
+.choix-personnage select { max-width: 100%; padding: .55rem; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: .4rem; }
+#statut-boutique:empty { display: none; }
+#skins .skin { min-height: 8rem; display: grid; place-items: center; }
+#skins .skin p { margin: 0; font-size: 1.2rem; }
+.boutique-pied nav { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
+@media (max-width: 1080px) { .paquets-or { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 1.8rem; } }
 @media (max-width: 860px) {
   .vitrine { display: block; padding: 0 0 1rem; min-height: 0; }
   .vitrine-image { position: relative; }
@@ -73,6 +85,7 @@
 }
 @media (max-width: 560px) {
   .paquets { gap: 1.6rem 0.8rem; }
+  .paquets-or { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .paquet { padding: 1.6rem 0.6rem 0.7rem; }
   .paquet h3 { font-size: 1rem; }
   .paquet p { font-size: 0.85rem; margin-bottom: 0.8rem; }
