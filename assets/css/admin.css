@@ -27,16 +27,16 @@
 .adm-table td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .adm-outils { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
 .adm-outils input, .adm-outils select { width: auto; min-width: 0; flex: 0 1 260px; }
-.adm-lien { background: none; border: 0; padding: 0; color: var(--gold-2); font: inherit; text-decoration: underline; cursor: pointer; text-align: left; }
+.adm-lien { background: none; border: 0; padding: 0; color: var(--gold-2); font: inherit; text-decoration: underline; cursor: var(--curseur-lien, pointer); text-align: left; }
 .adm-perso { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
 .adm-perso h3 { margin: 0 0 6px; }
 .adm-objets { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 8px; margin: 8px 0; }
 .adm-resultats { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; max-height: 230px; overflow-y: auto; }
-.adm-resultats button { display: flex; align-items: center; gap: 8px; padding: 4px 8px; text-align: left; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius-s); font: inherit; font-size: .86rem; cursor: pointer; }
+.adm-resultats button { display: flex; align-items: center; gap: 8px; padding: 4px 8px; text-align: left; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius-s); font: inherit; font-size: .86rem; cursor: var(--curseur-lien, pointer); }
 .adm-resultats button[aria-pressed="true"] { border-color: var(--gold); background: var(--panel-3); }
 .adm-resultats .objet { width: 38px; flex: none; }
 .adm details { margin: 10px 0; }
-.adm summary { cursor: pointer; color: var(--muted); }
+.adm summary { cursor: var(--curseur-lien, pointer); color: var(--muted); }
 dialog.adm-boite { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
 dialog.adm-boite::backdrop { background: rgba(5, 7, 16, .7); }
 dialog.adm-boite h2 { margin-top: 0; }

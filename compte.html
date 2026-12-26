@@ -20,13 +20,13 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=202612252107">
-<script src="assets/js/saison.js?v=202612252107"></script>
+<link rel="stylesheet" href="assets/css/site.css?v=202612260038">
+<script src="assets/js/saison.js?v=202612260038"></script>
 <script src="assets/js/supabase.min.js" defer></script>
 <script src="assets/js/config.js" defer></script>
-<script src="assets/js/donnees.js?v=202612252107" defer></script>
-<script src="assets/js/commun.js?v=202612252107" defer></script>
-<script src="assets/js/compte.js?v=202612252107" defer></script>
+<script src="assets/js/donnees.js?v=202612260038" defer></script>
+<script src="assets/js/commun.js?v=202612260038" defer></script>
+<script src="assets/js/compte.js?v=202612260038" defer></script>
 </head>
 <body data-page="compte">
 <a class="lien-evitement" href="#contenu">Aller au contenu</a>
@@ -39,7 +39,6 @@
       <a href="heros.html" data-page="heros">Héros</a>
       <a href="monde.html" data-page="monde">Monde</a>
       <a href="mises-a-jour.html" data-page="mises-a-jour">Mises à jour</a>
-      <a href="hotel-des-ventes.html" data-page="hdv">Hôtel des ventes</a>
       <a href="classement.html" data-page="classement">Classement</a>
       <a href="telecharger.html" data-page="telecharger">Télécharger</a>
       <a class="btn btn-boutique btn-petit" href="boutique.html" data-page="boutique"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C10 7 7 6.500 7 4.500S10.500 2 12 7zM12 7c2 0 5-.5 5-2.500S13.500 2 12 7z"/></svg>Boutique</a>
@@ -58,7 +57,7 @@
   <div class="connexion-boite">
     <div class="section-titre">
       <h1>Mon compte Vaelmyr Online</h1>
-      <p>Suis tes personnages, ton inventaire et tes ventes depuis le site.</p>
+      <p>Suis tes personnages, tes champs et tes coffres depuis le site.</p>
     </div>
     <div class="carte">
       <div class="onglets" role="tablist" aria-label="Connexion ou inscription">
@@ -93,10 +92,11 @@
 
       <form class="formulaire" id="form-oubli" hidden novalidate>
         <h2>Mot de passe oublié</h2>
-        <p class="meta">Indique ton adresse e-mail : tu recevras un lien pour choisir un nouveau mot de passe.</p>
+        <p class="meta">Indique l'adresse e-mail de ton compte : tu recevras un lien pour choisir un nouveau mot de passe.</p>
         <div class="champ"><label for="ou-email">Adresse e-mail</label><input id="ou-email" type="email" autocomplete="email" required maxlength="254"></div>
         <button class="btn btn-or" type="submit">Recevoir le lien</button>
         <p class="meta"><a href="#" id="lien-retour">Retour à la connexion</a></p>
+        <div class="message" id="msg-oubli" role="status" tabindex="-1" hidden></div>
       </form>
 
       <form class="formulaire" id="form-nouveau-mdp" hidden novalidate>
@@ -114,22 +114,31 @@
 <section class="container section" id="vue-membre" hidden>
   <div class="compte-entete">
     <div>
-      <h1>Bonjour, <span id="m-pseudo"></span></h1>
+      <h1>Bonjour, <span id="m-pseudo" data-francais></span></h1>
       <p class="meta" id="m-depuis"></p>
     </div>
     <div class="actions">
-      <a class="btn btn-contour" href="hotel-des-ventes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4c3.3 0 6 1.3 6 3s-2.7 3-6 3-6-1.3-6-3 2.7-3 6-3zM3 7v4c0 1.7 2.7 3 6 3s6-1.3 6-3V7M9 14v3c0 1.7 2.7 3 6 3s6-1.3 6-3v-4c0-1.7-2.7-3-6-3"/></svg>Hôtel des ventes</a>
       <button class="btn btn-discret" type="button" id="b-deconnexion">Se déconnecter</button>
     </div>
   </div>
 
   <div class="onglets" role="tablist" aria-label="Sections du compte">
-    <button type="button" role="tab" aria-selected="true" aria-controls="p-personnages" id="o-personnages">Personnages</button>
-    <button type="button" role="tab" aria-selected="false" aria-controls="p-banque" id="o-banque">Coffre de banque</button>
+    <button type="button" role="tab" aria-selected="true" aria-controls="p-profil" id="o-profil">Profil</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="p-personnages" id="o-personnages">Personnages</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="p-banque" id="o-banque">Mes coffres</button>
     <button type="button" role="tab" aria-selected="false" aria-controls="p-parametres" id="o-parametres">Paramètres</button>
   </div>
 
-  <div id="p-personnages" role="tabpanel" aria-labelledby="o-personnages">
+  <div id="p-profil" role="tabpanel" aria-labelledby="o-profil">
+    <dl class="chiffres" id="r-chiffres"></dl>
+    <p class="meta" id="r-date"></p>
+    <div class="bloc">
+      <div class="bloc-titre"><h2>Mes champs</h2><span class="meta" id="r-champs-total"></span></div>
+      <div class="champs" id="r-champs"></div>
+    </div>
+  </div>
+
+  <div id="p-personnages" role="tabpanel" aria-labelledby="o-personnages" hidden>
     <div class="personnages" id="liste-persos"></div>
     <p class="vide-texte" id="aucun-perso" hidden>Aucun personnage pour l'instant. Lance la nouvelle version du jeu et connecte-toi avec ce compte : tes personnages, ton sac et ton coffre arrivent ici tout seuls.</p>
     <div class="bloc" id="detail-perso" hidden>
@@ -145,25 +154,25 @@
   </div>
 
   <div id="p-banque" role="tabpanel" aria-labelledby="o-banque" hidden>
-    <div class="grille grille-2">
-      <div class="carte">
-        <h2>Gains de l'hôtel des ventes</h2>
-        <p class="meta">L'argent et l'or de tes ventes attendent ici jusqu'à ce que tu les encaisses sur un personnage.</p>
-        <p><strong id="b-gains"></strong></p>
-        <div class="formulaire">
-          <div class="champ"><label for="b-perso">Encaisser sur</label><select id="b-perso"></select></div>
-          <button class="btn btn-or" type="button" id="b-encaisser">Encaisser</button>
-        </div>
-      </div>
-      <div class="carte">
-        <h2>Banque commune</h2>
-        <p class="meta" id="b-infos"></p>
-        <p class="meta" id="b-places"></p>
+    <div class="coffre-barre">
+      <div class="champ" id="k-lieu-champ"><label for="k-lieu">Coffre</label><select id="k-lieu"></select></div>
+      <div class="champ"><label for="k-tri">Trier par</label><select id="k-tri"><option value="type">Type d'objet</option><option value="rang">Rang</option><option value="nom">Nom</option><option value="quantite">Quantité</option></select></div>
+      <div class="actions" id="k-actions">
+        <button class="btn btn-contour" type="button" id="k-deplacer" aria-pressed="false">Déplacer des objets</button>
+        <button class="btn btn-or" type="button" id="k-auto">Tout ranger</button>
       </div>
     </div>
-    <div class="bloc">
-      <div class="bloc-titre"><h3>Objets en banque</h3><span class="meta" id="b-total"></span></div>
-      <div class="objets" id="b-objets"></div>
+    <p class="meta" id="b-places"></p>
+    <div class="coffre-aide" id="k-aide" hidden><p id="k-aide-texte" role="status"></p><div class="actions" id="k-cibles"></div></div>
+    <div id="k-coffres"></div>
+    <div class="carte bloc">
+      <h2>Gains de l'hôtel des ventes</h2>
+      <p class="meta">L'argent et l'or de tes ventes attendent ici jusqu'à ce que tu les encaisses sur un personnage.</p>
+      <p><strong id="b-gains"></strong></p>
+      <div class="formulaire">
+        <div class="champ"><label for="b-perso">Encaisser sur</label><select id="b-perso"></select></div>
+        <button class="btn btn-or" type="button" id="b-encaisser">Encaisser</button>
+      </div>
     </div>
   </div>
 
@@ -218,7 +227,6 @@
       <ul>
         <li><a href="compte.html">Mon compte</a></li>
         <li><a href="boutique.html">Boutique</a></li>
-        <li><a href="hotel-des-ventes.html">Hôtel des ventes</a></li>
         <li><a href="classement.html">Classement des héros</a></li>
         <li><a href="mentions-legales.html">Mentions légales</a></li>
         <li><a href="mentions-legales.html#confidentialite">Confidentialité</a></li>

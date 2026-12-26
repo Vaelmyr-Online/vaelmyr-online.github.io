@@ -47,6 +47,7 @@
   let banque = null;        // public.banks
   let catalogue = new Map();
   let persoChoisi = null;
+  let suivi = null;         // mon_profil() : heures de jeu et rangement ; null tant que la base ne le connaît pas
   let messageApresDeconnexion = "";
 
   // ================================================================== outils
@@ -218,18 +219,18 @@
     });
   });
 
+  const msgOubli = $("#msg-oubli");
   formulaires.oubli.addEventListener("submit", (e) => {
     e.preventDefault();
     const email = $("#ou-email").value.trim();
-    if (!emailValide(email)) { V.message(msgVisiteur, "Adresse e-mail invalide.", "erreur"); return; }
+    V.message(msgOubli, "");
+    if (!emailValide(email)) { V.message(msgOubli, "Adresse e-mail invalide.", "erreur"); return; }
     V.occupe(bouton(formulaires.oubli), async () => {
       const r = await db.auth.resetPasswordForEmail(email, { redirectTo: URL_COMPTE });
-      if (r.error && (r.error.status === 429 || r.error.code === "over_email_send_rate_limit")) {
-        V.message(msgVisiteur, V.messageErreur(r.error), "erreur");
-        return;
-      }
+      if (r.error) { V.message(msgOubli, V.messageErreur(r.error), "erreur"); msgOubli.focus(); return; }
       // Même réponse que l'adresse existe ou non (on ne révèle pas qui est inscrit)
-      V.message(msgVisiteur, "Si un compte existe avec cette adresse, un e-mail vient de partir. Ouvre le lien qu'il contient pour choisir un nouveau mot de passe.", "ok");
+      V.message(msgOubli, "Si un compte existe avec l'adresse « " + email + " », un mail vient de partir. Vérifie bien l'adresse tapée, et regarde aussi dans tes courriers indésirables.", "ok");
+      msgOubli.focus();
     });
   });
 
@@ -328,7 +329,8 @@
         db.from("characters").select("id,slot,name,hero,level,xp,silver,gold,power,title,skin,guild,equipment,data,vip_level,premium_until,verified,online_until,created_at,updated_at")
           .eq("account_id", uid).order("slot"),
         db.from("banks").select("chests,ah_earnings,or_gains,verified,updated_at").eq("account_id", uid).maybeSingle(),
-        V.catalogue().catch(() => new Map())
+        V.catalogue().catch(() => new Map()),
+        V.rpc("mon_profil").then((s) => { suivi = s; }).catch(() => { suivi = null; })
       ]);
       if (!utilisateur || utilisateur.id !== uid || recuperation) return;
       if (p.error) throw p.error;
@@ -341,10 +343,11 @@
       catalogue = cat;
       afficherEntete();
       afficherPersos();
+      afficherProfil();
       afficherBanque();
       montrer("membre");
       const voulu = location.hash.replace(/^#/, "");
-      if (["personnages", "banque", "parametres"].indexOf(voulu) >= 0) onglets.activer("o-" + voulu);
+      if (["profil", "personnages", "banque", "parametres"].indexOf(voulu) >= 0) onglets.activer("o-" + voulu);
     } catch (err) {
       montrer("membre");
       V.toast("Impossible de charger ton compte : " + V.messageErreur(err), "erreur", 9000);
@@ -400,7 +403,7 @@
       },
         portrait(c.hero),
         V.el("div", null,
-          V.el("h3", { texte: c.name }),
+          V.el("h3", { "data-francais": "", texte: c.name }),
           V.el("div", { class: "meta" },
             V.el("span", { texte: heros(c.hero).nom }),
             V.el("span", { texte: "Niveau " + c.level }),
@@ -468,19 +471,210 @@
     $("#d-sac-total").textContent = totalObjets(r.data || []);
   }
 
-  // ------------------------------------------------------------------ banque
+  // ------------------------------------------------------------------ profil
+  // Mêmes cultures que dans le jeu (Content.FARM_CROPS) : nom, objet récolté, quantité, minutes de pousse.
+  const CULTURES = { berries: ["Baies rouges", "berries", 14, 20], cotton: ["Coton", "fiber", 12, 30], flax: ["Lin", "fiber_2", 10, 45] };
+  let champsAffiches = [];  // [heure de récolte (ms), durée (ms), texte, barre]
+
+  function afficherProfil() {
+    const somme = (cle) => persos.reduce((s, c) => s + Number(c[cle] || 0), 0);
+    const cases = [["Pièces d'argent", V.argent(somme("silver"))], ["Pièces d'or", V.or(somme("gold"))]];
+    if (suivi) {
+      const minutes = Math.floor(Number(suivi.heures || 0) * 60);
+      cases.unshift(["Temps de jeu", minutes < 60 ? minutes + " min" : V.nombre(Math.floor(minutes / 60)) + " h " + String(minutes % 60).padStart(2, "0")]);
+    }
+    const zone = V.vider($("#r-chiffres"));
+    cases.forEach(([nom, valeur]) => zone.append(V.el("div", null, V.el("dt", { texte: nom }), V.el("dd", null, valeur))));
+    const derniere = persos.map((c) => c.updated_at).filter(Boolean).sort().pop();
+    $("#r-date").textContent = !derniere ? "Joue une première partie avec ce compte pour remplir ton profil."
+      : (persos.length > 1 ? "Total de tes " + persos.length + " personnages. " : "") + "Reçu du jeu le " + V.dateHeure(derniere) + "."
+        + (suivi ? " Le temps de jeu est compté depuis le 22 décembre 2026." : "");
+
+    const champs = V.vider($("#r-champs"));
+    champsAffiches = [];
+    let nombre = 0;
+    persos.forEach((c) => {
+      const parcelles = c.data && Array.isArray(c.data.island_plots) ? c.data.island_plots : [];
+      let rang = 0;
+      parcelles.forEach((p) => {
+        if (!p || p.b !== "farm") return;
+        rang++; nombre++;
+        const culture = Object.prototype.hasOwnProperty.call(CULTURES, p.crop) ? CULTURES[p.crop] : null;
+        const titre = "Champ " + rang + (persos.length > 1 ? " de " + c.name : "");
+        const etat = V.el("p", { class: "meta" });
+        const carte = V.el("div", { class: "carte champ-ile" });
+        if (culture) {
+          const duree = culture[3] * 60000, fin = Number(p.planted || 0) * 1000 + duree;
+          const barre = V.el("progress", { max: 100, "aria-label": "Pousse : " + culture[0] });
+          carte.append(V.vignette(catalogue.get(culture[1]), culture[1], culture[2]),
+            V.el("div", null, V.el("h3", { texte: culture[0] }), V.el("p", { class: "meta", texte: titre }), etat, barre));
+          champsAffiches.push([fin, duree, etat, barre]);
+        } else {
+          etat.textContent = "Vide, prêt à semer";
+          carte.append(V.el("div", { class: "objet", "aria-hidden": "true" }), V.el("div", null, V.el("h3", { texte: titre }), etat));
+        }
+        champs.append(carte);
+      });
+    });
+    if (!nombre) champs.append(V.el("p", { class: "vide-texte", texte: "Aucun champ pour l'instant. Construis-en un sur ton île, dans le jeu." }));
+    avancerChamps();
+  }
+
+  function avancerChamps() {
+    let prets = 0;
+    champsAffiches.forEach(([fin, duree, etat, barre]) => {
+      const reste = Math.min(duree, fin - Date.now());
+      const pret = reste <= 0;
+      if (pret) prets++;
+      etat.textContent = pret ? "Prêt à récolter" : "Prêt dans " + Math.ceil(reste / 60000) + " min";
+      etat.classList.toggle("pret", pret);
+      barre.value = pret ? 100 : Math.round(100 * (1 - reste / duree));
+    });
+    $("#r-champs-total").textContent = champsAffiches.length ? prets + (prets > 1 ? " prêts" : " prêt") + " sur " + champsAffiches.length + (champsAffiches.length > 1 ? " semés" : " semé") : "";
+  }
+  setInterval(() => { if (!document.hidden) avancerChamps(); }, 15000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) avancerChamps(); });
+
+  // ------------------------------------------------------------------ coffres
+  // Ranger change seulement l'endroit où un objet se montre : les quantités restent celles du jeu.
+  const VILLES = { vaelmyr: "Vaelmyr", valgivre: "Valgivre", noirval: "Noirval", ventclair: "Ventclair", portlune: "Portlune",
+    boisclair: "Boisclair", brumeval: "Brumeval", ile: "Île, coffre d'Ylva" };
+  let lieux = [];            // {cle, nom, ville, coffres, places, lignes}
+  let lieu = null;
+  let choisis = null;        // objets choisis pendant un déplacement, null hors déplacement
+
   async function afficherBanque() {
     V.vider($("#b-gains")).append(V.argent(banque.ah_earnings), " ", V.or(banque.or_gains));
     $("#b-encaisser").disabled = !(Number(banque.ah_earnings) > 0 || Number(banque.or_gains) > 0) || !persos.length;
-    $("#b-infos").textContent = V.nombre(banque.chests) + (banque.chests > 1 ? " coffres" : " coffre") + " · partagée par tous tes personnages";
-    const zone = $("#b-objets");
-    const r = await db.from("bank_items").select("item_id,qty").eq("account_id", utilisateur.id).limit(1000);
-    if (r.error) { V.vider(zone).append(V.el("p", { class: "vide-texte", texte: V.messageErreur(r.error) })); return; }
-    const lignes = r.data || [];
-    grilleObjets(zone, lignes, "Ta banque est vide.", "En banque");
-    $("#b-total").textContent = totalObjets(lignes);
-    $("#b-places").textContent = V.nombre(lignes.length) + " emplacements occupés sur " + V.nombre(banque.chests * CASES_PAR_COFFRE);
+    // Un objet a une ligne par ville. Tant que la base n'a pas les coffres par ville, tout est à Vaelmyr.
+    const lire = (table, colonnes) => db.from(table).select(colonnes).eq("account_id", utilisateur.id);
+    let r = await lire("bank_items", "item_id,qty,ville").limit(5000);
+    if (r.error && r.error.code === "42703") r = await lire("bank_items", "item_id,qty").limit(1000);
+    const parVille = await lire("banks", "coffres").maybeSingle();
+    if (r.error) { V.vider($("#k-coffres")).append(V.el("p", { class: "vide-texte", texte: V.messageErreur(r.error) })); return; }
+    const lignes = r.data || [], achetes = (!parVille.error && parVille.data && parVille.data.coffres) || {};
+    lieux = Object.keys(VILLES).map((v) => ({ cle: v, ville: v, nom: VILLES[v], lignes: lignes.filter((x) => (x.ville || "vaelmyr") === v),
+      coffres: v === "vaelmyr" ? Number(banque.chests) || 1 : Math.max(1, Number(achetes[v]) || 1) }))
+      .filter((l) => l.ville === "vaelmyr" || l.lignes.length || l.coffres > 1);
+    persos.forEach((c) => {
+      const ile = c.data && c.data.island_store && typeof c.data.island_store === "object" ? c.data.island_store : {};
+      const lignes = Object.keys(ile).filter((k) => Number(ile[k]) > 0).map((k) => ({ item_id: k, qty: Number(ile[k]) }));
+      if (lignes.length) lieux.push({ cle: "ile-" + c.id, ville: null, nom: "Île, maisons (" + c.name + ")", coffres: 1, lignes });
+    });
+    const select = V.vider($("#k-lieu"));
+    lieux.forEach((l) => {
+      const garde = l.ville && suivi && suivi.rangement ? suivi.rangement[l.ville] : null;
+      l.tri = garde ? garde.tri : "type";
+      l.places = garde ? Object.assign({}, garde.places) : {};
+      select.append(V.el("option", { value: l.cle, texte: l.nom }));
+    });
+    $("#k-lieu-champ").hidden = lieux.length < 2;
+    lieu = lieux.find((l) => lieu && l.cle === lieu.cle) || lieux[0];
+    select.value = lieu.cle;
+    choisis = null;
+    dessinerCoffres();
   }
+
+  function trier(l) {
+    const lignes = V.trierObjets(l.lignes, catalogue);
+    const nom = (x) => (x.item ? x.item.name : x.item_id);
+    if (l.tri === "rang") lignes.sort((a, b) => (b.item ? b.item.tier : 0) - (a.item ? a.item.tier : 0));
+    if (l.tri === "nom") lignes.sort((a, b) => nom(a).localeCompare(nom(b), "fr"));
+    if (l.tri === "quantite") lignes.sort((a, b) => Number(b.qty) - Number(a.qty));
+    return lignes;
+  }
+
+  /** Répartit les objets : ceux que la personne a placés d'abord, puis les autres là où il reste de la place. */
+  function repartir(l) {
+    if (!l.ville) return [trier(l)];
+    const coffres = Array.from({ length: l.coffres }, () => []);
+    const lignes = trier(l), ou = new Map();
+    const occupes = coffres.map(() => 0);
+    lignes.forEach((x) => {
+      const n = Number(l.places[x.item_id]) - 1;
+      if (n >= 0 && n < l.coffres && occupes[n] < CASES_PAR_COFFRE) { ou.set(x, n); occupes[n]++; }
+    });
+    lignes.forEach((x) => {
+      if (ou.has(x)) return;
+      let n = occupes.findIndex((o) => o < CASES_PAR_COFFRE);
+      if (n < 0) n = l.coffres - 1;
+      ou.set(x, n); occupes[n]++;
+    });
+    lignes.forEach((x) => coffres[ou.get(x)].push(x));
+    return coffres;
+  }
+
+  function dessinerCoffres() {
+    const l = lieu, enCours = choisis !== null;
+    $("#k-tri").value = l.tri;
+    $("#k-actions").hidden = !l.ville || !suivi;
+    $("#k-deplacer").hidden = l.coffres < 2;
+    $("#k-deplacer").setAttribute("aria-pressed", String(enCours));
+    $("#k-deplacer").textContent = enCours ? "Terminer" : "Déplacer des objets";
+    $("#b-places").textContent = V.nombre(l.lignes.length) + (l.lignes.length > 1 ? " objets différents" : " objet")
+      + (l.ville ? " · " + V.nombre(l.coffres * CASES_PAR_COFFRE) + " places · partagé par tous tes personnages" : " · à prendre sur ton île, dans le jeu");
+    const zone = V.vider($("#k-coffres"));
+    const coffres = repartir(l);
+    coffres.forEach((lignes, i) => {
+      const grille = V.el("div", { class: "objets" });
+      lignes.forEach((x) => {
+        const c = caseObjet(x.item, x.item_id, Number(x.qty), l.nom);
+        if (enCours) {
+          const b = V.el("button", { type: "button", class: "choix-objet", "aria-pressed": String(choisis.has(x.item_id)), "aria-label": c.getAttribute("aria-label"),
+            onclick: () => { if (!choisis.delete(x.item_id)) choisis.add(x.item_id); b.setAttribute("aria-pressed", String(choisis.has(x.item_id))); aide(); } },
+            V.vignette(x.item, x.item_id, Number(x.qty)));
+          grille.append(b);
+        } else grille.append(c);
+      });
+      if (!lignes.length) grille.append(V.el("p", { class: "vide-texte", texte: "Ce coffre est vide." }));
+      zone.append(V.el("section", { class: "bloc coffre" },
+        V.el("div", { class: "bloc-titre" }, V.el("h3", { texte: l.ville ? "Coffre " + (i + 1) : l.nom }),
+          V.el("span", { class: "meta", texte: l.ville ? lignes.length + " / " + CASES_PAR_COFFRE : "" })), grille));
+    });
+    aide();
+  }
+
+  function aide() {
+    $("#k-aide").hidden = choisis === null;
+    if (choisis === null) return;
+    const n = choisis.size;
+    $("#k-aide-texte").textContent = n ? n + (n > 1 ? " objets choisis. Mets-les dans :" : " objet choisi. Mets-le dans :") : "Clique sur les objets à déplacer.";
+    const cibles = V.vider($("#k-cibles"));
+    if (n) for (let i = 1; i <= lieu.coffres; i++) {
+      cibles.append(V.el("button", { type: "button", class: "btn btn-contour btn-petit", onclick: (e) => deplacer(i, e.currentTarget) }, "Coffre " + i));
+    }
+  }
+
+  async function enregistrer(tri, places, bouton, fait) {
+    const l = lieu;
+    if (!l.ville || !suivi) { l.tri = tri; dessinerCoffres(); return; }
+    const envoyer = async () => {
+      try {
+        const r = await V.rpc("coffre_ranger", { p_ville: l.ville, p_tri: tri, p_places: places });
+        l.tri = r.tri; l.places = r.places;
+        if (!suivi.rangement) suivi.rangement = {};
+        suivi.rangement[l.ville] = { tri: r.tri, places: r.places };
+        if (choisis) choisis = new Set();
+        if (fait) V.toast(fait, "ok");
+      } catch (err) { V.toast(V.messageErreur(err), "erreur"); }
+      if (lieu === l) dessinerCoffres();
+    };
+    if (bouton) await V.occupe(bouton, envoyer); else await envoyer();
+  }
+
+  function deplacer(numero, bouton) {
+    // On fixe la place de tous les objets : déplacer l'un ne fait pas bouger les autres.
+    const places = {}, comptes = {};
+    repartir(lieu).forEach((lignes, i) => lignes.forEach((x) => { places[x.item_id] = choisis.has(x.item_id) ? numero : i + 1; }));
+    Object.keys(places).forEach((k) => { comptes[places[k]] = (comptes[places[k]] || 0) + 1; });
+    if (comptes[numero] > CASES_PAR_COFFRE) { V.toast("Le coffre " + numero + " n'a pas assez de place.", "erreur"); return; }
+    enregistrer(lieu.tri, places, bouton, "Rangé dans le coffre " + numero + ".");
+  }
+
+  $("#k-lieu").addEventListener("change", (e) => { lieu = lieux.find((l) => l.cle === e.target.value) || lieux[0]; choisis = null; dessinerCoffres(); });
+  $("#k-tri").addEventListener("change", (e) => { if (lieu) enregistrer(e.target.value, lieu.places); });
+  $("#k-auto").addEventListener("click", (e) => { if (lieu) { choisis = null; enregistrer(lieu.tri, {}, e.currentTarget, "Tout est rangé."); } });
+  $("#k-deplacer").addEventListener("click", () => { choisis = choisis === null ? new Set() : null; dessinerCoffres(); });
 
   let requeteEncaisser = V.uuid();
   $("#b-encaisser").addEventListener("click", (e) => {

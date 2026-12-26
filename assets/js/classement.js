@@ -13,11 +13,11 @@
       V.el("td", null, V.el("div", { class: "annonce-objet" },
         V.el("strong", { class: "rang" + (rang <= 3 ? " rang-" + rang : ""), texte: V.nombre(rang) }),
         V.HEROS[l.heros] ? V.el("img", { class: "rang-portrait", src: "assets/img/heros/" + l.heros + "-tete.webp", alt: "", width: 44, height: 44, loading: "lazy" }) : null,
-        V.el("strong", { texte: l.nom + (moi ? " (toi)" : "") }))),
+        V.el("strong", null, V.el("span", { "data-francais": "", texte: l.nom }), moi ? V.el("span", { texte: " (toi)" }) : null))),
       V.el("td", { class: "num", "data-libelle": "Niveau", texte: V.nombre(l.niveau) }),
       V.el("td", { class: "num", "data-libelle": "RP" }, V.el("strong", { class: "rp", texte: V.nombre(l.rp) })),
       V.el("td", { "data-libelle": "Classe", texte: V.HEROS[l.heros] ? V.HEROS[l.heros].nom : l.heros }),
-      V.el("td", { "data-libelle": "Guilde", texte: l.guilde || "—" }));
+      V.el("td", { "data-libelle": "Guilde" }, V.el("span", { "data-francais": "", texte: l.guilde || "—" })));
   }
 
   async function charger() {

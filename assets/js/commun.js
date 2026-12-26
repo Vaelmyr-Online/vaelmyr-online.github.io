@@ -48,6 +48,8 @@
     verifie: "M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6zM9 12l2 2 4-4",
     cadenas: "M6.5 10.5h11a1.5 1.5 0 0 1 1.5 1.5v7.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5V12a1.5 1.5 0 0 1 1.5-1.5zM8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3",
     deconnexion: "M15 4.5h3.5a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5H15M10 16.5l-4.5-4.5L10 7.5M5.5 12H15",
+    reglages: "M12 15.2a3.200 3.200 0 1 0 0-6.400 3.200 3.200 0 0 0 0 6.400zM19.400 13.5a7.600 7.600 0 0 0 0-3l2-1.500-2-3.500-2.400 1a7.600 7.600 0 0 0-2.600-1.500L14 2.500h-4l-.4 2.500A7.600 7.600 0 0 0 7 6.500l-2.400-1-2 3.500 2 1.5a7.600 7.600 0 0 0 0 3l-2 1.500 2 3.500 2.400-1a7.600 7.600 0 0 0 2.600 1.500l.4 2.500h4l.4-2.5a7.600 7.600 0 0 0 2.600-1.500l2.400 1 2-3.500z",
+    compte: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20c.8-3.600 3.700-5.500 7.500-5.500s6.700 1.900 7.500 5.500",
     pieces: "M9 4c3.3 0 6 1.3 6 3s-2.7 3-6 3-6-1.3-6-3 2.7-3 6-3zM3 7v4c0 1.7 2.7 3 6 3s6-1.3 6-3V7M9 14v3c0 1.7 2.7 3 6 3s6-1.3 6-3v-4c0-1.7-2.7-3-6-3"
   };
   V.icone = function (nom, classe) {
@@ -68,9 +70,10 @@
   };
 
   // ------------------------------------------------------------------ formats
-  const NF = new Intl.NumberFormat("fr-FR");
-  const DF = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric" });
-  const DHF = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  const LOCALE = document.documentElement.lang === "en" ? "en-GB" : "fr-FR";
+  const NF = new Intl.NumberFormat(LOCALE);
+  const DF = new Intl.DateTimeFormat(LOCALE, { day: "numeric", month: "long", year: "numeric" });
+  const DHF = new Intl.DateTimeFormat(LOCALE, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
   V.nombre = (n) => NF.format(Number(n) || 0);
   V.date = function (iso) {
     if (!iso) return "";
@@ -119,6 +122,8 @@
     requete_invalide: "Requête invalide. Recharge la page et réessaie.",
     hdv_ferme: "L'hôtel des ventes est fermé pour le moment.",
     compte_introuvable: "Compte introuvable.",
+    coffre_inconnu: "Ce coffre n'existe pas. Recharge la page.",
+    coffre_plein: "Ce coffre est plein.",
     compte_suspendu: "Ton compte est suspendu.",
     trop_de_requetes: "Doucement ! Trop d'actions en peu de temps. Réessaie dans une minute.",
     personnage_en_jeu: "Tu es en train de jouer : achète et vends directement dans le jeu. Le site reprend la main quelques minutes après ta partie.",
@@ -304,8 +309,7 @@
         item && item.tradeable ? ligne("Prix conseillé", V.argent(item.base_price)) : null,
         item && !item.tradeable ? ligne("Vente", "impossible") : null),
       V.el("div", { class: "boite-actions" },
-        V.el("button", { type: "button", class: "btn btn-discret", texte: "Fermer", onclick: () => d.close() }),
-        item && item.tradeable ? V.el("a", { class: "btn btn-contour", href: "hotel-des-ventes.html?objet=" + encodeURIComponent(id), texte: "Voir les annonces" }) : null)));
+        V.el("button", { type: "button", class: "btn btn-discret", texte: "Fermer", onclick: () => d.close() }))));
     if (typeof d.showModal === "function") d.showModal();
   };
 
@@ -382,6 +386,57 @@
   };
 
   // ------------------------------------------------------------------ en-tête, pied de page
+  // ------------------------------------------------------------------ réglages du site (gardés par saison.js)
+  function poserReglages(nav) {
+    const R = window.VAELMYR_REGLAGES;
+    if (!nav || !R) return;
+    const b = V.el("button", { type: "button", class: "btn btn-discret btn-petit bouton-reglages", "aria-label": "Paramètres du site", title: "Paramètres du site", "aria-haspopup": "dialog",
+      onclick: () => ouvrirReglages(R) }, V.icone("reglages"), V.el("span", { texte: "Paramètres du site" }));
+    nav.append(b);
+  }
+
+  function ouvrirReglages(R) {
+    let d = V.$("#reglages");
+    if (d) { d.showModal(); return; }
+    const groupe = (nom, titre, choix, image) => V.el("fieldset", { class: "reglage" + (image ? " reglage-images" : "") }, V.el("legend", { texte: titre }),
+      V.el("div", null, choix.map(([v, l]) => V.el("label", null,
+        V.el("input", { type: "radio", name: "reglage-" + nom, value: v, checked: R.valeurs[nom] === v ? "" : null,
+          onchange: () => { R.changer(nom, v); if (nom === "langue") location.reload(); } }),
+        image ? (image[v] ? V.el("img", { src: "assets/img/curseur/" + image[v], alt: "", width: 40, height: 40 }) : V.svgFleche()) : null,
+        V.el("span", { texte: l, lang: nom === "langue" ? v : null })))));
+    const coche = (nom, titre, oui, non) => V.el("label", { class: "reglage-coche" },
+      V.el("input", { type: "checkbox", checked: R.valeurs[nom] === oui ? "" : null, onchange: (e) => R.changer(nom, e.target.checked ? oui : non) }), V.el("span", { texte: titre }));
+    const souris = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    d = V.el("dialog", { class: "boite boite-reglages", id: "reglages", "aria-labelledby": "reglages-titre", onclick: (e) => { if (e.target === d) d.close(); } },
+      V.el("div", null,
+        V.el("h2", { id: "reglages-titre", texte: "Paramètres du site" }),
+        groupe("langue", "Langue", [["fr", "Français"], ["en", "English"]]),
+        R.valeurs.langue === "en" ? V.el("p", { class: "meta", texte: "Le jeu est en français : les noms d'objets et de compétences restent ceux du jeu." }) : null,
+        souris ? groupe("curseur", "Curseur de la souris", [["acier", "Dague d'acier"], ["feu", "Dague de feu"], ["givre", "Dague de givre"], ["ordinateur", "Curseur de l'ordinateur"]],
+          { acier: "dague-2x.png", feu: "feu-2x.png", givre: "givre-2x.png", ordinateur: "" }) : null,
+        souris ? groupe("taille", "Taille du curseur", [["normale", "Normale"], ["grande", "Grande"]]) : null,
+        coche("animations", "Réduire les animations", "non", "oui"),
+        coche("texte", "Texte plus grand", "grand", "normal"),
+        V.el("p", { class: "meta", texte: "Tes choix restent sur cet appareil, avec ou sans compte." }),
+        V.el("div", { class: "boite-actions" },
+          V.el("button", { type: "button", class: "btn btn-discret", texte: "Remettre comme au début", onclick: () => {
+            const anglais = R.valeurs.langue === "en";
+            R.remettre(); d.close(); d.remove();
+            if (anglais) location.reload();
+          } }),
+          V.el("button", { type: "button", class: "btn btn-or", texte: "Fermer", onclick: () => d.close() }))));
+    document.body.append(d);
+    d.showModal();
+  }
+  V.svgFleche = function () { // flèche ordinaire, pour montrer le curseur de l'ordinateur
+    const NS = "http://www.w3.org/2000/svg";
+    const s = document.createElementNS(NS, "svg"), p = document.createElementNS(NS, "path");
+    s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("width", "40"); s.setAttribute("height", "40"); s.setAttribute("aria-hidden", "true");
+    p.setAttribute("d", "M5 2v17l4.200-4 2.600 6 2.800-1.200-2.600-5.800H18z"); p.setAttribute("fill", "#fff"); p.setAttribute("stroke", "#10131f"); p.setAttribute("stroke-width", "1.4");
+    s.append(p);
+    return s;
+  };
+
   function initPage() {
     const bouton = V.$(".menu-bouton");
     const nav = V.$("#nav");
@@ -394,6 +449,10 @@
         if (e.target.closest("a")) { nav.classList.remove("ouvert"); bouton.setAttribute("aria-expanded", "false"); }
       });
     }
+    poserReglages(nav);
+    ecrireNom(nomGarde());
+    // L'hôtel des ventes se passe dans le jeu : plus de lien, même sur une page qui le garde
+    V.$$('.entete a[href="hotel-des-ventes.html"], .pied a[href="hotel-des-ventes.html"]').forEach((a) => (a.closest(".pied li") || a).remove());
     const page = document.body.dataset.page;
     V.$$(".nav a[data-page]").forEach((a) => { if (a.dataset.page === page) a.setAttribute("aria-current", "page"); });
     V.$$("[data-annee]").forEach((e) => { e.textContent = String(new Date().getFullYear()); });
@@ -403,11 +462,45 @@
       V.$$("[data-date-version]").forEach((e) => { e.textContent = V.date(d.date); });
     }
   }
-  /** Sur les pages qui chargent Supabase : le bouton « Mon compte » affiche le pseudo. */
-  V.majBoutonCompte = function (pseudo) {
+  // Nom du compte connecté, sur toutes les pages. Le pseudo vient du joueur : toujours affiché comme du texte simple.
+  const CLE_PSEUDO = "vaelmyr-pseudo";
+  const CLE_SESSION = "sb-tmdqatevntvcuxzfsney-auth-token"; // écrite par supabase-js, voir config.js
+  function sessionGardee() {
+    try {
+      const s = JSON.parse(localStorage.getItem(CLE_SESSION) || "null");
+      return s && s.user && s.user.id && s.refresh_token ? s : null;
+    } catch (e) { return null; }
+  }
+  function ecrireNom(pseudo) {
     const b = V.$("#bouton-compte");
-    if (b) b.textContent = pseudo ? pseudo : "Mon compte";
+    if (!b) return;
+    const nom = typeof pseudo === "string" ? pseudo.trim().slice(0, 24) : "";
+    b.classList.toggle("connecte", !!nom);
+    V.vider(b);
+    if (!nom) { b.textContent = "Mon compte"; b.removeAttribute("aria-label"); b.removeAttribute("title"); return; }
+    b.append(V.icone("compte"), V.el("span", { "data-francais": "", texte: nom }));
+    b.setAttribute("aria-label", "Mon compte, connecté : " + nom);
+    b.title = "Connecté : " + nom;
+  }
+  function nomGarde() {
+    const s = sessionGardee();
+    if (!s) return "";
+    try {
+      const g = JSON.parse(localStorage.getItem(CLE_PSEUDO) || "null");
+      if (g && g.id === s.user.id) return g.pseudo;
+    } catch (e) { /* on prend le nom donné à l'inscription */ }
+    return s.user.user_metadata ? s.user.user_metadata.pseudo : "";
+  }
+  /** Appelé par les pages qui lisent le profil : affiche le pseudo et le retient pour les autres pages. */
+  V.majBoutonCompte = function (pseudo) {
+    ecrireNom(pseudo);
+    try {
+      const s = sessionGardee();
+      if (pseudo && s) localStorage.setItem(CLE_PSEUDO, JSON.stringify({ id: s.user.id, pseudo: pseudo }));
+      else if (!pseudo) localStorage.removeItem(CLE_PSEUDO);
+    } catch (e) { /* stockage bloqué : le nom s'affiche seulement sur cette page */ }
   };
+  window.addEventListener("storage", (e) => { if (!e.key || e.key === CLE_PSEUDO || /-auth-token$/.test(e.key)) ecrireNom(nomGarde()); });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initPage);
   else initPage();
 })();
