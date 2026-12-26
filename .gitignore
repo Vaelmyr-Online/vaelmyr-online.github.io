@@ -1,0 +1,33 @@
+# Dépôt public de diffusion : ne déposer ici que les fichiers destinés aux joueurs.
+# Sources serveur, configurations locales et sauvegardes
+supabase/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.sql
+*.dump
+*.sqlite
+*.sqlite3
+*.bak
+*.log
+
+# Sources et caches du jeu et du launcher
+.godot/
+project.godot
+export_presets.cfg
+*.gd
+*.gdshader
+*.tscn
+*.tres
+*.cs
+*.csproj
+*.sln
+*.xaml
+*.blend
+*.blend1
+*.map
